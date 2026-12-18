@@ -1,0 +1,262 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="pull-right">
+        <button type="submit" form="form-feed" name="apply" value="1" data-toggle="tooltip" title="{{ button_apply }}" class="btn btn-success"><i class="fa fa-repeat"></i></button>
+        <button type="submit" form="form-feed" data-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa fa-save"></i></button>
+        <a href="{{ clear_cache }}" data-toggle="tooltip" title="{{ button_clear_cache }}" class="btn btn-warning"><i class="fa fa-trash"></i></a>
+        <a href="{{ cancel }}" data-toggle="tooltip" title="{{ button_cancel }}" class="btn btn-default"><i class="fa fa-reply"></i></a>
+      </div>
+      <h1>{{ heading_title }}</h1>
+      <ul class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+        <li><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="container-fluid">
+    {% if error_warning %}
+    <div class="alert alert-danger alert-dismissible"><i class="fa fa-exclamation-circle"></i> {{ error_warning }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    {% if success %}
+    <div class="alert alert-success alert-dismissible"><i class="fa fa-check-circle"></i> {{ success }}
+      <button type="button" class="close" data-dismiss="alert">&times;</button>
+    </div>
+    {% endif %}
+    <div class="panel panel-default">
+      <div class="panel-heading">
+        <h3 class="panel-title"><i class="fa fa-pencil"></i> {{ text_edit }}</h3>
+      </div>
+      <div class="panel-body">
+        <form action="{{ action }}" method="post" enctype="multipart/form-data" id="form-feed" class="form-horizontal">
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-status">{{ entry_status }}</label>
+            <div class="col-sm-10">
+              <select name="feed_yafeed_status" id="input-status" class="form-control">
+                {% if feed_yafeed_status %}
+                <option value="1" selected="selected">{{ text_enabled }}</option>
+                <option value="0">{{ text_disabled }}</option>
+                {% else %}
+                <option value="1">{{ text_enabled }}</option>
+                <option value="0" selected="selected">{{ text_disabled }}</option>
+                {% endif %}
+              </select>
+              <input type="hidden" name="feed_yafeed_cron_token" value="{{ feed_yafeed_cron_token }}" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-access-key"><span data-toggle="tooltip" title="{{ help_access_key }}">{{ entry_access_key }}</span></label>
+            <div class="col-sm-10">
+              <input type="text" name="feed_yafeed_settings[access_key]" value="{{ feed_yafeed_settings.access_key }}" placeholder="{{ entry_access_key }}" id="input-access-key" class="form-control" />
+              <small class="text-info">{{ help_access_key }}</small>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-shop-name"><span data-toggle="tooltip" title="{{ help_shop_name }}">{{ entry_shop_name }}</span></label>
+            <div class="col-sm-10">
+              <input type="text" name="feed_yafeed_settings[shop_name]" value="{{ feed_yafeed_settings.shop_name }}" placeholder="{{ placeholder_shop_name }}" id="input-shop-name" class="form-control" />
+              <small class="text-info">{{ help_shop_name }}</small>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-company"><span data-toggle="tooltip" title="{{ help_company }}">{{ entry_company }}</span></label>
+            <div class="col-sm-10">
+              <input type="text" name="feed_yafeed_settings[company]" value="{{ feed_yafeed_settings.company }}" placeholder="{{ placeholder_company }}" id="input-company" class="form-control" />
+              <small class="text-info">{{ help_company }}</small>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-name"><span data-toggle="tooltip" title="{{ help_name }}">{{ entry_name }}</span></label>
+            <div class="col-sm-10">
+              <select name="feed_yafeed_settings[name]" id="input-name" class="form-control">
+                <option value="name"{% if feed_yafeed_settings.name == 'name' %} selected="selected"{% endif %}>{{ text_name }}</option>
+                <option value="meta_h1"{% if feed_yafeed_settings.name == 'meta_h1' %} selected="selected"{% endif %}>{{ text_meta_h1 }}</option>
+                <option value="meta_title"{% if feed_yafeed_settings.name == 'meta_title' %} selected="selected"{% endif %}>{{ text_meta_title }}</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-vendorcode"><span data-toggle="tooltip" title="{{ help_vendorcode }}">{{ entry_vendorcode }}</span></label>
+            <div class="col-sm-10">
+              <select name="feed_yafeed_settings[vendorcode]" id="input-vendorcode" class="form-control">
+                <option value="model"{% if feed_yafeed_settings.vendorcode == 'model' %} selected="selected"{% endif %}>{{ text_model }}</option>
+                <option value="sku"{% if feed_yafeed_settings.vendorcode == 'sku' %} selected="selected"{% endif %}>{{ text_sku }}</option>
+                <option value="upc"{% if feed_yafeed_settings.vendorcode == 'upc' %} selected="selected"{% endif %}>{{ text_upc }}</option>
+                <option value="ean"{% if feed_yafeed_settings.vendorcode == 'ean' %} selected="selected"{% endif %}>{{ text_ean }}</option>
+                <option value="jan"{% if feed_yafeed_settings.vendorcode == 'jan' %} selected="selected"{% endif %}>{{ text_jan }}</option>
+                <option value="isbn"{% if feed_yafeed_settings.vendorcode == 'isbn' %} selected="selected"{% endif %}>{{ text_isbn }}</option>
+                <option value="mpn"{% if feed_yafeed_settings.vendorcode == 'mpn' %} selected="selected"{% endif %}>{{ text_mpn }}</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-image"><span data-toggle="tooltip" title="{{ help_image }}">{{ entry_image }}</span></label>
+            <div class="col-sm-10">
+              <label class="radio-inline">
+                <input type="radio" name="feed_yafeed_settings[image]" value="1"{% if feed_yafeed_settings.image == '1' %} checked="checked"{% endif %} />
+                {{ text_yes }}
+              </label>
+              <label class="radio-inline">
+                <input type="radio" name="feed_yafeed_settings[image]" value="0"{% if feed_yafeed_settings.image != '1' %} checked="checked"{% endif %} />
+                {{ text_no }}
+              </label>
+            </div>
+          </div>
+          <div class="form-group required">
+            <label class="col-sm-2 control-label"><span data-toggle="tooltip" title="{{ help_image_resize }}">{{ entry_image_resize }}</span></label>
+            <div class="col-sm-10">
+              <div class="row">
+                <div class="col-sm-6">
+                  <input type="number" name="feed_yafeed_settings[image_width]" value="{{ feed_yafeed_settings.image_width }}" placeholder="{{ text_width }}" class="form-control" />
+                </div>
+                <div class="col-sm-6">
+                  <input type="number" name="feed_yafeed_settings[image_height]" value="{{ feed_yafeed_settings.image_height }}" placeholder="{{ text_height }}" class="form-control" />
+                </div>
+              </div>
+              {% if error_image_width %}<div class="text-danger">{{ error_image_width }}</div>{% endif %}
+              {% if error_image_height %}<div class="text-danger">{{ error_image_height }}</div>{% endif %}
+              {% if error_image_width_min %}<div class="text-danger">{{ error_image_width_min }}</div>{% endif %}
+              {% if error_image_height_min %}<div class="text-danger">{{ error_image_height_min }}</div>{% endif %}
+              {% if error_image_width_max %}<div class="text-danger">{{ error_image_width_max }}</div>{% endif %}
+              {% if error_image_height_max %}<div class="text-danger">{{ error_image_height_max }}</div>{% endif %}
+              <small class="text-info">{{ help_image_resize }}</small>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-image-quantity"><span data-toggle="tooltip" title="{{ help_image_quantity }}">{{ entry_image_quantity }}</span></label>
+            <div class="col-sm-10">
+              <input type="number" name="feed_yafeed_settings[image_quantity]" value="{{ feed_yafeed_settings.image_quantity }}" min="1" max="10" placeholder="{{ entry_image_quantity }}" id="input-image-quantity" class="form-control" />
+              <small class="text-info">{{ help_image_quantity }}</small>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label"><span data-toggle="tooltip" title="{{ help_main_category }}">{{ entry_main_category }}</span></label>
+            <div class="col-sm-10">
+              <label class="radio-inline">
+                <input type="radio" name="feed_yafeed_settings[main_category]" value="1"{% if feed_yafeed_settings.main_category == '1' %} checked="checked"{% endif %} />
+                {{ text_yes }}
+              </label>
+              <label class="radio-inline">
+                <input type="radio" name="feed_yafeed_settings[main_category]" value="0"{% if feed_yafeed_settings.main_category != '1' %} checked="checked"{% endif %} />
+                {{ text_no }}
+              </label>
+              <div>
+                <small class="text-info">{{ help_main_category }}</small>
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label"><span data-toggle="tooltip" title="{{ help_category }}">{{ entry_category }}</span></label>
+            <div class="col-sm-10">
+              <small class="text-info">{{ help_category }}</small>
+              <div class="well well-sm" style="height: 150px; overflow: auto;">
+                {% for category in categories %}
+                <div class="checkbox">
+                  <label>
+                    <input type="checkbox" name="feed_yafeed_settings[categories][]" value="{{ category.category_id }}"{% if category.category_id in feed_yafeed_settings.categories %} checked="checked"{% endif %} />
+                    {{ category.name }}
+                  </label>
+                </div>
+                {% endfor %}
+              </div>
+              <a style="cursor:default;" onclick="$(this).parent().find(':checkbox').prop('checked', true);">{{ text_select_all }}</a> / <a style="cursor:default;" onclick="$(this).parent().find(':checkbox').prop('checked', false);">{{ text_unselect_all }}</a>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label"><span data-toggle="tooltip" title="{{ help_manufacturer }}">{{ entry_manufacturer }}</span></label>
+            <div class="col-sm-10">
+              <small class="text-info">{{ help_manufacturer }}</small>
+              <div class="well well-sm" style="height: 150px; overflow: auto;">
+                {% for manufacturer in manufacturers %}
+                <div class="checkbox">
+                  <label>
+                    <input type="checkbox" name="feed_yafeed_settings[manufacturers][]" value="{{ manufacturer.manufacturer_id }}"{% if manufacturer.manufacturer_id in feed_yafeed_settings.manufacturers %} checked="checked"{% endif %} />
+                    {{ manufacturer.name }}
+                  </label>
+                </div>
+                {% endfor %}
+              </div>
+              <a style="cursor:default;" onclick="$(this).parent().find(':checkbox').prop('checked', true);">{{ text_select_all }}</a> / <a style="cursor:default;" onclick="$(this).parent().find(':checkbox').prop('checked', false);">{{ text_unselect_all }}</a>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-currency"><span data-toggle="tooltip" title="{{ help_currency }}">{{ entry_currency }}</span></label>
+            <div class="col-sm-10">
+              <select name="feed_yafeed_settings[currency]" id="input-currency" class="form-control">
+                {% for currency in currencies %}
+                <option value="{{ currency.code }}"{% if currency.code == feed_yafeed_settings.currency %} selected="selected"{% endif %}>{{ '(' ~ currency.code ~ ') ' ~ currency.title }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-in-stock"><span data-toggle="tooltip" title="{{ help_in_stock }}">{{ entry_in_stock }}</span></label>
+            <div class="col-sm-10">
+              <select name="feed_yafeed_settings[in_stock]" id="input-in-stock" class="form-control">
+                {% for stock_status in stock_statuses %}
+                <option value="{{ stock_status.stock_status_id }}"{% if stock_status.stock_status_id == feed_yafeed_settings.in_stock %} selected="selected"{% endif %}>{{ stock_status.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-out-of-stock"><span data-toggle="tooltip" title="{{ help_out_of_stock }}">{{ entry_out_of_stock }}</span></label>
+            <div class="col-sm-10">
+              <select name="feed_yafeed_settings[out_of_stock]" id="input-out-of-stock" class="form-control">
+                {% for stock_status in stock_statuses %}
+                <option value="{{ stock_status.stock_status_id }}"{% if stock_status.stock_status_id == feed_yafeed_settings.out_of_stock %} selected="selected"{% endif %}>{{ stock_status.name }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-quantity-status"><span data-toggle="tooltip" title="{{ help_quantity_status }}">{{ entry_quantity_status }}</span></label>
+            <div class="col-sm-10">
+              <label class="radio-inline">
+                <input type="radio" name="feed_yafeed_settings[quantity_status]" value="1"{% if feed_yafeed_settings.quantity_status == '1' %} checked="checked"{% endif %} />
+                {{ text_yes }}
+              </label>
+              <label class="radio-inline">
+                <input type="radio" name="feed_yafeed_settings[quantity_status]" value="0"{% if feed_yafeed_settings.quantity_status != '1' %} checked="checked"{% endif %} />
+                {{ text_no }}
+              </label>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-feed-url">{{ entry_feed_url }}</label>
+            <div class="col-sm-10">
+              <div class="input-group">
+                <div id="input-feed-url" class="form-control">{{ feed_url }}</div>
+                <span class="input-group-btn">
+                  <button type="button" class="btn btn-primary" onclick="copyToClipboard('#input-feed-url', event)">
+                    <i class="fa fa-copy"></i>
+                  </button>
+                </span>
+              </div>
+              <small class="text-info">{{ help_feed_url }}</small>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="col-sm-2 control-label" for="input-cron-url">{{ entry_cron_url }}</label>
+            <div class="col-sm-10">
+              <div class="input-group">
+                <div id="input-cron-url" class="form-control">{{ cron_url }}</div>
+                <span class="input-group-btn">
+                  <button type="button" class="btn btn-primary" onclick="copyToClipboard('#input-cron-url', event)">
+                    <i class="fa fa-copy"></i>
+                  </button>
+                </span>
+              </div>
+              <small class="text-info">{{ help_cron_url }}</small>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}

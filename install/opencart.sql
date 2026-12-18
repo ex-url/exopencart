@@ -3,8 +3,8 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: mysql
--- Generation Time: Aug 04, 2026 at 06:18 AM
--- Server version: 5.7.41-log
+-- Generation Time: Dec 18, 2026 at 07:53 PM
+-- Server version: 8.0.32
 -- PHP Version: 7.4.33
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
@@ -28,18 +28,18 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `oc_address` (
-  `address_id` int(11) NOT NULL,
-  `customer_id` int(11) NOT NULL,
-  `firstname` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `lastname` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `company` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `address_1` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `address_2` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `city` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `postcode` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `country_id` int(11) NOT NULL DEFAULT '0',
-  `zone_id` int(11) NOT NULL DEFAULT '0',
-  `custom_field` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `address_id` int NOT NULL,
+  `customer_id` int NOT NULL,
+  `firstname` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lastname` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `company` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `address_1` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `address_2` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `city` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `postcode` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `country_id` int NOT NULL DEFAULT '0',
+  `zone_id` int NOT NULL DEFAULT '0',
+  `custom_field` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -49,9 +49,9 @@ CREATE TABLE `oc_address` (
 --
 
 CREATE TABLE `oc_api` (
-  `api_id` int(11) NOT NULL,
-  `username` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `key` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `api_id` int NOT NULL,
+  `username` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `key` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `status` tinyint(1) NOT NULL,
   `date_added` datetime NOT NULL,
   `date_modified` datetime NOT NULL
@@ -71,9 +71,9 @@ INSERT INTO `oc_api` (`api_id`, `username`, `key`, `status`, `date_added`, `date
 --
 
 CREATE TABLE `oc_api_ip` (
-  `api_ip_id` int(11) NOT NULL,
-  `api_id` int(11) NOT NULL,
-  `ip` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL
+  `api_ip_id` int NOT NULL,
+  `api_id` int NOT NULL,
+  `ip` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -105,10 +105,10 @@ INSERT INTO `oc_api_ip` (`api_ip_id`, `api_id`, `ip`) VALUES
 --
 
 CREATE TABLE `oc_api_session` (
-  `api_session_id` int(11) NOT NULL,
-  `api_id` int(11) NOT NULL,
-  `session_id` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `api_session_id` int NOT NULL,
+  `api_id` int NOT NULL,
+  `session_id` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL,
   `date_modified` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -118,30 +118,8 @@ CREATE TABLE `oc_api_session` (
 --
 
 INSERT INTO `oc_api_session` (`api_session_id`, `api_id`, `session_id`, `ip`, `date_added`, `date_modified`) VALUES
-(978, 9, '351b16b05290c52a5b0af7dbdf', '172.16.238.1', '2026-07-26 17:58:16', '2026-07-26 17:58:16'),
-(989, 9, 'd3842e83f4904fe925f72d1e1d', '172.16.238.1', '2026-07-26 19:01:23', '2026-07-26 19:01:23'),
-(980, 9, 'c7b2ef1cad67cf48e93912c963', '172.16.238.1', '2026-07-26 18:00:43', '2026-07-26 18:00:43'),
-(991, 9, '561bad3b15229b0b05b9a9688d', '172.16.238.1', '2026-07-26 19:08:13', '2026-07-26 19:08:13'),
-(983, 9, '51e5a92bac4be5afb8a75228db', '172.16.238.1', '2026-07-26 18:06:32', '2026-07-26 18:06:32'),
-(984, 9, '8ed693caf01a46bd41ad08b10c', '172.16.238.1', '2026-07-26 18:22:53', '2026-07-26 18:22:53'),
-(985, 9, 'f5ac89ec8aa27b2ca9870d0114', '172.16.238.1', '2026-07-26 18:41:33', '2026-07-26 15:46:35'),
-(992, 9, '8f266e938c770531130273346a', '172.16.238.1', '2026-07-26 19:16:10', '2026-07-26 19:16:10'),
-(993, 9, 'c3a8147a9c33f084745e58c58f', '172.16.238.1', '2026-07-26 19:16:42', '2026-07-26 16:16:50'),
-(994, 9, 'b18efd5bb3d49355dd29d8f48f', '172.16.238.1', '2026-07-26 19:16:50', '2026-07-26 19:16:50'),
-(995, 9, '9c45310e2da73e7e1fd4d72af8', '172.16.238.1', '2026-07-26 19:53:38', '2026-07-26 19:53:38'),
-(996, 9, '2037895aa66eedce7cd37816b2', '172.16.238.1', '2026-07-27 09:38:23', '2026-07-27 09:38:23'),
-(997, 9, '228f15baf874bb085bb82e7c50', '172.16.238.1', '2026-07-27 09:42:26', '2026-07-27 09:42:26'),
-(998, 9, '84cb191567d53c34298a080ed4', '172.16.238.1', '2026-07-29 16:16:05', '2026-07-29 16:16:05'),
-(999, 9, '57987addc78fcff9645f426eef', '172.16.238.1', '2026-08-04 09:08:21', '2026-08-04 09:08:21'),
-(972, 9, 'f61b9e3b6fd9567d2b0fd68b07', '172.16.238.1', '2026-07-26 16:41:04', '2026-07-26 16:41:04'),
-(990, 9, 'afd4e04886052819c7b10f91a2', '172.16.238.1', '2026-07-26 19:01:30', '2026-07-26 16:08:12'),
-(988, 9, 'd4f05e0b1c76a7d9d1881552ac', '172.16.238.1', '2026-07-26 18:59:23', '2026-07-26 16:01:20'),
-(976, 9, 'fd56f289432acf4ab39d96423e', '172.16.238.1', '2026-07-26 16:51:12', '2026-07-26 16:51:12'),
-(975, 9, '624d64bf09294b2cdce7540530', '172.16.238.1', '2026-07-26 16:45:16', '2026-07-26 16:45:16'),
-(987, 9, 'bdf2f6ef98f0dd2e92bd730214', '172.16.238.1', '2026-07-26 18:58:44', '2026-07-26 18:58:44'),
-(986, 9, '3b057140184da631b595f2ac56', '172.16.238.1', '2026-07-26 18:46:35', '2026-07-26 18:46:35'),
-(974, 9, 'b56bef7e5e3c924a9844f5a047', '172.16.238.1', '2026-07-26 16:43:01', '2026-07-26 16:43:01'),
-(982, 9, '94bd9d31b7972ba002d64e1f55', '172.16.238.1', '2026-07-26 18:04:32', '2026-07-26 18:04:32');
+(1003, 9, '7032b08e3f9f212b3fef3d36c5', '172.16.238.1', '2026-12-18 18:47:10', '2026-12-18 18:47:10'),
+(1002, 9, 'c57ac0ab32b3d710dd5d1893b3', '172.16.238.1', '2026-12-18 18:47:07', '2026-12-18 15:47:10');
 
 -- --------------------------------------------------------
 
@@ -150,15 +128,15 @@ INSERT INTO `oc_api_session` (`api_session_id`, `api_id`, `session_id`, `ip`, `d
 --
 
 CREATE TABLE `oc_article` (
-  `article_id` int(11) NOT NULL,
-  `user_id` int(11) NOT NULL,
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `video` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `sort_order` int(11) NOT NULL DEFAULT '0',
+  `article_id` int NOT NULL,
+  `user_id` int NOT NULL,
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `video` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `sort_order` int NOT NULL DEFAULT '0',
   `article_review` tinyint(1) NOT NULL DEFAULT '0',
   `status` tinyint(1) NOT NULL DEFAULT '0',
   `noindex` tinyint(1) NOT NULL DEFAULT '1',
-  `viewed` int(5) NOT NULL DEFAULT '0',
+  `viewed` int NOT NULL DEFAULT '0',
   `show_date` tinyint(1) NOT NULL,
   `show_viewed` tinyint(1) NOT NULL,
   `show_author` tinyint(1) NOT NULL,
@@ -173,8 +151,8 @@ CREATE TABLE `oc_article` (
 
 INSERT INTO `oc_article` (`article_id`, `user_id`, `image`, `video`, `sort_order`, `article_review`, `status`, `noindex`, `viewed`, `show_date`, `show_viewed`, `show_author`, `date_published`, `date_added`, `date_modified`) VALUES
 (127, 1, 'catalog/demo/news/id126/127_preview.webp', '', 1, 0, 1, 1, 187, 1, 1, 1, '2023-04-18 00:00:00', '2025-04-23 06:25:05', '2026-06-21 13:31:00'),
-(128, 1, 'catalog/demo/news/id126/128_preview.webp', '', 2, 0, 1, 1, 230, 1, 1, 1, '2023-04-19 00:00:00', '2025-04-23 06:25:05', '2026-06-20 11:29:01'),
-(126, 1, 'catalog/demo/news/id126/126_preview.webp', '', 1, 0, 1, 1, 183, 1, 1, 1, '2023-04-20 00:00:00', '2025-04-23 06:25:05', '2026-06-30 09:03:06'),
+(128, 1, 'catalog/demo/news/id126/128_preview.webp', '', 2, 0, 1, 1, 231, 1, 1, 1, '2023-04-19 00:00:00', '2025-04-23 06:25:05', '2026-06-20 11:29:01'),
+(126, 1, 'catalog/demo/news/id126/126_preview.webp', '', 1, 0, 1, 1, 184, 1, 1, 1, '2023-04-20 00:00:00', '2025-04-23 06:25:05', '2026-06-30 09:03:06'),
 (129, 1, 'catalog/demo/news/id129/129_preview.webp', '', 1, 0, 1, 1, 233, 1, 1, 1, '2023-04-19 00:00:00', '2026-02-20 10:47:45', '2026-03-07 17:20:32'),
 (130, 1, 'catalog/demo/news/id130/130_preview.webp', '', 1, 0, 1, 1, 134, 1, 1, 1, '2023-04-15 00:00:00', '2026-02-26 10:23:31', '2026-03-07 17:26:21'),
 (131, 1, 'catalog/demo/news/id131/131_preview.webp', '', 1, 0, 1, 1, 532, 1, 1, 1, '2026-02-26 00:00:00', '2026-02-26 10:39:09', '2026-03-07 16:59:46'),
@@ -198,7 +176,7 @@ INSERT INTO `oc_article` (`article_id`, `user_id`, `image`, `video`, `sort_order
 (149, 1, 'catalog/demo/news/id149/149_preview.webp', '', 1, 0, 1, 1, 647, 1, 1, 1, '2026-02-28 00:00:00', '2026-02-28 15:47:45', '2026-03-07 16:40:13'),
 (150, 1, 'catalog/demo/news/id150/150_preview.webp', '', 1, 0, 1, 1, 447, 1, 1, 1, '2026-02-28 00:00:00', '2026-02-28 16:14:53', '2026-03-07 16:44:06'),
 (151, 1, 'catalog/demo/news/id151/151_preview.webp', '', 1, 0, 1, 1, 234, 1, 1, 1, '2026-02-05 00:00:00', '2026-03-05 10:00:04', '2026-03-07 17:16:40'),
-(152, 1, 'catalog/demo/news/id152/152_preview.webp', '', 1, 0, 1, 1, 764, 1, 1, 1, '2026-03-05 00:00:00', '2026-03-05 11:19:17', '2026-06-20 10:47:49');
+(152, 1, 'catalog/demo/news/id152/152_preview.webp', '', 1, 0, 1, 1, 766, 1, 1, 1, '2026-03-05 00:00:00', '2026-03-05 11:19:17', '2026-06-20 10:47:49');
 
 -- --------------------------------------------------------
 
@@ -207,15 +185,15 @@ INSERT INTO `oc_article` (`article_id`, `user_id`, `image`, `video`, `sort_order
 --
 
 CREATE TABLE `oc_article_description` (
-  `article_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_description` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_keyword` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_h1` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tag` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `article_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_keyword` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_h1` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tag` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -288,11 +266,11 @@ INSERT INTO `oc_article_description` (`article_id`, `language_id`, `name`, `desc
 --
 
 CREATE TABLE `oc_article_image` (
-  `article_image_id` int(11) NOT NULL,
-  `article_id` int(11) NOT NULL,
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `title` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `sort_order` int(3) NOT NULL DEFAULT '0'
+  `article_image_id` int NOT NULL,
+  `article_id` int NOT NULL,
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `title` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `sort_order` int NOT NULL DEFAULT '0'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -365,8 +343,8 @@ INSERT INTO `oc_article_image` (`article_image_id`, `article_id`, `image`, `titl
 --
 
 CREATE TABLE `oc_article_related` (
-  `article_id` int(11) NOT NULL,
-  `related_id` int(11) NOT NULL
+  `article_id` int NOT NULL,
+  `related_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -386,8 +364,8 @@ INSERT INTO `oc_article_related` (`article_id`, `related_id`) VALUES
 --
 
 CREATE TABLE `oc_article_related_mn` (
-  `article_id` int(11) NOT NULL,
-  `manufacturer_id` int(11) NOT NULL
+  `article_id` int NOT NULL,
+  `manufacturer_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -397,8 +375,8 @@ CREATE TABLE `oc_article_related_mn` (
 --
 
 CREATE TABLE `oc_article_related_product` (
-  `article_id` int(11) NOT NULL,
-  `product_id` int(11) NOT NULL
+  `article_id` int NOT NULL,
+  `product_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -420,8 +398,8 @@ INSERT INTO `oc_article_related_product` (`article_id`, `product_id`) VALUES
 --
 
 CREATE TABLE `oc_article_related_wb` (
-  `article_id` int(11) NOT NULL,
-  `category_id` int(11) NOT NULL
+  `article_id` int NOT NULL,
+  `category_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -431,8 +409,8 @@ CREATE TABLE `oc_article_related_wb` (
 --
 
 CREATE TABLE `oc_article_to_blog_category` (
-  `article_id` int(11) NOT NULL,
-  `blog_category_id` int(11) NOT NULL,
+  `article_id` int NOT NULL,
+  `blog_category_id` int NOT NULL,
   `main_blog_category` tinyint(1) NOT NULL DEFAULT '0'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -476,8 +454,8 @@ INSERT INTO `oc_article_to_blog_category` (`article_id`, `blog_category_id`, `ma
 --
 
 CREATE TABLE `oc_article_to_download` (
-  `article_id` int(11) NOT NULL,
-  `download_id` int(11) NOT NULL
+  `article_id` int NOT NULL,
+  `download_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -494,9 +472,9 @@ INSERT INTO `oc_article_to_download` (`article_id`, `download_id`) VALUES
 --
 
 CREATE TABLE `oc_article_to_layout` (
-  `article_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL,
-  `layout_id` int(11) NOT NULL
+  `article_id` int NOT NULL,
+  `store_id` int NOT NULL,
+  `layout_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -539,8 +517,8 @@ INSERT INTO `oc_article_to_layout` (`article_id`, `store_id`, `layout_id`) VALUE
 --
 
 CREATE TABLE `oc_article_to_store` (
-  `article_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL DEFAULT '0'
+  `article_id` int NOT NULL,
+  `store_id` int NOT NULL DEFAULT '0'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -583,10 +561,10 @@ INSERT INTO `oc_article_to_store` (`article_id`, `store_id`) VALUES
 --
 
 CREATE TABLE `oc_attribute` (
-  `attribute_id` int(11) NOT NULL,
-  `attribute_group_id` int(11) NOT NULL,
-  `sort_order` int(3) NOT NULL,
-  `icon` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `attribute_id` int NOT NULL,
+  `attribute_group_id` int NOT NULL,
+  `sort_order` int NOT NULL,
+  `icon` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -650,11 +628,11 @@ INSERT INTO `oc_attribute` (`attribute_id`, `attribute_group_id`, `sort_order`, 
 --
 
 CREATE TABLE `oc_attribute_description` (
-  `attribute_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `name` varchar(512) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `hint` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `default_values` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `attribute_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `name` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `hint` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `default_values` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -766,8 +744,8 @@ INSERT INTO `oc_attribute_description` (`attribute_id`, `language_id`, `name`, `
 --
 
 CREATE TABLE `oc_attribute_group` (
-  `attribute_group_id` int(11) NOT NULL,
-  `sort_order` int(3) NOT NULL
+  `attribute_group_id` int NOT NULL,
+  `sort_order` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -784,9 +762,9 @@ INSERT INTO `oc_attribute_group` (`attribute_group_id`, `sort_order`) VALUES
 --
 
 CREATE TABLE `oc_attribute_group_description` (
-  `attribute_group_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL
+  `attribute_group_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -804,8 +782,8 @@ INSERT INTO `oc_attribute_group_description` (`attribute_group_id`, `language_id
 --
 
 CREATE TABLE `oc_banner` (
-  `banner_id` int(11) NOT NULL,
-  `name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `banner_id` int NOT NULL,
+  `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `status` tinyint(1) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -824,13 +802,13 @@ INSERT INTO `oc_banner` (`banner_id`, `name`, `status`) VALUES
 --
 
 CREATE TABLE `oc_banner_image` (
-  `banner_image_id` int(11) NOT NULL,
-  `banner_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `title` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `link` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `sort_order` int(3) NOT NULL DEFAULT '0'
+  `banner_image_id` int NOT NULL,
+  `banner_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `title` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `link` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `sort_order` int NOT NULL DEFAULT '0'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -866,12 +844,12 @@ INSERT INTO `oc_banner_image` (`banner_image_id`, `banner_id`, `language_id`, `t
 --
 
 CREATE TABLE `oc_blog_category` (
-  `blog_category_id` int(11) NOT NULL,
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `parent_id` int(11) NOT NULL DEFAULT '0',
+  `blog_category_id` int NOT NULL,
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `parent_id` int NOT NULL DEFAULT '0',
   `top` tinyint(1) NOT NULL,
-  `column` int(3) NOT NULL,
-  `sort_order` int(3) NOT NULL DEFAULT '0',
+  `column` int NOT NULL,
+  `sort_order` int NOT NULL DEFAULT '0',
   `status` tinyint(1) NOT NULL,
   `noindex` tinyint(1) NOT NULL DEFAULT '1',
   `date_added` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
@@ -883,7 +861,7 @@ CREATE TABLE `oc_blog_category` (
 --
 
 INSERT INTO `oc_blog_category` (`blog_category_id`, `image`, `parent_id`, `top`, `column`, `sort_order`, `status`, `noindex`, `date_added`, `date_modified`) VALUES
-(72, '', 0, 1, 0, 1, 1, 1, '2022-11-12 15:58:05', '2026-03-06 10:09:02'),
+(72, '', 0, 1, 0, 1, 1, 1, '2022-11-12 15:58:05', '2026-12-17 15:05:45'),
 (73, 'catalog/favicon.png', 0, 1, 0, 2, 1, 1, '2022-11-14 14:42:55', '2026-06-19 22:28:09');
 
 -- --------------------------------------------------------
@@ -893,14 +871,14 @@ INSERT INTO `oc_blog_category` (`blog_category_id`, `image`, `parent_id`, `top`,
 --
 
 CREATE TABLE `oc_blog_category_description` (
-  `blog_category_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
-  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_description` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_keyword` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_h1` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `blog_category_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_keyword` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_h1` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -908,9 +886,9 @@ CREATE TABLE `oc_blog_category_description` (
 --
 
 INSERT INTO `oc_blog_category_description` (`blog_category_id`, `language_id`, `name`, `description`, `meta_description`, `meta_keyword`, `meta_title`, `meta_h1`) VALUES
-(72, 2, 'Warm Up', '&lt;p dir=&quot;auto&quot; style=&quot;white-space-collapse: preserve;&quot;&gt;I gently, subtly, and without being pushy lead the target audience to the realization that OpenCart is a really solid engine, especially for online stores, but actually for any kind of business website in general. But out of the box it falls short, and that’s exactly why you absolutely need to use my fork. Not convinced? Drop a comment below on what needs improvement, I’ll genuinely appreciate constructive feedback 😉&lt;/p&gt;', 'Why OpenCart is still alive and good. Honest overview: pros, cons, pitfalls and how I avoid them. Real developer experience - no ads.', '', '', ''),
-(73, 2, 'Features', '&lt;p dir=&quot;auto&quot; style=&quot;white-space-collapse: preserve;&quot;&gt;Here you’ll find some pretty provocative texts about the harsh realities of default OpenCart and the features I hacked in myself. If you’re a fragile snowflake who doesn’t drink, doesn’t smoke, and never swears, better turn back now, there’s a solid chance you’ll shit bricks.&lt;/p&gt;', 'Meta description example for blog category', '', '', ''),
 (72, 1, 'Прогрев', '&lt;p&gt;Плавно, вкрадчиво и ненавязчиво подвожу целевую аудиторию к тому что OpenCart классный движок для интернет-магазинов в частности и для любых бизнес-сайтов в общем. Но из коробки он не дотягивает и именно поэтому тебе непременно нужно пользоваться моим форком. Не убедил? Напиши в комменатариях где доработать, буду признателен за конструктивный фидбэк&amp;nbsp;😉&lt;/p&gt;', 'Почему OpenCart до сих пор жив и даже хорош. Честный прогрев без воды: плюсы, минусы, грабли и как я их обхожу. Не реклама - реальный опыт реального разрабочика.', '', 'Прогрев', 'Прогрев'),
+(73, 2, 'Features', '&lt;p dir=&quot;auto&quot; style=&quot;white-space-collapse: preserve;&quot;&gt;Here you’ll find some pretty provocative texts about the harsh realities of default OpenCart and the features I hacked in myself. If you’re a fragile snowflake who doesn’t drink, doesn’t smoke, and never swears, better turn back now, there’s a solid chance you’ll shit bricks.&lt;/p&gt;', 'Meta description example for blog category', '', '', ''),
+(72, 2, 'Warm Up', '&lt;p dir=&quot;auto&quot; style=&quot;white-space-collapse: preserve;&quot;&gt;I gently, subtly, and without being pushy lead the target audience to the realization that OpenCart is a really solid engine, especially for online stores, but actually for any kind of business website in general. But out of the box it falls short, and that’s exactly why you absolutely need to use my fork. Not convinced? Drop a comment below on what needs improvement, I’ll genuinely appreciate constructive feedback 😉&lt;/p&gt;', 'Why OpenCart is still alive and good. Honest overview: pros, cons, pitfalls and how I avoid them. Real developer experience - no ads.', '', '', ''),
 (73, 1, 'Фичи', '&lt;p&gt;Здесь немного провокационных текстов о реалиях дефолтного OpenCart и запиленных мною фичах. Если ты ранимая снежинка, которая не пьёт, не курит и не ругается матом, лучше дальше не ходи, есть вероятность просраться кирпичами.&lt;/p&gt;', 'Пример мета-описания для категории блога', '', '', '');
 
 -- --------------------------------------------------------
@@ -920,9 +898,9 @@ INSERT INTO `oc_blog_category_description` (`blog_category_id`, `language_id`, `
 --
 
 CREATE TABLE `oc_blog_category_path` (
-  `blog_category_id` int(11) NOT NULL,
-  `path_id` int(11) NOT NULL,
-  `level` int(11) NOT NULL
+  `blog_category_id` int NOT NULL,
+  `path_id` int NOT NULL,
+  `level` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -940,9 +918,9 @@ INSERT INTO `oc_blog_category_path` (`blog_category_id`, `path_id`, `level`) VAL
 --
 
 CREATE TABLE `oc_blog_category_to_layout` (
-  `blog_category_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL,
-  `layout_id` int(11) NOT NULL
+  `blog_category_id` int NOT NULL,
+  `store_id` int NOT NULL,
+  `layout_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -951,7 +929,7 @@ CREATE TABLE `oc_blog_category_to_layout` (
 
 INSERT INTO `oc_blog_category_to_layout` (`blog_category_id`, `store_id`, `layout_id`) VALUES
 (73, 0, 0),
-(72, 0, 0);
+(72, 0, 23);
 
 -- --------------------------------------------------------
 
@@ -960,8 +938,8 @@ INSERT INTO `oc_blog_category_to_layout` (`blog_category_id`, `store_id`, `layou
 --
 
 CREATE TABLE `oc_blog_category_to_store` (
-  `blog_category_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL
+  `blog_category_id` int NOT NULL,
+  `store_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -979,13 +957,13 @@ INSERT INTO `oc_blog_category_to_store` (`blog_category_id`, `store_id`) VALUES
 --
 
 CREATE TABLE `oc_cart` (
-  `cart_id` int(11) UNSIGNED NOT NULL,
-  `api_id` int(11) NOT NULL,
-  `customer_id` int(11) NOT NULL,
-  `session_id` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `product_id` int(11) NOT NULL,
-  `recurring_id` int(11) NOT NULL,
-  `option` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `cart_id` int UNSIGNED NOT NULL,
+  `api_id` int NOT NULL,
+  `customer_id` int NOT NULL,
+  `session_id` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `product_id` int NOT NULL,
+  `recurring_id` int NOT NULL,
+  `option` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `quantity` decimal(12,4) NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -997,14 +975,14 @@ CREATE TABLE `oc_cart` (
 --
 
 CREATE TABLE `oc_category` (
-  `category_id` int(11) NOT NULL,
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `parent_id` int(11) NOT NULL DEFAULT '0',
+  `category_id` int NOT NULL,
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `parent_id` int NOT NULL DEFAULT '0',
   `top` tinyint(1) NOT NULL,
-  `column` int(3) NOT NULL,
-  `sort_order` int(3) NOT NULL DEFAULT '0',
-  `sort_param` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `sort_direction` varchar(4) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `column` int NOT NULL,
+  `sort_order` int NOT NULL DEFAULT '0',
+  `sort_param` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `sort_direction` varchar(4) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `status` tinyint(1) NOT NULL,
   `date_added` datetime NOT NULL,
   `date_modified` datetime NOT NULL,
@@ -1071,15 +1049,15 @@ INSERT INTO `oc_category` (`category_id`, `image`, `parent_id`, `top`, `column`,
 --
 
 CREATE TABLE `oc_category_description` (
-  `category_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_description` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_keyword` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_h1` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `stickers` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `category_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_keyword` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_h1` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `stickers` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -1189,8 +1167,8 @@ INSERT INTO `oc_category_description` (`category_id`, `language_id`, `name`, `de
 --
 
 CREATE TABLE `oc_category_filter` (
-  `category_id` int(11) NOT NULL,
-  `filter_id` int(11) NOT NULL
+  `category_id` int NOT NULL,
+  `filter_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -1220,9 +1198,9 @@ INSERT INTO `oc_category_filter` (`category_id`, `filter_id`) VALUES
 --
 
 CREATE TABLE `oc_category_path` (
-  `category_id` int(11) NOT NULL,
-  `path_id` int(11) NOT NULL,
-  `level` int(11) NOT NULL
+  `category_id` int NOT NULL,
+  `path_id` int NOT NULL,
+  `level` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -1324,9 +1302,9 @@ INSERT INTO `oc_category_path` (`category_id`, `path_id`, `level`) VALUES
 --
 
 CREATE TABLE `oc_category_to_layout` (
-  `category_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL,
-  `layout_id` int(11) NOT NULL
+  `category_id` int NOT NULL,
+  `store_id` int NOT NULL,
+  `layout_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -1348,8 +1326,8 @@ INSERT INTO `oc_category_to_layout` (`category_id`, `store_id`, `layout_id`) VAL
 --
 
 CREATE TABLE `oc_category_to_store` (
-  `category_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL
+  `category_id` int NOT NULL,
+  `store_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -1412,11 +1390,11 @@ INSERT INTO `oc_category_to_store` (`category_id`, `store_id`) VALUES
 --
 
 CREATE TABLE `oc_country` (
-  `country_id` int(11) NOT NULL,
-  `name` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `iso_code_2` varchar(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `iso_code_3` varchar(3) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `address_format` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `country_id` int NOT NULL,
+  `name` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `iso_code_2` varchar(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `iso_code_3` varchar(3) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `address_format` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `postcode_required` tinyint(1) NOT NULL,
   `status` tinyint(1) NOT NULL DEFAULT '1'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -1687,18 +1665,18 @@ INSERT INTO `oc_country` (`country_id`, `name`, `iso_code_2`, `iso_code_3`, `add
 --
 
 CREATE TABLE `oc_coupon` (
-  `coupon_id` int(11) NOT NULL,
-  `name` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `code` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `type` char(1) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `coupon_id` int NOT NULL,
+  `name` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `code` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `type` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `discount` decimal(15,4) NOT NULL,
   `logged` tinyint(1) NOT NULL,
   `shipping` tinyint(1) NOT NULL,
   `total` decimal(15,4) NOT NULL,
   `date_start` date NOT NULL DEFAULT '0000-00-00',
   `date_end` date NOT NULL DEFAULT '0000-00-00',
-  `uses_total` int(11) NOT NULL,
-  `uses_customer` varchar(11) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `uses_total` int NOT NULL,
+  `uses_customer` varchar(11) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `status` tinyint(1) NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -1717,8 +1695,8 @@ INSERT INTO `oc_coupon` (`coupon_id`, `name`, `code`, `type`, `discount`, `logge
 --
 
 CREATE TABLE `oc_coupon_category` (
-  `coupon_id` int(11) NOT NULL,
-  `category_id` int(11) NOT NULL
+  `coupon_id` int NOT NULL,
+  `category_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -1728,10 +1706,10 @@ CREATE TABLE `oc_coupon_category` (
 --
 
 CREATE TABLE `oc_coupon_history` (
-  `coupon_history_id` int(11) NOT NULL,
-  `coupon_id` int(11) NOT NULL,
-  `order_id` int(11) NOT NULL,
-  `customer_id` int(11) NOT NULL,
+  `coupon_history_id` int NOT NULL,
+  `coupon_id` int NOT NULL,
+  `order_id` int NOT NULL,
+  `customer_id` int NOT NULL,
   `amount` decimal(15,4) NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -1743,9 +1721,9 @@ CREATE TABLE `oc_coupon_history` (
 --
 
 CREATE TABLE `oc_coupon_product` (
-  `coupon_product_id` int(11) NOT NULL,
-  `coupon_id` int(11) NOT NULL,
-  `product_id` int(11) NOT NULL
+  `coupon_product_id` int NOT NULL,
+  `coupon_id` int NOT NULL,
+  `product_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -1755,12 +1733,12 @@ CREATE TABLE `oc_coupon_product` (
 --
 
 CREATE TABLE `oc_currency` (
-  `currency_id` int(11) NOT NULL,
-  `title` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `code` varchar(3) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `symbol_left` varchar(12) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `symbol_right` varchar(12) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `decimal_place` char(1) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `currency_id` int NOT NULL,
+  `title` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `code` varchar(3) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `symbol_left` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `symbol_right` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `decimal_place` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `value` double(15,8) NOT NULL,
   `status` tinyint(1) NOT NULL,
   `date_modified` datetime NOT NULL
@@ -1771,8 +1749,8 @@ CREATE TABLE `oc_currency` (
 --
 
 INSERT INTO `oc_currency` (`currency_id`, `title`, `code`, `symbol_left`, `symbol_right`, `decimal_place`, `value`, `status`, `date_modified`) VALUES
-(1, 'Рубль', 'RUB', '', ' ₽', '0', 1.00000000, 1, '2026-08-04 09:09:31'),
-(2, 'US Dollar', 'USD', '$', '', '2', 0.01248927, 1, '2026-08-04 09:09:31');
+(1, 'Рубль', 'RUB', '', ' ₽', '0', 1.00000000, 1, '2026-12-18 18:46:58'),
+(2, 'US Dollar', 'USD', '$', '', '2', 0.01198383, 1, '2026-12-18 18:46:58');
 
 -- --------------------------------------------------------
 
@@ -1781,27 +1759,27 @@ INSERT INTO `oc_currency` (`currency_id`, `title`, `code`, `symbol_left`, `symbo
 --
 
 CREATE TABLE `oc_customer` (
-  `customer_id` int(11) NOT NULL,
-  `customer_group_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL DEFAULT '0',
-  `language_id` int(11) NOT NULL,
-  `firstname` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `lastname` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email` varchar(96) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `telephone` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `fax` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `password` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `salt` varchar(9) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `cart` text COLLATE utf8mb4_unicode_ci,
-  `wishlist` text COLLATE utf8mb4_unicode_ci,
+  `customer_id` int NOT NULL,
+  `customer_group_id` int NOT NULL,
+  `store_id` int NOT NULL DEFAULT '0',
+  `language_id` int NOT NULL,
+  `firstname` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lastname` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(96) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `telephone` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fax` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `password` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `salt` varchar(9) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `cart` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
+  `wishlist` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `newsletter` tinyint(1) NOT NULL DEFAULT '0',
-  `address_id` int(11) NOT NULL DEFAULT '0',
-  `custom_field` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `address_id` int NOT NULL DEFAULT '0',
+  `custom_field` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `status` tinyint(1) NOT NULL,
   `safe` tinyint(1) NOT NULL,
-  `token` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `code` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `token` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `code` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -1812,11 +1790,11 @@ CREATE TABLE `oc_customer` (
 --
 
 CREATE TABLE `oc_customer_activity` (
-  `customer_activity_id` int(11) NOT NULL,
-  `customer_id` int(11) NOT NULL,
-  `key` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `data` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `customer_activity_id` int NOT NULL,
+  `customer_id` int NOT NULL,
+  `key` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `data` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -1827,15 +1805,15 @@ CREATE TABLE `oc_customer_activity` (
 --
 
 CREATE TABLE `oc_customer_affiliate` (
-  `customer_id` int(11) NOT NULL,
-  `company` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `website` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tracking` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `clicks` int(11) NOT NULL,
+  `customer_id` int NOT NULL,
+  `company` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `website` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tracking` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `clicks` int NOT NULL,
   `commission` decimal(4,2) NOT NULL DEFAULT '0.00',
-  `tax` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payment_details` varchar(1024) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `custom_field` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tax` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payment_details` varchar(1024) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `custom_field` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `status` tinyint(1) NOT NULL,
   `date_added` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -1847,9 +1825,9 @@ CREATE TABLE `oc_customer_affiliate` (
 --
 
 CREATE TABLE `oc_customer_approval` (
-  `customer_approval_id` int(11) NOT NULL,
-  `customer_id` int(11) NOT NULL,
-  `type` varchar(9) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `customer_approval_id` int NOT NULL,
+  `customer_id` int NOT NULL,
+  `type` varchar(9) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -1860,9 +1838,9 @@ CREATE TABLE `oc_customer_approval` (
 --
 
 CREATE TABLE `oc_customer_auth` (
-  `customer_id` int(11) NOT NULL,
-  `provider_user_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `provider` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `customer_id` int NOT NULL,
+  `provider_user_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `provider` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `created_at` datetime DEFAULT CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -1873,9 +1851,9 @@ CREATE TABLE `oc_customer_auth` (
 --
 
 CREATE TABLE `oc_customer_group` (
-  `customer_group_id` int(11) NOT NULL,
-  `approval` int(1) NOT NULL,
-  `sort_order` int(3) NOT NULL
+  `customer_group_id` int NOT NULL,
+  `approval` int NOT NULL,
+  `sort_order` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -1892,10 +1870,10 @@ INSERT INTO `oc_customer_group` (`customer_group_id`, `approval`, `sort_order`) 
 --
 
 CREATE TABLE `oc_customer_group_description` (
-  `customer_group_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `name` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `customer_group_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `name` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -1913,9 +1891,9 @@ INSERT INTO `oc_customer_group_description` (`customer_group_id`, `language_id`,
 --
 
 CREATE TABLE `oc_customer_history` (
-  `customer_history_id` int(11) NOT NULL,
-  `customer_id` int(11) NOT NULL,
-  `comment` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `customer_history_id` int NOT NULL,
+  `customer_id` int NOT NULL,
+  `comment` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -1926,9 +1904,9 @@ CREATE TABLE `oc_customer_history` (
 --
 
 CREATE TABLE `oc_customer_ip` (
-  `customer_ip_id` int(11) NOT NULL,
-  `customer_id` int(11) NOT NULL,
-  `ip` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `customer_ip_id` int NOT NULL,
+  `customer_id` int NOT NULL,
+  `ip` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -1939,10 +1917,10 @@ CREATE TABLE `oc_customer_ip` (
 --
 
 CREATE TABLE `oc_customer_login` (
-  `customer_login_id` int(11) NOT NULL,
-  `email` varchar(96) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `total` int(4) NOT NULL,
+  `customer_login_id` int NOT NULL,
+  `email` varchar(96) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `total` int NOT NULL,
   `date_added` datetime NOT NULL,
   `date_modified` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -1954,10 +1932,10 @@ CREATE TABLE `oc_customer_login` (
 --
 
 CREATE TABLE `oc_customer_online` (
-  `ip` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `customer_id` int(11) NOT NULL,
-  `url` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `referer` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `customer_id` int NOT NULL,
+  `url` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `referer` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -1968,11 +1946,11 @@ CREATE TABLE `oc_customer_online` (
 --
 
 CREATE TABLE `oc_customer_reward` (
-  `customer_reward_id` int(11) NOT NULL,
-  `customer_id` int(11) NOT NULL DEFAULT '0',
-  `order_id` int(11) NOT NULL DEFAULT '0',
-  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `points` int(8) NOT NULL DEFAULT '0',
+  `customer_reward_id` int NOT NULL,
+  `customer_id` int NOT NULL DEFAULT '0',
+  `order_id` int NOT NULL DEFAULT '0',
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `points` int NOT NULL DEFAULT '0',
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -1983,16 +1961,16 @@ CREATE TABLE `oc_customer_reward` (
 --
 
 CREATE TABLE `oc_customer_search` (
-  `customer_search_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `customer_id` int(11) NOT NULL,
-  `keyword` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `category_id` int(11) DEFAULT NULL,
+  `customer_search_id` int NOT NULL,
+  `store_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `customer_id` int NOT NULL,
+  `keyword` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `category_id` int DEFAULT NULL,
   `sub_category` tinyint(1) NOT NULL,
   `description` tinyint(1) NOT NULL,
-  `products` int(11) NOT NULL,
-  `ip` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `products` int NOT NULL,
+  `ip` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -2003,12 +1981,12 @@ CREATE TABLE `oc_customer_search` (
 --
 
 CREATE TABLE `oc_customer_transaction` (
-  `customer_transaction_id` int(11) NOT NULL,
-  `customer_id` int(11) NOT NULL,
-  `order_id` int(11) NOT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `customer_transaction_id` int NOT NULL,
+  `customer_id` int NOT NULL,
+  `order_id` int NOT NULL,
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `amount` decimal(15,4) NOT NULL,
-  `status` tinyint(4) NOT NULL DEFAULT '1',
+  `status` tinyint NOT NULL DEFAULT '1',
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -2019,8 +1997,8 @@ CREATE TABLE `oc_customer_transaction` (
 --
 
 CREATE TABLE `oc_customer_wishlist` (
-  `customer_id` int(11) NOT NULL,
-  `product_id` int(11) NOT NULL,
+  `customer_id` int NOT NULL,
+  `product_id` int NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -2041,13 +2019,13 @@ INSERT INTO `oc_customer_wishlist` (`customer_id`, `product_id`, `date_added`) V
 --
 
 CREATE TABLE `oc_custom_field` (
-  `custom_field_id` int(11) NOT NULL,
-  `type` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `value` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `validation` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `location` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `custom_field_id` int NOT NULL,
+  `type` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `value` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `validation` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `location` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `status` tinyint(1) NOT NULL,
-  `sort_order` int(3) NOT NULL
+  `sort_order` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -2057,8 +2035,8 @@ CREATE TABLE `oc_custom_field` (
 --
 
 CREATE TABLE `oc_custom_field_customer_group` (
-  `custom_field_id` int(11) NOT NULL,
-  `customer_group_id` int(11) NOT NULL,
+  `custom_field_id` int NOT NULL,
+  `customer_group_id` int NOT NULL,
   `required` tinyint(1) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -2069,9 +2047,9 @@ CREATE TABLE `oc_custom_field_customer_group` (
 --
 
 CREATE TABLE `oc_custom_field_description` (
-  `custom_field_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `name` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL
+  `custom_field_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `name` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -2081,9 +2059,9 @@ CREATE TABLE `oc_custom_field_description` (
 --
 
 CREATE TABLE `oc_custom_field_value` (
-  `custom_field_value_id` int(11) NOT NULL,
-  `custom_field_id` int(11) NOT NULL,
-  `sort_order` int(3) NOT NULL
+  `custom_field_value_id` int NOT NULL,
+  `custom_field_id` int NOT NULL,
+  `sort_order` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -2093,10 +2071,10 @@ CREATE TABLE `oc_custom_field_value` (
 --
 
 CREATE TABLE `oc_custom_field_value_description` (
-  `custom_field_value_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `custom_field_id` int(11) NOT NULL,
-  `name` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL
+  `custom_field_value_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `custom_field_id` int NOT NULL,
+  `name` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -2106,9 +2084,9 @@ CREATE TABLE `oc_custom_field_value_description` (
 --
 
 CREATE TABLE `oc_download` (
-  `download_id` int(11) NOT NULL,
-  `filename` varchar(160) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `mask` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `download_id` int NOT NULL,
+  `filename` varchar(160) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mask` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -2126,9 +2104,9 @@ INSERT INTO `oc_download` (`download_id`, `filename`, `mask`, `date_added`) VALU
 --
 
 CREATE TABLE `oc_download_description` (
-  `download_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL
+  `download_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2146,12 +2124,12 @@ INSERT INTO `oc_download_description` (`download_id`, `language_id`, `name`) VAL
 --
 
 CREATE TABLE `oc_event` (
-  `event_id` int(11) NOT NULL,
-  `code` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `trigger` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `action` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `event_id` int NOT NULL,
+  `code` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `trigger` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `action` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `status` tinyint(1) NOT NULL,
-  `sort_order` int(3) NOT NULL
+  `sort_order` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2215,9 +2193,9 @@ INSERT INTO `oc_event` (`event_id`, `code`, `trigger`, `action`, `status`, `sort
 --
 
 CREATE TABLE `oc_extension` (
-  `extension_id` int(11) NOT NULL,
-  `type` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `code` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL
+  `extension_id` int NOT NULL,
+  `type` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `code` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2284,7 +2262,6 @@ INSERT INTO `oc_extension` (`extension_id`, `type`, `code`) VALUES
 (79, 'module', 'store'),
 (93, 'module', 'extheme'),
 (94, 'module', 'privacy'),
-(112, 'feed', 'sitemap'),
 (119, 'captcha', 'excaptcha'),
 (122, 'payment', 'excrypto');
 
@@ -2295,9 +2272,9 @@ INSERT INTO `oc_extension` (`extension_id`, `type`, `code`) VALUES
 --
 
 CREATE TABLE `oc_extension_install` (
-  `extension_install_id` int(11) NOT NULL,
-  `extension_download_id` int(11) NOT NULL,
-  `filename` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `extension_install_id` int NOT NULL,
+  `extension_download_id` int NOT NULL,
+  `filename` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -2308,9 +2285,9 @@ CREATE TABLE `oc_extension_install` (
 --
 
 CREATE TABLE `oc_extension_path` (
-  `extension_path_id` int(11) NOT NULL,
-  `extension_install_id` int(11) NOT NULL,
-  `path` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `extension_path_id` int NOT NULL,
+  `extension_install_id` int NOT NULL,
+  `path` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -2321,9 +2298,9 @@ CREATE TABLE `oc_extension_path` (
 --
 
 CREATE TABLE `oc_filter` (
-  `filter_id` int(11) NOT NULL,
-  `filter_group_id` int(11) NOT NULL,
-  `sort_order` int(3) NOT NULL
+  `filter_id` int NOT NULL,
+  `filter_group_id` int NOT NULL,
+  `sort_order` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2346,10 +2323,10 @@ INSERT INTO `oc_filter` (`filter_id`, `filter_group_id`, `sort_order`) VALUES
 --
 
 CREATE TABLE `oc_filter_description` (
-  `filter_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `filter_group_id` int(11) NOT NULL,
-  `name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL
+  `filter_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `filter_group_id` int NOT NULL,
+  `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2379,8 +2356,8 @@ INSERT INTO `oc_filter_description` (`filter_id`, `language_id`, `filter_group_i
 --
 
 CREATE TABLE `oc_filter_group` (
-  `filter_group_id` int(11) NOT NULL,
-  `sort_order` int(3) NOT NULL
+  `filter_group_id` int NOT NULL,
+  `sort_order` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2398,9 +2375,9 @@ INSERT INTO `oc_filter_group` (`filter_group_id`, `sort_order`) VALUES
 --
 
 CREATE TABLE `oc_filter_group_description` (
-  `filter_group_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL
+  `filter_group_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2420,53 +2397,53 @@ INSERT INTO `oc_filter_group_description` (`filter_group_id`, `language_id`, `na
 --
 
 CREATE TABLE `oc_fraudlabspro` (
-  `order_id` varchar(11) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_country_match` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_high_risk_country` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `distance_in_km` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `distance_in_mile` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip_address` varchar(15) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip_country` varchar(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip_continent` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip_region` varchar(21) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip_city` varchar(21) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip_latitude` varchar(21) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip_longitude` varchar(21) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip_timezone` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip_elevation` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip_domain` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip_mobile_mnc` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip_mobile_mcc` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip_mobile_brand` varchar(100) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip_netspeed` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip_isp_name` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip_usage_type` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_free_email` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_new_domain_name` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_proxy_ip_address` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_bin_found` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_bin_country_match` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_bin_name_match` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_bin_phone_match` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_bin_prepaid` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_address_ship_forward` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_bill_ship_city_match` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_bill_ship_state_match` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_bill_ship_country_match` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_bill_ship_postal_match` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_ip_blacklist` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_email_blacklist` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_credit_card_blacklist` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_device_blacklist` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `is_user_blacklist` char(2) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `fraudlabspro_score` char(3) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `fraudlabspro_distribution` char(3) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `fraudlabspro_status` char(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `fraudlabspro_id` char(15) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `fraudlabspro_error` char(3) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `fraudlabspro_message` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `fraudlabspro_credits` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `api_key` char(32) COLLATE utf8mb4_unicode_ci NOT NULL
+  `order_id` varchar(11) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_country_match` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_high_risk_country` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `distance_in_km` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `distance_in_mile` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_address` varchar(15) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_country` varchar(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_continent` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_region` varchar(21) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_city` varchar(21) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_latitude` varchar(21) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_longitude` varchar(21) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_timezone` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_elevation` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_domain` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_mobile_mnc` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_mobile_mcc` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_mobile_brand` varchar(100) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_netspeed` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_isp_name` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip_usage_type` varchar(30) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_free_email` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_new_domain_name` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_proxy_ip_address` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_bin_found` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_bin_country_match` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_bin_name_match` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_bin_phone_match` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_bin_prepaid` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_address_ship_forward` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_bill_ship_city_match` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_bill_ship_state_match` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_bill_ship_country_match` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_bill_ship_postal_match` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_ip_blacklist` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_email_blacklist` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_credit_card_blacklist` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_device_blacklist` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `is_user_blacklist` char(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fraudlabspro_score` char(3) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fraudlabspro_distribution` char(3) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fraudlabspro_status` char(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fraudlabspro_id` char(15) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fraudlabspro_error` char(3) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fraudlabspro_message` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fraudlabspro_credits` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `api_key` char(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -2476,9 +2453,9 @@ CREATE TABLE `oc_fraudlabspro` (
 --
 
 CREATE TABLE `oc_geo_zone` (
-  `geo_zone_id` int(11) NOT NULL,
-  `name` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `geo_zone_id` int NOT NULL,
+  `name` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL,
   `date_modified` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -2497,9 +2474,9 @@ INSERT INTO `oc_geo_zone` (`geo_zone_id`, `name`, `description`, `date_added`, `
 --
 
 CREATE TABLE `oc_googleshopping_category` (
-  `google_product_category` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `store_id` int(11) NOT NULL DEFAULT '0',
-  `category_id` int(11) NOT NULL
+  `google_product_category` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `store_id` int NOT NULL DEFAULT '0',
+  `category_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -2509,27 +2486,27 @@ CREATE TABLE `oc_googleshopping_category` (
 --
 
 CREATE TABLE `oc_googleshopping_product` (
-  `product_advertise_google_id` int(11) UNSIGNED NOT NULL,
-  `product_id` int(11) DEFAULT NULL,
-  `store_id` int(11) NOT NULL DEFAULT '0',
+  `product_advertise_google_id` int UNSIGNED NOT NULL,
+  `product_id` int DEFAULT NULL,
+  `store_id` int NOT NULL DEFAULT '0',
   `has_issues` tinyint(1) DEFAULT NULL,
-  `destination_status` enum('pending','approved','disapproved') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
-  `impressions` int(11) NOT NULL DEFAULT '0',
-  `clicks` int(11) NOT NULL DEFAULT '0',
-  `conversions` int(11) NOT NULL DEFAULT '0',
+  `destination_status` enum('pending','approved','disapproved') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'pending',
+  `impressions` int NOT NULL DEFAULT '0',
+  `clicks` int NOT NULL DEFAULT '0',
+  `conversions` int NOT NULL DEFAULT '0',
   `cost` decimal(15,4) NOT NULL DEFAULT '0.0000',
   `conversion_value` decimal(15,4) NOT NULL DEFAULT '0.0000',
-  `google_product_category` varchar(10) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `condition` enum('new','refurbished','used') COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `google_product_category` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `condition` enum('new','refurbished','used') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `adult` tinyint(1) DEFAULT NULL,
-  `multipack` int(11) DEFAULT NULL,
+  `multipack` int DEFAULT NULL,
   `is_bundle` tinyint(1) DEFAULT NULL,
-  `age_group` enum('newborn','infant','toddler','kids','adult') COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `color` int(11) DEFAULT NULL,
-  `gender` enum('male','female','unisex') COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `size_type` enum('regular','petite','plus','big and tall','maternity') COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `size_system` enum('AU','BR','CN','DE','EU','FR','IT','JP','MEX','UK','US') COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `size` int(11) DEFAULT NULL,
+  `age_group` enum('newborn','infant','toddler','kids','adult') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `color` int DEFAULT NULL,
+  `gender` enum('male','female','unisex') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `size_type` enum('regular','petite','plus','big and tall','maternity') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `size_system` enum('AU','BR','CN','DE','EU','FR','IT','JP','MEX','UK','US') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `size` int DEFAULT NULL,
   `is_modified` tinyint(1) NOT NULL DEFAULT '0'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -2548,13 +2525,13 @@ INSERT INTO `oc_googleshopping_product` (`product_advertise_google_id`, `product
 --
 
 CREATE TABLE `oc_googleshopping_product_status` (
-  `product_id` int(11) NOT NULL DEFAULT '0',
-  `store_id` int(11) NOT NULL DEFAULT '0',
-  `product_variation_id` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
-  `destination_statuses` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `data_quality_issues` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `item_level_issues` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `google_expiration_date` int(11) NOT NULL DEFAULT '0'
+  `product_id` int NOT NULL DEFAULT '0',
+  `store_id` int NOT NULL DEFAULT '0',
+  `product_variation_id` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `destination_statuses` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `data_quality_issues` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `item_level_issues` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `google_expiration_date` int NOT NULL DEFAULT '0'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -2564,9 +2541,9 @@ CREATE TABLE `oc_googleshopping_product_status` (
 --
 
 CREATE TABLE `oc_googleshopping_product_target` (
-  `product_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL DEFAULT '0',
-  `advertise_google_target_id` int(11) UNSIGNED NOT NULL
+  `product_id` int NOT NULL,
+  `store_id` int NOT NULL DEFAULT '0',
+  `advertise_google_target_id` int UNSIGNED NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -2576,15 +2553,15 @@ CREATE TABLE `oc_googleshopping_product_target` (
 --
 
 CREATE TABLE `oc_googleshopping_target` (
-  `advertise_google_target_id` int(11) UNSIGNED NOT NULL,
-  `store_id` int(11) NOT NULL DEFAULT '0',
-  `campaign_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
-  `country` varchar(2) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `advertise_google_target_id` int UNSIGNED NOT NULL,
+  `store_id` int NOT NULL DEFAULT '0',
+  `campaign_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `country` varchar(2) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
   `budget` decimal(15,4) NOT NULL DEFAULT '0.0000',
-  `feeds` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `status` enum('paused','active') COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'paused',
+  `feeds` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status` enum('paused','active') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'paused',
   `date_added` date DEFAULT NULL,
-  `roas` int(11) NOT NULL DEFAULT '0'
+  `roas` int NOT NULL DEFAULT '0'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -2594,18 +2571,18 @@ CREATE TABLE `oc_googleshopping_target` (
 --
 
 CREATE TABLE `oc_incoming` (
-  `incoming_id` int(11) NOT NULL,
-  `customer_id` int(11) NOT NULL DEFAULT '0',
-  `user_id` int(11) NOT NULL DEFAULT '0',
-  `name` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email` varchar(96) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `telephone` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `message` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `type` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `page_url` varchar(512) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `status` tinyint(4) NOT NULL DEFAULT '0',
-  `comment` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `incoming_id` int NOT NULL,
+  `customer_id` int NOT NULL DEFAULT '0',
+  `user_id` int NOT NULL DEFAULT '0',
+  `name` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(96) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `telephone` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `message` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `type` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `page_url` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `status` tinyint NOT NULL DEFAULT '0',
+  `comment` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL,
   `date_modified` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -2617,10 +2594,10 @@ CREATE TABLE `oc_incoming` (
 --
 
 CREATE TABLE `oc_information` (
-  `information_id` int(11) NOT NULL,
-  `top` int(1) NOT NULL DEFAULT '0',
-  `bottom` int(1) NOT NULL DEFAULT '0',
-  `sort_order` int(3) NOT NULL DEFAULT '0',
+  `information_id` int NOT NULL,
+  `top` int NOT NULL DEFAULT '0',
+  `bottom` int NOT NULL DEFAULT '0',
+  `sort_order` int NOT NULL DEFAULT '0',
   `status` tinyint(1) NOT NULL DEFAULT '1',
   `noindex` tinyint(1) NOT NULL DEFAULT '1'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -2644,14 +2621,14 @@ INSERT INTO `oc_information` (`information_id`, `top`, `bottom`, `sort_order`, `
 --
 
 CREATE TABLE `oc_information_description` (
-  `information_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `title` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_description` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_keyword` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_h1` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `information_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `title` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_keyword` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_h1` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2679,9 +2656,9 @@ INSERT INTO `oc_information_description` (`information_id`, `language_id`, `titl
 --
 
 CREATE TABLE `oc_information_to_layout` (
-  `information_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL,
-  `layout_id` int(11) NOT NULL
+  `information_id` int NOT NULL,
+  `store_id` int NOT NULL,
+  `layout_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2703,8 +2680,8 @@ INSERT INTO `oc_information_to_layout` (`information_id`, `store_id`, `layout_id
 --
 
 CREATE TABLE `oc_information_to_store` (
-  `information_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL
+  `information_id` int NOT NULL,
+  `store_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2726,13 +2703,13 @@ INSERT INTO `oc_information_to_store` (`information_id`, `store_id`) VALUES
 --
 
 CREATE TABLE `oc_language` (
-  `language_id` int(11) NOT NULL,
-  `name` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `code` varchar(5) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `locale` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `image` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `directory` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `sort_order` int(3) NOT NULL DEFAULT '0',
+  `language_id` int NOT NULL,
+  `name` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `code` varchar(5) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `locale` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `image` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `directory` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `sort_order` int NOT NULL DEFAULT '0',
   `status` tinyint(1) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -2751,8 +2728,8 @@ INSERT INTO `oc_language` (`language_id`, `name`, `code`, `locale`, `image`, `di
 --
 
 CREATE TABLE `oc_layout` (
-  `layout_id` int(11) NOT NULL,
-  `name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL
+  `layout_id` int NOT NULL,
+  `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2780,7 +2757,8 @@ INSERT INTO `oc_layout` (`layout_id`, `name`) VALUES
 (18, 'Новый товар'),
 (19, 'Акции'),
 (21, 'Login'),
-(22, 'Register');
+(22, 'Register'),
+(23, 'Кастомная категория блога');
 
 -- --------------------------------------------------------
 
@@ -2789,11 +2767,11 @@ INSERT INTO `oc_layout` (`layout_id`, `name`) VALUES
 --
 
 CREATE TABLE `oc_layout_module` (
-  `layout_module_id` int(11) NOT NULL,
-  `layout_id` int(11) NOT NULL,
-  `code` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `position` varchar(14) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `sort_order` int(3) NOT NULL
+  `layout_module_id` int NOT NULL,
+  `layout_id` int NOT NULL,
+  `code` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `position` varchar(14) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `sort_order` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2815,7 +2793,9 @@ INSERT INTO `oc_layout_module` (`layout_module_id`, `layout_id`, `code`, `positi
 (327, 1, 'special.38', 'content_top', 4),
 (326, 1, 'html.41', 'content_top', 3),
 (325, 1, 'anycategories.42', 'content_top', 2),
-(324, 1, 'slideshow.27', 'content_top', 1);
+(324, 1, 'slideshow.27', 'content_top', 1),
+(337, 16, 'html.41', 'content_top', 0),
+(338, 23, 'html.41', 'content_top', 0);
 
 -- --------------------------------------------------------
 
@@ -2824,10 +2804,10 @@ INSERT INTO `oc_layout_module` (`layout_module_id`, `layout_id`, `code`, `positi
 --
 
 CREATE TABLE `oc_layout_route` (
-  `layout_route_id` int(11) NOT NULL,
-  `layout_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL,
-  `route` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL
+  `layout_route_id` int NOT NULL,
+  `layout_id` int NOT NULL,
+  `store_id` int NOT NULL,
+  `route` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2847,15 +2827,16 @@ INSERT INTO `oc_layout_route` (`layout_route_id`, `layout_id`, `store_id`, `rout
 (45, 5, 0, 'product/manufacturer'),
 (52, 12, 0, 'product/compare'),
 (53, 13, 0, 'product/search'),
-(225, 14, 0, 'blog/latest'),
-(226, 15, 0, 'blog/category'),
-(227, 16, 0, 'blog/article'),
+(324, 14, 0, 'blog/latest'),
+(329, 15, 0, 'blog/category'),
+(325, 16, 0, 'blog/article'),
 (79, 17, 0, 'product/manufacturer/info'),
 (97, 18, 0, 'product/product'),
 (254, 1, 0, 'common/home'),
 (171, 19, 0, 'product/special'),
 (251, 22, 0, 'account/register'),
-(250, 21, 0, 'account/login');
+(250, 21, 0, 'account/login'),
+(327, 23, 0, 'blog/category');
 
 -- --------------------------------------------------------
 
@@ -2864,7 +2845,7 @@ INSERT INTO `oc_layout_route` (`layout_route_id`, `layout_id`, `store_id`, `rout
 --
 
 CREATE TABLE `oc_length_class` (
-  `length_class_id` int(11) NOT NULL,
+  `length_class_id` int NOT NULL,
   `value` decimal(15,8) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -2884,10 +2865,10 @@ INSERT INTO `oc_length_class` (`length_class_id`, `value`) VALUES
 --
 
 CREATE TABLE `oc_length_class_description` (
-  `length_class_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `title` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `unit` varchar(4) COLLATE utf8mb4_unicode_ci NOT NULL
+  `length_class_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `title` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `unit` varchar(4) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2909,21 +2890,21 @@ INSERT INTO `oc_length_class_description` (`length_class_id`, `language_id`, `ti
 --
 
 CREATE TABLE `oc_location` (
-  `location_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL,
-  `country_id` int(11) NOT NULL,
-  `zone_id` int(11) NOT NULL,
-  `city` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `name` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `postcode` varchar(16) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `address` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `telephone` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `fax` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `geocode` varchar(512) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `coords` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `open` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `comment` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `location_id` int NOT NULL,
+  `store_id` int NOT NULL,
+  `country_id` int NOT NULL,
+  `zone_id` int NOT NULL,
+  `city` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `name` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `postcode` varchar(16) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `address` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `telephone` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fax` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `geocode` varchar(512) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `coords` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `open` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `comment` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2941,10 +2922,10 @@ INSERT INTO `oc_location` (`location_id`, `store_id`, `country_id`, `zone_id`, `
 --
 
 CREATE TABLE `oc_manufacturer` (
-  `manufacturer_id` int(11) NOT NULL,
-  `name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `sort_order` int(3) NOT NULL,
+  `manufacturer_id` int NOT NULL,
+  `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `sort_order` int NOT NULL,
   `noindex` tinyint(1) NOT NULL DEFAULT '1'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -2967,14 +2948,14 @@ INSERT INTO `oc_manufacturer` (`manufacturer_id`, `name`, `image`, `sort_order`,
 --
 
 CREATE TABLE `oc_manufacturer_description` (
-  `manufacturer_id` int(11) NOT NULL DEFAULT '0',
-  `language_id` int(11) NOT NULL DEFAULT '0',
-  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description3` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_description` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_keyword` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_h1` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `manufacturer_id` int NOT NULL DEFAULT '0',
+  `language_id` int NOT NULL DEFAULT '0',
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description3` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_keyword` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_h1` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -2997,9 +2978,9 @@ INSERT INTO `oc_manufacturer_description` (`manufacturer_id`, `language_id`, `de
 --
 
 CREATE TABLE `oc_manufacturer_to_layout` (
-  `manufacturer_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL,
-  `layout_id` int(11) NOT NULL
+  `manufacturer_id` int NOT NULL,
+  `store_id` int NOT NULL,
+  `layout_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3016,8 +2997,8 @@ INSERT INTO `oc_manufacturer_to_layout` (`manufacturer_id`, `store_id`, `layout_
 --
 
 CREATE TABLE `oc_manufacturer_to_store` (
-  `manufacturer_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL
+  `manufacturer_id` int NOT NULL,
+  `store_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3039,11 +3020,11 @@ INSERT INTO `oc_manufacturer_to_store` (`manufacturer_id`, `store_id`) VALUES
 --
 
 CREATE TABLE `oc_marketing` (
-  `marketing_id` int(11) NOT NULL,
-  `name` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `code` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `clicks` int(5) NOT NULL DEFAULT '0',
+  `marketing_id` int NOT NULL,
+  `name` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `code` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `clicks` int NOT NULL DEFAULT '0',
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -3054,14 +3035,14 @@ CREATE TABLE `oc_marketing` (
 --
 
 CREATE TABLE `oc_modification` (
-  `modification_id` int(11) NOT NULL,
-  `extension_install_id` int(11) NOT NULL,
-  `name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `code` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `author` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `version` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `link` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `xml` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `modification_id` int NOT NULL,
+  `extension_install_id` int NOT NULL,
+  `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `code` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `author` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `version` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `link` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `xml` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `status` tinyint(1) NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -3073,10 +3054,10 @@ CREATE TABLE `oc_modification` (
 --
 
 CREATE TABLE `oc_modification_backup` (
-  `backup_id` int(11) NOT NULL,
-  `modification_id` int(11) NOT NULL,
-  `code` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `xml` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `backup_id` int NOT NULL,
+  `modification_id` int NOT NULL,
+  `code` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `xml` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -3087,10 +3068,10 @@ CREATE TABLE `oc_modification_backup` (
 --
 
 CREATE TABLE `oc_module` (
-  `module_id` int(11) NOT NULL,
-  `name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `code` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `setting` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `module_id` int NOT NULL,
+  `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `code` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `setting` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3117,9 +3098,9 @@ INSERT INTO `oc_module` (`module_id`, `name`, `code`, `setting`) VALUES
 --
 
 CREATE TABLE `oc_option` (
-  `option_id` int(11) NOT NULL,
-  `type` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `sort_order` int(3) NOT NULL
+  `option_id` int NOT NULL,
+  `type` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `sort_order` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3139,9 +3120,9 @@ INSERT INTO `oc_option` (`option_id`, `type`, `sort_order`) VALUES
 --
 
 CREATE TABLE `oc_option_description` (
-  `option_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `name` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL
+  `option_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `name` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3165,10 +3146,10 @@ INSERT INTO `oc_option_description` (`option_id`, `language_id`, `name`) VALUES
 --
 
 CREATE TABLE `oc_option_value` (
-  `option_value_id` int(11) NOT NULL,
-  `option_id` int(11) NOT NULL,
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `sort_order` int(3) NOT NULL
+  `option_value_id` int NOT NULL,
+  `option_id` int NOT NULL,
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `sort_order` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3205,10 +3186,10 @@ INSERT INTO `oc_option_value` (`option_value_id`, `option_id`, `image`, `sort_or
 --
 
 CREATE TABLE `oc_option_value_description` (
-  `option_value_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `option_id` int(11) NOT NULL,
-  `name` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL
+  `option_value_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `option_id` int NOT NULL,
+  `name` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3266,65 +3247,65 @@ INSERT INTO `oc_option_value_description` (`option_value_id`, `language_id`, `op
 --
 
 CREATE TABLE `oc_order` (
-  `order_id` int(11) NOT NULL,
-  `invoice_no` int(11) NOT NULL DEFAULT '0',
-  `invoice_prefix` varchar(26) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `store_id` int(11) NOT NULL DEFAULT '0',
-  `store_name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `store_url` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `customer_id` int(11) NOT NULL DEFAULT '0',
-  `customer_group_id` int(11) NOT NULL DEFAULT '0',
-  `firstname` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `lastname` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email` varchar(96) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `telephone` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `fax` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `custom_field` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payment_firstname` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payment_lastname` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payment_company` varchar(60) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payment_address_1` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payment_address_2` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payment_city` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payment_postcode` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payment_country` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payment_country_id` int(11) NOT NULL,
-  `payment_zone` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payment_zone_id` int(11) NOT NULL,
-  `payment_address_format` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payment_custom_field` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payment_method` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `payment_code` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `shipping_firstname` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `shipping_lastname` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `shipping_company` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `shipping_address_1` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `shipping_address_2` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `shipping_city` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `shipping_postcode` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `shipping_country` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `shipping_country_id` int(11) NOT NULL,
-  `shipping_zone` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `shipping_zone_id` int(11) NOT NULL,
-  `shipping_address_format` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `shipping_custom_field` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `shipping_method` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `shipping_code` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `comment` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `order_id` int NOT NULL,
+  `invoice_no` int NOT NULL DEFAULT '0',
+  `invoice_prefix` varchar(26) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `store_id` int NOT NULL DEFAULT '0',
+  `store_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `store_url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `customer_id` int NOT NULL DEFAULT '0',
+  `customer_group_id` int NOT NULL DEFAULT '0',
+  `firstname` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lastname` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(96) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `telephone` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `fax` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `custom_field` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payment_firstname` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payment_lastname` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payment_company` varchar(60) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payment_address_1` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payment_address_2` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payment_city` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payment_postcode` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payment_country` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payment_country_id` int NOT NULL,
+  `payment_zone` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payment_zone_id` int NOT NULL,
+  `payment_address_format` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payment_custom_field` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payment_method` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `payment_code` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `shipping_firstname` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `shipping_lastname` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `shipping_company` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `shipping_address_1` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `shipping_address_2` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `shipping_city` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `shipping_postcode` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `shipping_country` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `shipping_country_id` int NOT NULL,
+  `shipping_zone` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `shipping_zone_id` int NOT NULL,
+  `shipping_address_format` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `shipping_custom_field` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `shipping_method` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `shipping_code` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `comment` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `total` decimal(15,4) NOT NULL DEFAULT '0.0000',
-  `order_status_id` int(11) NOT NULL DEFAULT '0',
-  `affiliate_id` int(11) NOT NULL,
+  `order_status_id` int NOT NULL DEFAULT '0',
+  `affiliate_id` int NOT NULL,
   `commission` decimal(15,4) NOT NULL,
-  `marketing_id` int(11) NOT NULL,
-  `tracking` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `currency_id` int(11) NOT NULL,
-  `currency_code` varchar(3) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `marketing_id` int NOT NULL,
+  `tracking` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `language_id` int NOT NULL,
+  `currency_id` int NOT NULL,
+  `currency_code` varchar(3) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `currency_value` decimal(15,8) NOT NULL DEFAULT '1.00000000',
-  `ip` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `forwarded_ip` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `user_agent` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `accept_language` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `forwarded_ip` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_agent` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `accept_language` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL,
   `date_modified` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -3346,11 +3327,11 @@ INSERT INTO `oc_order` (`order_id`, `invoice_no`, `invoice_prefix`, `store_id`, 
 --
 
 CREATE TABLE `oc_order_history` (
-  `order_history_id` int(11) NOT NULL,
-  `order_id` int(11) NOT NULL,
-  `order_status_id` int(11) NOT NULL,
+  `order_history_id` int NOT NULL,
+  `order_id` int NOT NULL,
+  `order_status_id` int NOT NULL,
   `notify` tinyint(1) NOT NULL DEFAULT '0',
-  `comment` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `comment` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -3361,14 +3342,14 @@ CREATE TABLE `oc_order_history` (
 --
 
 CREATE TABLE `oc_order_option` (
-  `order_option_id` int(11) NOT NULL,
-  `order_id` int(11) NOT NULL,
-  `order_product_id` int(11) NOT NULL,
-  `product_option_id` int(11) NOT NULL,
-  `product_option_value_id` int(11) NOT NULL DEFAULT '0',
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `value` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `type` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL
+  `order_option_id` int NOT NULL,
+  `order_id` int NOT NULL,
+  `order_product_id` int NOT NULL,
+  `product_option_id` int NOT NULL,
+  `product_option_value_id` int NOT NULL DEFAULT '0',
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `value` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `type` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3378,16 +3359,16 @@ CREATE TABLE `oc_order_option` (
 --
 
 CREATE TABLE `oc_order_product` (
-  `order_product_id` int(11) NOT NULL,
-  `order_id` int(11) NOT NULL,
-  `product_id` int(11) NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `model` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `order_product_id` int NOT NULL,
+  `order_id` int NOT NULL,
+  `product_id` int NOT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `model` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `quantity` decimal(12,4) NOT NULL DEFAULT '0.0000',
   `price` decimal(15,4) NOT NULL DEFAULT '0.0000',
   `total` decimal(15,4) NOT NULL DEFAULT '0.0000',
   `tax` decimal(15,4) NOT NULL DEFAULT '0.0000',
-  `reward` int(8) NOT NULL
+  `reward` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3407,25 +3388,25 @@ INSERT INTO `oc_order_product` (`order_product_id`, `order_id`, `product_id`, `n
 --
 
 CREATE TABLE `oc_order_recurring` (
-  `order_recurring_id` int(11) NOT NULL,
-  `order_id` int(11) NOT NULL,
-  `reference` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `product_id` int(11) NOT NULL,
-  `product_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `product_quantity` int(11) NOT NULL,
-  `recurring_id` int(11) NOT NULL,
-  `recurring_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `recurring_description` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `recurring_frequency` varchar(25) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `recurring_cycle` smallint(6) NOT NULL,
-  `recurring_duration` smallint(6) NOT NULL,
+  `order_recurring_id` int NOT NULL,
+  `order_id` int NOT NULL,
+  `reference` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `product_id` int NOT NULL,
+  `product_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `product_quantity` int NOT NULL,
+  `recurring_id` int NOT NULL,
+  `recurring_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `recurring_description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `recurring_frequency` varchar(25) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `recurring_cycle` smallint NOT NULL,
+  `recurring_duration` smallint NOT NULL,
   `recurring_price` decimal(10,4) NOT NULL,
   `trial` tinyint(1) NOT NULL,
-  `trial_frequency` varchar(25) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `trial_cycle` smallint(6) NOT NULL,
-  `trial_duration` smallint(6) NOT NULL,
+  `trial_frequency` varchar(25) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `trial_cycle` smallint NOT NULL,
+  `trial_duration` smallint NOT NULL,
   `trial_price` decimal(10,4) NOT NULL,
-  `status` tinyint(4) NOT NULL,
+  `status` tinyint NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -3436,10 +3417,10 @@ CREATE TABLE `oc_order_recurring` (
 --
 
 CREATE TABLE `oc_order_recurring_transaction` (
-  `order_recurring_transaction_id` int(11) NOT NULL,
-  `order_recurring_id` int(11) NOT NULL,
-  `reference` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `type` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `order_recurring_transaction_id` int NOT NULL,
+  `order_recurring_id` int NOT NULL,
+  `reference` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `type` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `amount` decimal(10,4) NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -3451,11 +3432,11 @@ CREATE TABLE `oc_order_recurring_transaction` (
 --
 
 CREATE TABLE `oc_order_shipment` (
-  `order_shipment_id` int(11) NOT NULL,
-  `order_id` int(11) NOT NULL,
+  `order_shipment_id` int NOT NULL,
+  `order_id` int NOT NULL,
   `date_added` datetime NOT NULL,
-  `shipping_courier_id` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
-  `tracking_number` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT ''
+  `shipping_courier_id` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `tracking_number` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT ''
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -3465,9 +3446,9 @@ CREATE TABLE `oc_order_shipment` (
 --
 
 CREATE TABLE `oc_order_status` (
-  `order_status_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `name` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL
+  `order_status_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `name` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3511,12 +3492,12 @@ INSERT INTO `oc_order_status` (`order_status_id`, `language_id`, `name`) VALUES
 --
 
 CREATE TABLE `oc_order_total` (
-  `order_total_id` int(10) NOT NULL,
-  `order_id` int(11) NOT NULL,
-  `code` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `order_total_id` int NOT NULL,
+  `order_id` int NOT NULL,
+  `code` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `value` decimal(15,4) NOT NULL DEFAULT '0.0000',
-  `sort_order` int(3) NOT NULL
+  `sort_order` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -3544,17 +3525,17 @@ INSERT INTO `oc_order_total` (`order_total_id`, `order_id`, `code`, `title`, `va
 --
 
 CREATE TABLE `oc_order_voucher` (
-  `order_voucher_id` int(11) NOT NULL,
-  `order_id` int(11) NOT NULL,
-  `voucher_id` int(11) NOT NULL,
-  `description` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `code` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `from_name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `from_email` varchar(96) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `to_name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `to_email` varchar(96) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `voucher_theme_id` int(11) NOT NULL,
-  `message` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `order_voucher_id` int NOT NULL,
+  `order_id` int NOT NULL,
+  `voucher_id` int NOT NULL,
+  `description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `code` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `from_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `from_email` varchar(96) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `to_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `to_email` varchar(96) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `voucher_theme_id` int NOT NULL,
+  `message` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `amount` decimal(15,4) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -3565,36 +3546,36 @@ CREATE TABLE `oc_order_voucher` (
 --
 
 CREATE TABLE `oc_product` (
-  `product_id` int(11) NOT NULL,
-  `model` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `sku` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `upc` varchar(12) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ean` varchar(14) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `jan` varchar(13) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `isbn` varchar(17) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `mpn` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `location` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `product_id` int NOT NULL,
+  `model` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `sku` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `upc` varchar(12) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ean` varchar(14) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `jan` varchar(13) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `isbn` varchar(17) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mpn` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `location` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `quantity` decimal(12,4) NOT NULL DEFAULT '0.0000',
-  `quantity_class_id` int(4) NOT NULL DEFAULT '0',
-  `stock_status_id` int(11) NOT NULL,
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `manufacturer_id` int(11) NOT NULL,
+  `quantity_class_id` int NOT NULL DEFAULT '0',
+  `stock_status_id` int NOT NULL,
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `manufacturer_id` int NOT NULL,
   `shipping` tinyint(1) NOT NULL DEFAULT '1',
   `price` decimal(15,4) NOT NULL DEFAULT '0.0000',
-  `points` int(8) NOT NULL DEFAULT '0',
-  `tax_class_id` int(11) NOT NULL,
+  `points` int NOT NULL DEFAULT '0',
+  `tax_class_id` int NOT NULL,
   `date_available` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `weight` decimal(15,8) NOT NULL DEFAULT '0.00000000',
-  `weight_class_id` int(11) NOT NULL DEFAULT '0',
+  `weight_class_id` int NOT NULL DEFAULT '0',
   `length` decimal(15,8) NOT NULL DEFAULT '0.00000000',
   `width` decimal(15,8) NOT NULL DEFAULT '0.00000000',
   `height` decimal(15,8) NOT NULL DEFAULT '0.00000000',
-  `length_class_id` int(11) NOT NULL DEFAULT '0',
+  `length_class_id` int NOT NULL DEFAULT '0',
   `subtract` tinyint(1) NOT NULL DEFAULT '1',
   `minimum` decimal(12,4) NOT NULL DEFAULT '1.0000',
-  `sort_order` int(11) NOT NULL DEFAULT '0',
+  `sort_order` int NOT NULL DEFAULT '0',
   `status` tinyint(1) NOT NULL DEFAULT '0',
-  `viewed` int(5) NOT NULL DEFAULT '0',
+  `viewed` int NOT NULL DEFAULT '0',
   `date_added` datetime NOT NULL,
   `date_modified` datetime NOT NULL,
   `noindex` tinyint(1) NOT NULL DEFAULT '1'
@@ -3612,7 +3593,7 @@ INSERT INTO `oc_product` (`product_id`, `model`, `sku`, `upc`, `ean`, `jan`, `is
 (5, '42073', '', '', '', '', '', '', '', '4.0000', 0, 5, 'catalog/demo/products/42073_0.jpg', 2, 1, '139990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
 (6, '42074', '', '', '', '', '', '', '', '5.0000', 0, 5, 'catalog/demo/products/42074_0.jpg', 1, 1, '134990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
 (7, '42075', '', '', '', '', '', '', '', '6.0000', 0, 5, 'catalog/demo/products/42075_0.jpg', 1, 1, '129990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:32', '2025-12-26 14:51:40', 1),
-(8, '42076', '', '', '', '', '', '', '', '7.0000', 0, 5, 'catalog/demo/products/42076_0.jpg', 2, 1, '128370.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 24, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
+(8, '42076', '', '', '', '', '', '', '', '7.0000', 0, 5, 'catalog/demo/products/42076_0.jpg', 2, 1, '128370.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 25, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
 (9, '42077', '', '', '', '', '', '', '', '8.0000', 0, 5, 'catalog/demo/products/42077_0.jpg', 2, 1, '124999.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
 (10, '42078', '', '', '', '', '', '', '', '9.0000', 0, 5, 'catalog/demo/products/42078_0.jpg', 2, 1, '124990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 28, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
 (11, '42117', '', '', '', '', '', '', '', '10.0000', 0, 5, 'catalog/demo/products/42117_0.jpg', 1, 1, '274990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
@@ -3624,7 +3605,7 @@ INSERT INTO `oc_product` (`product_id`, `model`, `sku`, `upc`, `ean`, `jan`, `is
 (17, '42123', '', '', '', '', '', '', '', '16.0000', 0, 5, 'catalog/demo/products/42123_0.jpg', 1, 1, '159990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 6, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
 (18, '42124', '', '', '', '', '', '', '', '17.0000', 0, 5, 'catalog/demo/products/42124_0.jpg', 1, 1, '159990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 5, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
 (19, '42125', '', '', '', '', '', '', '', '18.0000', 0, 5, 'catalog/demo/products/42125_0.jpg', 1, 1, '159990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
-(20, '42126', '', '', '', '', '', '', '', '19.0000', 0, 5, 'catalog/demo/products/42126_0.jpg', 1, 1, '154990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 5, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
+(20, '42126', '', '', '', '', '', '', '', '19.0000', 0, 5, 'catalog/demo/products/42126_0.jpg', 1, 1, '154990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 9, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
 (21, '42165', '', '', '', '', '', '', '', '20.0000', 0, 5, 'catalog/demo/products/42165_0.jpg', 3, 1, '449990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
 (22, '42166', '', '', '', '', '', '', '', '21.0000', 0, 5, 'catalog/demo/products/42166_0.jpg', 3, 1, '259990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 2, '2022-11-11 12:51:32', '2025-11-27 19:02:33', 1),
 (23, '42167', '', '', '', '', '', '', '', '22.0000', 0, 5, 'catalog/demo/products/42167_0.jpg', 0, 1, '118840.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
@@ -3633,7 +3614,7 @@ INSERT INTO `oc_product` (`product_id`, `model`, `sku`, `upc`, `ean`, `jan`, `is
 (26, '42170', '', '', '', '', '', '', '', '25.0000', 0, 5, 'catalog/demo/products/42170_0.jpg', 0, 1, '5950.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
 (27, '42171', '', '', '', '', '', '', '', '26.0000', 0, 5, 'catalog/demo/products/42171_0.jpg', 0, 1, '5660.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 4, '2022-11-11 12:51:32', '2025-12-24 11:11:33', 1),
 (28, '42172', '', '', '', '', '', '', '', '27.0000', 0, 5, 'catalog/demo/products/42172_0.jpg', 0, 1, '5399.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
-(29, '42173', '', '', '', '', '', '', '', '28.0000', 0, 5, 'catalog/demo/products/42173_0.jpg', 0, 1, '5290.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 7, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
+(29, '42173', '', '', '', '', '', '', '', '28.0000', 0, 5, 'catalog/demo/products/42173_0.jpg', 0, 1, '5290.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 9, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
 (30, '42174', '', '', '', '', '', '', '', '0.0000', 0, 5, 'catalog/demo/products/42174_0.jpg', 0, 1, '4890.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
 (31, '42183', '', '', '', '', '', '', '', '1.0000', 0, 5, 'catalog/demo/products/42183_0.jpg', 0, 1, '47590.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
 (32, '42184', '', '', '', '', '', '', '', '2.0000', 0, 5, 'catalog/demo/products/42184_0.jpg', 0, 1, '37590.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
@@ -3649,14 +3630,14 @@ INSERT INTO `oc_product` (`product_id`, `model`, `sku`, `upc`, `ean`, `jan`, `is
 (42, '42232', '', '', '', '', '', '', '', '12.0000', 0, 5, 'catalog/demo/products/42232_0.jpg', 0, 1, '6590.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 1, '2022-11-11 12:51:32', '2025-12-22 16:12:33', 1),
 (43, '42233', '', '', '', '', '', '', '', '13.0000', 1, 5, 'catalog/demo/products/42233_0.jpg', 0, 1, '5990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 2, '2022-11-11 12:51:32', '2026-03-03 13:59:35', 1),
 (44, '42234', '', '', '', '', '', '', '', '14.0000', 0, 5, 'catalog/demo/products/42234_0.jpg', 0, 1, '5890.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
-(45, '42235', '', '', '', '', '', '', '', '15.0000', 0, 5, 'catalog/demo/products/42235_0.jpg', 0, 1, '5230.0000', 0, 9, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 18, '2022-11-11 12:51:32', '2026-05-06 20:56:00', 1),
+(45, '42235', '', '', '', '', '', '', '', '15.0000', 0, 5, 'catalog/demo/products/42235_0.jpg', 0, 1, '5230.0000', 0, 9, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 19, '2022-11-11 12:51:32', '2026-05-06 20:56:00', 1),
 (46, '42236', '', '', '', '', '', '', '', '16.0000', 0, 5, 'catalog/demo/products/42236_0.jpg', 0, 1, '4990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
 (47, '42237', '', '', '', '', '', '', '', '17.0000', 0, 5, 'catalog/demo/products/42237_0.jpg', 0, 1, '4990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:32', '2022-11-14 16:15:51', 1),
 (48, '42238', '', '', '', '', '', '', '', '18.0000', 0, 5, 'catalog/demo/products/42238_0.jpg', 1, 1, '4990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 1, '2022-11-11 12:51:33', '2022-11-14 16:15:51', 1),
 (49, '42239', '', '', '', '', '', '', '', '19.0000', 0, 5, 'catalog/demo/products/42239_0.jpg', 2, 1, '4890.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 16, '2022-11-11 12:51:33', '2022-11-14 16:15:51', 1),
 (50, '42240', '', '', '', '', '', '', '', '20.0000', 0, 5, 'catalog/demo/products/42240_0.jpg', 2, 1, '4890.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 1, '2022-11-11 12:51:33', '2022-11-14 16:15:51', 1),
 (51, '42279', '', '', '', '', '', '', '', '21.0000', 0, 5, 'catalog/demo/products/42279_0.jpg', 5, 1, '402990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:33', '2022-11-14 16:15:51', 1),
-(52, '42280', '', '', '', '', '', '', '', '22.0000', 0, 5, 'catalog/demo/products/42280_0.jpg', 1, 1, '334990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 28, '2022-11-11 12:51:33', '2022-11-14 16:15:51', 1),
+(52, '42280', '', '', '', '', '', '', '', '22.0000', 0, 5, 'catalog/demo/products/42280_0.jpg', 1, 1, '334990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 29, '2022-11-11 12:51:33', '2022-11-14 16:15:51', 1),
 (53, '42281', '', '', '', '', '', '', '', '23.0000', 0, 5, 'catalog/demo/products/42281_0.jpg', 5, 1, '329990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:33', '2022-11-14 16:15:51', 1),
 (54, '42282', '', '', '', '', '', '', '', '24.0000', 0, 5, 'catalog/demo/products/42282_0.jpg', 5, 1, '321990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:33', '2022-11-14 16:15:51', 1),
 (55, '42283', '', '', '', '', '', '', '', '25.0000', 0, 5, 'catalog/demo/products/42283_0.jpg', 1, 1, '299990.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:33', '2022-11-14 16:15:51', 1),
@@ -3704,7 +3685,7 @@ INSERT INTO `oc_product` (`product_id`, `model`, `sku`, `upc`, `ean`, `jan`, `is
 (97, '42477', '', '', '', '', '', '', '', '3.0000', 0, 5, 'catalog/demo/products/42477_0.jpg', 0, 1, '11499.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:33', '2022-11-14 16:15:51', 1),
 (98, '42478', '', '', '', '', '', '', '', '4.0000', 0, 5, 'catalog/demo/products/42478_0.jpg', 0, 1, '10489.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 0, '2022-11-11 12:51:33', '2022-11-14 16:15:51', 1),
 (99, '42479', '', '', '', '', '', '', '', '5.0000', 0, 5, 'catalog/demo/products/42479_0.jpg', 0, 1, '10399.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 1, '2022-11-11 12:51:33', '2022-11-14 16:15:51', 1),
-(100, '42480', '', '', '', '', '', '', '', '6.0000', 0, 5, 'catalog/demo/products/42480_0.jpg', 0, 1, '9750.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 4, '2022-11-11 12:51:33', '2022-11-14 16:15:51', 1);
+(100, '42480', '', '', '', '', '', '', '', '6.0000', 0, 5, 'catalog/demo/products/42480_0.jpg', 0, 1, '9750.0000', 0, 0, '2022-11-11 00:00:00', '0.00000000', 1, '0.00000000', '0.00000000', '0.00000000', 1, 1, '1.0000', 100, 1, 5, '2022-11-11 12:51:33', '2022-11-14 16:15:51', 1);
 
 -- --------------------------------------------------------
 
@@ -3713,10 +3694,10 @@ INSERT INTO `oc_product` (`product_id`, `model`, `sku`, `upc`, `ean`, `jan`, `is
 --
 
 CREATE TABLE `oc_product_attribute` (
-  `product_id` int(11) NOT NULL,
-  `attribute_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `text` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `product_id` int NOT NULL,
+  `attribute_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `text` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -4836,16 +4817,16 @@ INSERT INTO `oc_product_attribute` (`product_id`, `attribute_id`, `language_id`,
 --
 
 CREATE TABLE `oc_product_description` (
-  `product_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `tag` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_title` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_description` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_keyword` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `meta_h1` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `stickers` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `product_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tag` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_keyword` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `meta_h1` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `stickers` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -5062,11 +5043,11 @@ INSERT INTO `oc_product_description` (`product_id`, `language_id`, `name`, `desc
 --
 
 CREATE TABLE `oc_product_discount` (
-  `product_discount_id` int(11) NOT NULL,
-  `product_id` int(11) NOT NULL,
-  `customer_group_id` int(11) NOT NULL,
+  `product_discount_id` int NOT NULL,
+  `product_id` int NOT NULL,
+  `customer_group_id` int NOT NULL,
   `quantity` decimal(12,4) NOT NULL DEFAULT '0.0000',
-  `priority` int(5) NOT NULL DEFAULT '1',
+  `priority` int NOT NULL DEFAULT '1',
   `price` decimal(15,4) NOT NULL DEFAULT '0.0000',
   `date_start` date NOT NULL DEFAULT '0000-00-00',
   `date_end` date NOT NULL DEFAULT '0000-00-00'
@@ -5079,8 +5060,8 @@ CREATE TABLE `oc_product_discount` (
 --
 
 CREATE TABLE `oc_product_filter` (
-  `product_id` int(11) NOT NULL,
-  `filter_id` int(11) NOT NULL
+  `product_id` int NOT NULL,
+  `filter_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -5099,11 +5080,11 @@ INSERT INTO `oc_product_filter` (`product_id`, `filter_id`) VALUES
 --
 
 CREATE TABLE `oc_product_image` (
-  `product_image_id` int(11) NOT NULL,
-  `product_id` int(11) NOT NULL,
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
-  `title` varchar(256) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `sort_order` int(3) NOT NULL DEFAULT '0'
+  `product_image_id` int NOT NULL,
+  `product_id` int NOT NULL,
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci DEFAULT NULL,
+  `title` varchar(256) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `sort_order` int NOT NULL DEFAULT '0'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -5568,10 +5549,10 @@ INSERT INTO `oc_product_image` (`product_image_id`, `product_id`, `image`, `titl
 --
 
 CREATE TABLE `oc_product_option` (
-  `product_option_id` int(11) NOT NULL,
-  `product_id` int(11) NOT NULL,
-  `option_id` int(11) NOT NULL,
-  `value` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `product_option_id` int NOT NULL,
+  `product_id` int NOT NULL,
+  `option_id` int NOT NULL,
+  `value` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `required` tinyint(1) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -5591,21 +5572,21 @@ INSERT INTO `oc_product_option` (`product_option_id`, `product_id`, `option_id`,
 --
 
 CREATE TABLE `oc_product_option_value` (
-  `product_option_value_id` int(11) NOT NULL,
-  `product_option_id` int(11) NOT NULL,
-  `product_id` int(11) NOT NULL,
-  `link_product_id` int(11) NOT NULL,
-  `option_id` int(11) NOT NULL,
-  `option_value_id` int(11) NOT NULL,
-  `is_default` tinyint(4) NOT NULL DEFAULT '0',
+  `product_option_value_id` int NOT NULL,
+  `product_option_id` int NOT NULL,
+  `product_id` int NOT NULL,
+  `link_product_id` int NOT NULL,
+  `option_id` int NOT NULL,
+  `option_value_id` int NOT NULL,
+  `is_default` tinyint NOT NULL DEFAULT '0',
   `quantity` decimal(12,4) NOT NULL DEFAULT '0.0000',
   `subtract` tinyint(1) NOT NULL,
   `price` decimal(15,4) NOT NULL,
-  `price_prefix` varchar(1) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `points` int(8) NOT NULL,
-  `points_prefix` varchar(1) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `price_prefix` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `points` int NOT NULL,
+  `points_prefix` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `weight` decimal(15,8) NOT NULL,
-  `weight_prefix` varchar(1) COLLATE utf8mb4_unicode_ci NOT NULL
+  `weight_prefix` varchar(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -5630,9 +5611,9 @@ INSERT INTO `oc_product_option_value` (`product_option_value_id`, `product_optio
 --
 
 CREATE TABLE `oc_product_recurring` (
-  `product_id` int(11) NOT NULL,
-  `recurring_id` int(11) NOT NULL,
-  `customer_group_id` int(11) NOT NULL
+  `product_id` int NOT NULL,
+  `recurring_id` int NOT NULL,
+  `customer_group_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -5642,8 +5623,8 @@ CREATE TABLE `oc_product_recurring` (
 --
 
 CREATE TABLE `oc_product_related` (
-  `product_id` int(11) NOT NULL,
-  `related_id` int(11) NOT NULL
+  `product_id` int NOT NULL,
+  `related_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -5671,8 +5652,8 @@ INSERT INTO `oc_product_related` (`product_id`, `related_id`) VALUES
 --
 
 CREATE TABLE `oc_product_related_article` (
-  `article_id` int(11) NOT NULL,
-  `product_id` int(11) NOT NULL
+  `article_id` int NOT NULL,
+  `product_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -5691,8 +5672,8 @@ INSERT INTO `oc_product_related_article` (`article_id`, `product_id`) VALUES
 --
 
 CREATE TABLE `oc_product_related_mn` (
-  `product_id` int(11) NOT NULL,
-  `manufacturer_id` int(11) NOT NULL
+  `product_id` int NOT NULL,
+  `manufacturer_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -5702,8 +5683,8 @@ CREATE TABLE `oc_product_related_mn` (
 --
 
 CREATE TABLE `oc_product_related_wb` (
-  `product_id` int(11) NOT NULL,
-  `category_id` int(11) NOT NULL
+  `product_id` int NOT NULL,
+  `category_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -5713,10 +5694,10 @@ CREATE TABLE `oc_product_related_wb` (
 --
 
 CREATE TABLE `oc_product_reward` (
-  `product_reward_id` int(11) NOT NULL,
-  `product_id` int(11) NOT NULL DEFAULT '0',
-  `customer_group_id` int(11) NOT NULL DEFAULT '0',
-  `points` int(8) NOT NULL DEFAULT '0'
+  `product_reward_id` int NOT NULL,
+  `product_id` int NOT NULL DEFAULT '0',
+  `customer_group_id` int NOT NULL DEFAULT '0',
+  `points` int NOT NULL DEFAULT '0'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -5726,10 +5707,10 @@ CREATE TABLE `oc_product_reward` (
 --
 
 CREATE TABLE `oc_product_special` (
-  `product_special_id` int(11) NOT NULL,
-  `product_id` int(11) NOT NULL,
-  `customer_group_id` int(11) NOT NULL,
-  `priority` int(5) NOT NULL DEFAULT '1',
+  `product_special_id` int NOT NULL,
+  `product_id` int NOT NULL,
+  `customer_group_id` int NOT NULL,
+  `priority` int NOT NULL DEFAULT '1',
   `price` decimal(15,4) NOT NULL DEFAULT '0.0000',
   `date_start` date NOT NULL DEFAULT '0000-00-00',
   `date_end` date NOT NULL DEFAULT '0000-00-00'
@@ -5763,8 +5744,8 @@ INSERT INTO `oc_product_special` (`product_special_id`, `product_id`, `customer_
 --
 
 CREATE TABLE `oc_product_to_category` (
-  `product_id` int(11) NOT NULL,
-  `category_id` int(11) NOT NULL,
+  `product_id` int NOT NULL,
+  `category_id` int NOT NULL,
   `main_category` tinyint(1) NOT NULL DEFAULT '0'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -5981,8 +5962,8 @@ INSERT INTO `oc_product_to_category` (`product_id`, `category_id`, `main_categor
 --
 
 CREATE TABLE `oc_product_to_download` (
-  `product_id` int(11) NOT NULL,
-  `download_id` int(11) NOT NULL
+  `product_id` int NOT NULL,
+  `download_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -5992,9 +5973,9 @@ CREATE TABLE `oc_product_to_download` (
 --
 
 CREATE TABLE `oc_product_to_layout` (
-  `product_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL,
-  `layout_id` int(11) NOT NULL
+  `product_id` int NOT NULL,
+  `store_id` int NOT NULL,
+  `layout_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -6023,8 +6004,8 @@ INSERT INTO `oc_product_to_layout` (`product_id`, `store_id`, `layout_id`) VALUE
 --
 
 CREATE TABLE `oc_product_to_store` (
-  `product_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL DEFAULT '0'
+  `product_id` int NOT NULL,
+  `store_id` int NOT NULL DEFAULT '0'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -6140,7 +6121,7 @@ INSERT INTO `oc_product_to_store` (`product_id`, `store_id`) VALUES
 --
 
 CREATE TABLE `oc_quantity_class` (
-  `quantity_class_id` int(11) NOT NULL
+  `quantity_class_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -6166,10 +6147,10 @@ INSERT INTO `oc_quantity_class` (`quantity_class_id`) VALUES
 --
 
 CREATE TABLE `oc_quantity_class_description` (
-  `quantity_class_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `title` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `unit` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL
+  `quantity_class_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `title` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `unit` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -6205,18 +6186,18 @@ INSERT INTO `oc_quantity_class_description` (`quantity_class_id`, `language_id`,
 --
 
 CREATE TABLE `oc_recurring` (
-  `recurring_id` int(11) NOT NULL,
+  `recurring_id` int NOT NULL,
   `price` decimal(10,4) NOT NULL,
-  `frequency` enum('day','week','semi_month','month','year') COLLATE utf8mb4_unicode_ci NOT NULL,
-  `duration` int(10) UNSIGNED NOT NULL,
-  `cycle` int(10) UNSIGNED NOT NULL,
-  `trial_status` tinyint(4) NOT NULL,
+  `frequency` enum('day','week','semi_month','month','year') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `duration` int UNSIGNED NOT NULL,
+  `cycle` int UNSIGNED NOT NULL,
+  `trial_status` tinyint NOT NULL,
   `trial_price` decimal(10,4) NOT NULL,
-  `trial_frequency` enum('day','week','semi_month','month','year') COLLATE utf8mb4_unicode_ci NOT NULL,
-  `trial_duration` int(10) UNSIGNED NOT NULL,
-  `trial_cycle` int(10) UNSIGNED NOT NULL,
-  `status` tinyint(4) NOT NULL,
-  `sort_order` int(11) NOT NULL
+  `trial_frequency` enum('day','week','semi_month','month','year') CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `trial_duration` int UNSIGNED NOT NULL,
+  `trial_cycle` int UNSIGNED NOT NULL,
+  `status` tinyint NOT NULL,
+  `sort_order` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -6226,9 +6207,9 @@ CREATE TABLE `oc_recurring` (
 --
 
 CREATE TABLE `oc_recurring_description` (
-  `recurring_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `recurring_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -6238,11 +6219,11 @@ CREATE TABLE `oc_recurring_description` (
 --
 
 CREATE TABLE `oc_redirect` (
-  `redirect_id` int(10) UNSIGNED NOT NULL,
+  `redirect_id` int UNSIGNED NOT NULL,
   `old` varchar(255) NOT NULL,
   `new` varchar(255) DEFAULT NULL,
-  `status` smallint(5) UNSIGNED NOT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+  `status` smallint UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 
 --
 -- Dumping data for table `oc_redirect`
@@ -6259,22 +6240,22 @@ INSERT INTO `oc_redirect` (`redirect_id`, `old`, `new`, `status`) VALUES
 --
 
 CREATE TABLE `oc_return` (
-  `return_id` int(11) NOT NULL,
-  `order_id` int(11) NOT NULL,
-  `product_id` int(11) NOT NULL,
-  `customer_id` int(11) NOT NULL,
-  `firstname` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `lastname` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email` varchar(96) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `telephone` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `product` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `model` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `quantity` int(4) NOT NULL,
+  `return_id` int NOT NULL,
+  `order_id` int NOT NULL,
+  `product_id` int NOT NULL,
+  `customer_id` int NOT NULL,
+  `firstname` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lastname` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(96) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `telephone` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `product` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `model` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `quantity` int NOT NULL,
   `opened` tinyint(1) NOT NULL,
-  `return_reason_id` int(11) NOT NULL,
-  `return_action_id` int(11) NOT NULL,
-  `return_status_id` int(11) NOT NULL,
-  `comment` text COLLATE utf8mb4_unicode_ci,
+  `return_reason_id` int NOT NULL,
+  `return_action_id` int NOT NULL,
+  `return_status_id` int NOT NULL,
+  `comment` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci,
   `date_ordered` date NOT NULL DEFAULT '0000-00-00',
   `date_added` datetime NOT NULL,
   `date_modified` datetime NOT NULL
@@ -6287,9 +6268,9 @@ CREATE TABLE `oc_return` (
 --
 
 CREATE TABLE `oc_return_action` (
-  `return_action_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL DEFAULT '0',
-  `name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL
+  `return_action_id` int NOT NULL,
+  `language_id` int NOT NULL DEFAULT '0',
+  `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -6311,11 +6292,11 @@ INSERT INTO `oc_return_action` (`return_action_id`, `language_id`, `name`) VALUE
 --
 
 CREATE TABLE `oc_return_history` (
-  `return_history_id` int(11) NOT NULL,
-  `return_id` int(11) NOT NULL,
-  `return_status_id` int(11) NOT NULL,
+  `return_history_id` int NOT NULL,
+  `return_id` int NOT NULL,
+  `return_status_id` int NOT NULL,
   `notify` tinyint(1) NOT NULL,
-  `comment` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `comment` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -6326,9 +6307,9 @@ CREATE TABLE `oc_return_history` (
 --
 
 CREATE TABLE `oc_return_reason` (
-  `return_reason_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL DEFAULT '0',
-  `name` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL
+  `return_reason_id` int NOT NULL,
+  `language_id` int NOT NULL DEFAULT '0',
+  `name` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -6354,9 +6335,9 @@ INSERT INTO `oc_return_reason` (`return_reason_id`, `language_id`, `name`) VALUE
 --
 
 CREATE TABLE `oc_return_status` (
-  `return_status_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL DEFAULT '0',
-  `name` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL
+  `return_status_id` int NOT NULL,
+  `language_id` int NOT NULL DEFAULT '0',
+  `name` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -6378,14 +6359,14 @@ INSERT INTO `oc_return_status` (`return_status_id`, `language_id`, `name`) VALUE
 --
 
 CREATE TABLE `oc_review` (
-  `review_id` int(11) NOT NULL,
-  `product_id` int(11) NOT NULL,
-  `customer_id` int(11) NOT NULL,
-  `author` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `text` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `reply` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `rating` int(1) NOT NULL,
-  `images` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `review_id` int NOT NULL,
+  `product_id` int NOT NULL,
+  `customer_id` int NOT NULL,
+  `author` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `text` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `reply` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `rating` int NOT NULL,
+  `images` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `status` tinyint(1) NOT NULL DEFAULT '0',
   `date_added` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `date_modified` datetime NOT NULL DEFAULT CURRENT_TIMESTAMP
@@ -6398,13 +6379,13 @@ CREATE TABLE `oc_review` (
 --
 
 CREATE TABLE `oc_review_article` (
-  `review_article_id` int(11) NOT NULL,
-  `article_id` int(11) NOT NULL,
-  `customer_id` int(11) NOT NULL,
-  `author` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
-  `text` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `reply` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `rating` int(1) NOT NULL,
+  `review_article_id` int NOT NULL,
+  `article_id` int NOT NULL,
+  `customer_id` int NOT NULL,
+  `author` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `text` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `reply` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `rating` int NOT NULL,
   `status` tinyint(1) NOT NULL DEFAULT '0',
   `date_added` datetime NOT NULL DEFAULT '0000-00-00 00:00:00',
   `date_modified` datetime NOT NULL DEFAULT '0000-00-00 00:00:00'
@@ -6417,11 +6398,11 @@ CREATE TABLE `oc_review_article` (
 --
 
 CREATE TABLE `oc_seo_url` (
-  `seo_url_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `query` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `keyword` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `seo_url_id` int NOT NULL,
+  `store_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `query` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `keyword` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -6618,8 +6599,8 @@ INSERT INTO `oc_seo_url` (`seo_url_id`, `store_id`, `language_id`, `query`, `key
 (200, 0, 2, 'product_id=98', 'speakers-sven-ht-210-5-1-black'),
 (201, 0, 2, 'product_id=99', 'speakers-creative-gigaworks-t40-series-ii-2-0-black'),
 (202, 0, 2, 'product_id=100', 'bluetooth-speakers-sven-ms-2250-2-1-black'),
-(1832, 0, 2, 'blog_category_id=72', 'news'),
-(1831, 0, 1, 'blog_category_id=72', 'progrev'),
+(2028, 0, 2, 'blog_category_id=72', 'news'),
+(2027, 0, 1, 'blog_category_id=72', 'progrev'),
 (2004, 0, 2, 'information_id=9', 'terms-and-conditions'),
 (2003, 0, 1, 'information_id=9', 'pravila-i-usloviya'),
 (508, 0, 1, 'information_id=11', 'usloviya-vozvrata'),
@@ -6818,8 +6799,8 @@ INSERT INTO `oc_seo_url` (`seo_url_id`, `store_id`, `language_id`, `query`, `key
 --
 
 CREATE TABLE `oc_session` (
-  `session_id` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `data` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `session_id` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `data` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `expire` datetime NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -6828,182 +6809,16 @@ CREATE TABLE `oc_session` (
 --
 
 INSERT INTO `oc_session` (`session_id`, `data`, `expire`) VALUES
-('01c6c1918b2a44f8721ef7ca9e', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"USD\"}', '2026-08-20 10:26:43'),
-('022402d2553b335a90a9590ff9', '{\"user_id\":\"1\",\"user_token\":\"glKQv3ND2anWXFEwr5MKVOYan4t0THbh\"}', '2026-08-26 09:40:42'),
-('025bee5d55dc92e8601508c47f', '{\"language\":\"ru-ru\",\"marketing_code\":\"XcNNJmO2\",\"affiliate_id\":\"126\",\"currency\":\"RUB\"}', '2026-08-18 11:07:00'),
-('02b2b2321732f70a98a6760a7e', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 16:01:45'),
-('0986f0fe43c8fddd5d043b4dec', '{\"api_id\":\"9\"}', '2026-08-25 14:23:55'),
-('0a62e10d9f78e1a9f8e7873fce', '{\"language\":\"ru-ru\",\"marketing_code\":\"1dJkGly2\",\"affiliate_id\":\"126\",\"currency\":\"RUB\",\"customer_id\":\"127\",\"shipping_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"EXSHOP New York\",\"address_2\":\"727 5th Avenue, New York, NY 10022\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"payment_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"\",\"address_2\":\"\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\\u041c\\u043e\\u0441\\u043a\\u043e\\u0432\\u0441\\u043a\\u0430\\u044f \\u043e\\u0431\\u043b\\u0430\\u0441\\u0442\\u044c\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"last_order_id\":4}', '2026-08-19 19:08:00'),
-('0c1a130915919f2dca276cd441', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-25 18:04:32'),
-('1286dd4d5c4b3ab2b30b772e95', '{\"api_id\":\"9\"}', '2026-08-25 10:32:17'),
-('1396a1794d90a9f9c38264d1fc', '{\"api_id\":\"9\"}', '2026-08-25 14:05:56'),
-('13bc44e5da16740886b4109989', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 12:01:02'),
-('13e3df8a51f308cae58b441427', '{\"api_id\":\"9\"}', '2026-08-19 13:49:55'),
-('15d2f247f47dd9c4fdbafbde41', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"captcha\":\"eb61cb\",\"user_id\":\"1\",\"file_manager_directory\":\"\\/shared\\/httpd\\/exopencart\\/htdocs\\/image\\/catalog\",\"guest\":{\"customer_group_id\":\"1\"},\"path\":\"1\",\"payment_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"\",\"address_2\":\"\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\\u041c\\u043e\\u0441\\u043a\\u043e\\u0432\\u0441\\u043a\\u0430\\u044f \\u043e\\u0431\\u043b\\u0430\\u0441\\u0442\\u044c\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"shipping_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"\",\"address_2\":\"\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\\u041c\\u043e\\u0441\\u043a\\u043e\\u0432\\u0441\\u043a\\u0430\\u044f \\u043e\\u0431\\u043b\\u0430\\u0441\\u0442\\u044c\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"payment_methods\":{\"cod\":{\"code\":\"cod\",\"title\":\"\\u041e\\u043f\\u043b\\u0430\\u0442\\u0430 \\u043f\\u0440\\u0438 \\u0434\\u043e\\u0441\\u0442\\u0430\\u0432\\u043a\\u0435\",\"terms\":\"\\u041d\\u0430\\u043b\\u0438\\u0447\\u043d\\u044b\\u043c\\u0438 \\u0438\\u043b\\u0438 \\u043a\\u0430\\u0440\\u0442\\u043e\\u0439\",\"sort_order\":\"1\"},\"bank_transfer\":{\"code\":\"bank_transfer\",\"title\":\"\\u041e\\u043f\\u043b\\u0430\\u0442\\u0430 \\u043e\\u043d\\u043b\\u0430\\u0439\\u043d\",\"terms\":\"\\u041a\\u0430\\u0440\\u0442\\u043e\\u0439 \\u0438\\u043b\\u0438 QR-\\u043a\\u043e\\u0434\\u043e\\u043c\",\"sort_order\":\"2\"}},\"shipping_methods\":{\"pickup\":{\"title\":\"\\u0421\\u0430\\u043c\\u043e\\u0432\\u044b\\u0432\\u043e\\u0437\",\"quote\":{\"pickup\":{\"code\":\"pickup.pickup\",\"title\":\"\\u0421\\u0430\\u043c\\u043e\\u0432\\u044b\\u0432\\u043e\\u0437\",\"description\":\"\\u0421\\u043e \\u0441\\u043a\\u043b\\u0430\\u0434\\u0430 \\u0438\\u043b\\u0438 \\u041f\\u0412\\u0417\",\"cost\":0,\"tax_class_id\":0,\"text\":\"0 \\u20bd\"}},\"sort_order\":\"1\",\"error\":false},\"flat\":{\"title\":\"\\u0414\\u043e\\u0441\\u0442\\u0430\\u0432\\u043a\\u0430 \\u0434\\u043e \\u0430\\u0434\\u0440\\u0435\\u0441\\u0430\",\"quote\":{\"flat\":{\"code\":\"flat.flat\",\"title\":\"\\u0414\\u043e\\u0441\\u0442\\u0430\\u0432\\u043a\\u0430 \\u0434\\u043e \\u0430\\u0434\\u0440\\u0435\\u0441\\u0430\",\"description\":\"\\u0411\\u0435\\u0441\\u043f\\u043b\\u0430\\u0442\\u043d\\u043e \\u043f\\u0440\\u0438 \\u0437\\u0430\\u043a\\u0430\\u0437\\u0435 \\u043e\\u0442 <b>10 000 \\u20bd<\\/b>\",\"cost\":0,\"tax_class_id\":\"0\",\"text\":\"0 \\u20bd\"}},\"sort_order\":\"2\",\"error\":false}},\"user_token\":\"PAvZqvjk1gsxjRuRpeYeVyFENWyc8gZf\",\"redirect\":\"https:\\/\\/exopencart.loc\\/index.php?route=account\\/edit\"}', '2026-08-13 11:52:05'),
-('1828ef2e2f1411dd4d6e83b27f', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"47a73aa43bba63b5ebca28c0f09d0d29\",\"target\":68,\"tolerance\":3,\"expires_at\":1785081386,\"used\":false}},\"passed\":[]}}', '2026-08-25 18:54:26'),
-('1a21b86629bd019b55f350c144', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"auth_pending\":{\"provider\":\"vk\",\"provider_user_id\":\"18370354\",\"firstname\":\"\\u0415\\u0432\\u0433\\u0435\\u043d\\u0438\\u0439\",\"lastname\":\"\\u0421\\u043e\\u043a\\u043e\\u0432\\u043d\\u0438\\u043d\",\"email\":\"exurl@vk.com\",\"telephone\":\"\",\"timestamp\":1784019372},\"captcha\":\"4ed3e5\",\"marketing_code\":\"XcNNJmO2\",\"affiliate_id\":\"126\",\"last_order_id\":2,\"shipping_address\":false,\"user_id\":\"1\",\"user_token\":\"zys9nnRry0qGPRHd1ttcR5YuWmW6YoGE\",\"redirect\":\"https:\\/\\/exopencart.loc\\/index.php?route=account\\/account\"}', '2026-08-21 10:43:45'),
-('1adce55432c5c270b9c480efb8', 'false', '2026-08-26 09:49:27'),
-('1d9435c1a5ccb71e0c07fb91fd', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 11:12:53'),
-('1e93f83d70be0db9690747a3a4', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 11:43:36'),
-('1e9ca64a6cc1c5aa36381882d0', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"95f69b3a14b38312e30a133d2c7c28fa\",\"target\":53,\"tolerance\":3,\"expires_at\":1784967920,\"used\":false},\"2\":{\"id\":\"c7fc84cb4faeb96d61c0841ec33e1e0b\",\"target\":65,\"tolerance\":3,\"expires_at\":1784964344,\"used\":false}},\"passed\":[]},\"captcha_passed\":true,\"user_id\":\"1\",\"user_token\":\"Xoj3KIsQliZhkPvXPhC9SRL9PIA95yoj\"}', '2026-08-24 11:25:41'),
-('2037895aa66eedce7cd37816b2', '{\"api_id\":\"9\"}', '2026-08-26 09:38:23'),
-('2170be47391ad2fe8d5165459b', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"user_id\":\"1\",\"user_token\":\"yiF5qcJ3TS9dIyS2FHnQagOvnns1JhBN\"}', '2026-08-26 09:49:00'),
-('228f15baf874bb085bb82e7c50', '{\"api_id\":\"9\"}', '2026-08-26 09:42:26'),
-('2539e3935ea279e217109e2c3e', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 11:44:17'),
-('258c0a18f749a6082ae5210c5a', '{\"api_id\":\"9\"}', '2026-08-19 13:49:57'),
-('27c49051f85276cf5056245187', '{\"language\":\"en-gb\",\"marketing_code\":\"1dJkGly2\",\"affiliate_id\":\"126\",\"currency\":\"RUB\"}', '2026-08-19 13:52:30'),
-('2a4e99049e13b488e733436340', '{\"language\":\"en-gb\",\"currency\":\"RUB\"}', '2026-08-13 10:54:42'),
-('2ca31dbddd5fb002dd86222aae', '{\"language\":\"en-gb\",\"currency\":\"RUB\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"eff40ad51213d5042b8bf1071866d947\",\"target\":49,\"tolerance\":3,\"expires_at\":1784912490,\"used\":true}},\"passed\":[]},\"captcha_passed\":true}', '2026-08-23 19:59:42'),
-('3043075ee2612df33b53a34b2b', '{\"api_id\":\"9\"}', '2026-08-24 12:33:50'),
-('33e696d54073502cf02a969f3e', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 11:12:30'),
-('351b16b05290c52a5b0af7dbdf', '{\"api_id\":\"9\"}', '2026-08-25 17:58:16'),
-('37be85bc1bb1b0a5e91fc28164', '{\"language\":\"en-gb\",\"currency\":\"RUB\",\"captcha\":\"f5779f\",\"captcha_passed\":true}', '2026-08-21 13:40:04'),
-('38bbd68dab0d02bc8850e2f833', '{\"api_id\":\"9\"}', '2026-08-25 14:04:21'),
-('391e9f3f5111aa98bde62f3ada', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-25 14:05:56'),
-('3b057140184da631b595f2ac56', '{\"api_id\":\"9\"}', '2026-08-25 18:46:35'),
-('3b7871a213a44ee7f82b790722', '{\"user_id\":\"1\",\"user_token\":\"wG1veXHvXxCc7ApXCArhBzAUuyStQJfy\",\"language\":\"ru-ru\",\"currency\":\"RUB\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"0505b03869aee12c35e37e2b45c52c01\",\"target\":30,\"tolerance\":3,\"expires_at\":1785261212,\"used\":true}},\"passed\":{\"1\":{\"id\":\"0505b03869aee12c35e37e2b45c52c01\",\"expires_at\":1785261714}}},\"captcha_passed\":true}', '2026-08-27 20:52:06'),
-('3c233d53de501f738e32e7f931', '{\"api_id\":\"9\"}', '2026-08-20 12:02:58'),
-('40a51499420680b18d5f666922', '{\"api_id\":\"9\"}', '2026-08-20 16:01:30'),
-('4349ef6fa7ad3c7c5b07512cbf', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"USD\"}', '2026-08-20 10:23:33'),
-('458fb744c7a4dc33ac058155ea', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"user_id\":\"1\",\"user_token\":\"VtwFSUsJ2HMcc5HxKOYC1JT7zMiSODra\"}', '2026-08-26 09:38:25'),
-('45aa06f22d697bec9d9c30310a', '{\"api_id\":\"9\"}', '2026-08-20 11:57:21'),
-('46bc21549dec3030eedfcbb2c6', '{\"api_id\":\"9\"}', '2026-08-20 12:46:46'),
-('46ff212edb3fbbec6adca40155', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"USD\"}', '2026-08-20 10:30:30'),
-('4b4161cd8d62da17bcfdeefe03', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-24 12:33:50'),
-('4c0cd0716524132bc947458da8', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 12:44:49'),
-('4d7474d037a185c50af2cf2adb', '{\"api_id\":\"9\"}', '2026-08-20 19:57:33'),
-('4dd4576dcc86807e4092df066b', '{\"api_id\":\"9\"}', '2026-08-20 11:47:49'),
-('4f72244e278c9781487ca5c57f', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"USD\"}', '2026-08-20 10:26:50'),
-('51e5a92bac4be5afb8a75228db', '{\"api_id\":\"9\"}', '2026-08-25 18:06:32'),
-('53aa603629f113870528592baf', '{\"api_id\":\"9\"}', '2026-08-13 12:12:09'),
-('554aac734a1931c430f46c086f', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 11:12:09'),
-('561bad3b15229b0b05b9a9688d', '{\"api_id\":\"9\"}', '2026-08-25 19:08:13'),
-('564e7d072c80ee67ad256d08c6', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 11:07:21'),
-('56aa5f7ee38c0048b4cbe0d036', '{\"api_id\":\"9\"}', '2026-08-20 12:34:37'),
-('57987addc78fcff9645f426eef', '{\"api_id\":\"9\"}', '2026-09-03 09:08:21'),
-('58f83f5f912c695ee74f083abb', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 12:48:53'),
-('590c25043b8f618b49ec426b52', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"547902e6c92c9a8eeb2a78e502ffc3d8\",\"target\":48,\"tolerance\":3,\"expires_at\":1785255913,\"used\":true},\"2\":{\"id\":\"60b699ff404d7e600a9c4e43aa2ace0f\",\"target\":49,\"tolerance\":3,\"expires_at\":1785243109,\"used\":false}},\"passed\":{\"1\":{\"id\":\"547902e6c92c9a8eeb2a78e502ffc3d8\",\"expires_at\":1785256395}}},\"captcha_passed\":true,\"account\":\"register\",\"user_id\":\"1\",\"user_token\":\"OGBNnU4oZnu8qsocxNucysmAjFF7GgqA\",\"payment_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"\",\"address_2\":\"\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\\u041c\\u043e\\u0441\\u043a\\u043e\\u0432\\u0441\\u043a\\u0430\\u044f \\u043e\\u0431\\u043b\\u0430\\u0441\\u0442\\u044c\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"shipping_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"EXSHOP New York\",\"address_2\":\"727 5th Avenue, New York, NY 10022\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"last_order_id\":34,\"guest\":{\"customer_group_id\":\"1\",\"email\":\"info@exurl.ru\",\"firstname\":\"John\"},\"comment\":\"\",\"order_id\":35,\"captcha\":\"88675f\",\"redirect\":\"https:\\/\\/exopencart.loc\\/index.php?route=common\\/home\"}', '2026-08-27 19:28:04'),
-('5aa56ee656a86e7a9266483078', '{\"api_id\":\"9\"}', '2026-08-20 11:54:32'),
-('5baad225427881e3fa1fca2ec9', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 19:58:14'),
-('5c660ca3654ffbdc5fdae48763', '{\"api_id\":\"9\"}', '2026-08-20 10:21:22'),
-('5cc5c8485dcaa4961c1118796f', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-25 17:58:16'),
-('624d64bf09294b2cdce7540530', '{\"api_id\":\"9\"}', '2026-08-25 16:45:16'),
-('6382fd2049b4255b7f29df8df1', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 11:54:06'),
-('658eb2ae049485f31df094a8a2', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"28c5db5364c51d308ef21eacf1560d19\",\"target\":35,\"tolerance\":3,\"expires_at\":1784912636,\"used\":true}},\"passed\":[]},\"captcha_passed\":true}', '2026-08-23 20:02:19'),
-('66ddf795bf9bab04a2e487d62b', '{\"api_id\":\"9\"}', '2026-08-20 12:44:49'),
-('673f0ae6368c649b08d500deff', '{\"language\":\"en-gb\",\"currency\":\"RUB\"}', '2026-08-13 10:54:42'),
-('674798565dd8fd0d67658bf213', '{\"api_id\":\"9\"}', '2026-08-20 16:01:47'),
-('6806ebdd7b10fdb6ec1f445053', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-25 14:26:16'),
-('688b00398a2f8a53d9cda96347', '{\"api_id\":\"9\",\"language\":\"en-gb\",\"currency\":\"RUB\"}', '2026-08-20 14:39:06'),
-('6890c9036aa274e839b442f28c', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 11:48:23'),
-('6c5c58a3e3ff82ccbe4933b745', '{\"api_id\":\"9\"}', '2026-08-20 10:19:37'),
-('6fade869ed4d942690f2307d16', '{\"language\":\"en-gb\",\"marketing_code\":\"1dJkGly2\",\"affiliate_id\":\"126\",\"currency\":\"RUB\"}', '2026-08-19 13:55:42'),
-('71667ce336807456ce025570e9', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-25 18:00:43'),
-('727d56d8ffa1343fbbedfbf99b', '{\"language\":\"en-gb\",\"currency\":\"RUB\"}', '2026-08-17 12:01:10'),
-('72890500c7580aec685b30de8a', '{\"api_id\":\"9\"}', '2026-08-25 14:26:16'),
-('75d48adcf9bcee12f08f48b3ca', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"53b102208feb59eeda88aa948ca45321\",\"target\":65,\"tolerance\":3,\"expires_at\":1784911872,\"used\":true},\"2\":{\"id\":\"696c6c870779cedbf757d2566aadca9d\",\"target\":39,\"tolerance\":3,\"expires_at\":1784907924,\"used\":false}},\"passed\":{\"1\":{\"id\":\"53b102208feb59eeda88aa948ca45321\",\"expires_at\":1784912377}}},\"captcha_passed\":true,\"payment_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"\",\"address_2\":\"\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\\u041c\\u043e\\u0441\\u043a\\u043e\\u0432\\u0441\\u043a\\u0430\\u044f \\u043e\\u0431\\u043b\\u0430\\u0441\\u0442\\u044c\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"shipping_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"EXSHOP New York\",\"address_2\":\"727 5th Avenue, New York, NY 10022\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"guest\":{\"customer_group_id\":\"1\",\"firstname\":\"\\u0412\\u0430\\u0441\\u0438\\u043b\\u0438\\u0439\",\"lastname\":\"\\u0417\\u0430\\u043b\\u0443\\u043f\\u0438\\u043d\",\"telephone\":\"+7 999 373 73 73\",\"email\":\"info@exurl.ru\",\"agree\":1,\"custom_field\":[]},\"payment_methods\":{\"cod\":{\"code\":\"cod\",\"title\":\"\\u041e\\u043f\\u043b\\u0430\\u0442\\u0430 \\u043f\\u0440\\u0438 \\u0434\\u043e\\u0441\\u0442\\u0430\\u0432\\u043a\\u0435\",\"terms\":\"\\u041d\\u0430\\u043b\\u0438\\u0447\\u043d\\u044b\\u043c\\u0438 \\u0438\\u043b\\u0438 \\u043a\\u0430\\u0440\\u0442\\u043e\\u0439\",\"sort_order\":\"1\"},\"bank_transfer\":{\"code\":\"bank_transfer\",\"title\":\"\\u041e\\u043f\\u043b\\u0430\\u0442\\u0430 \\u043e\\u043d\\u043b\\u0430\\u0439\\u043d\",\"terms\":\"\\u041a\\u0430\\u0440\\u0442\\u043e\\u0439 \\u0438\\u043b\\u0438 QR-\\u043a\\u043e\\u0434\\u043e\\u043c\",\"sort_order\":\"2\"}},\"shipping_methods\":{\"pickup\":{\"title\":\"\\u0421\\u0430\\u043c\\u043e\\u0432\\u044b\\u0432\\u043e\\u0437\",\"quote\":{\"pickup\":{\"code\":\"pickup.pickup\",\"title\":\"\\u0421\\u0430\\u043c\\u043e\\u0432\\u044b\\u0432\\u043e\\u0437\",\"description\":\"\\u0421\\u043e \\u0441\\u043a\\u043b\\u0430\\u0434\\u0430 \\u0438\\u043b\\u0438 \\u041f\\u0412\\u0417\",\"cost\":0,\"tax_class_id\":0,\"text\":\"0 \\u20bd\"}},\"sort_order\":\"1\",\"error\":false},\"flat\":{\"title\":\"\\u0414\\u043e\\u0441\\u0442\\u0430\\u0432\\u043a\\u0430 \\u0434\\u043e \\u0430\\u0434\\u0440\\u0435\\u0441\\u0430\",\"quote\":{\"flat\":{\"code\":\"flat.flat\",\"title\":\"\\u0414\\u043e\\u0441\\u0442\\u0430\\u0432\\u043a\\u0430 \\u0434\\u043e \\u0430\\u0434\\u0440\\u0435\\u0441\\u0430\",\"description\":\"\\u0411\\u0435\\u0441\\u043f\\u043b\\u0430\\u0442\\u043d\\u043e \\u043f\\u0440\\u0438 \\u0437\\u0430\\u043a\\u0430\\u0437\\u0435 \\u043e\\u0442 <b>10 000 \\u20bd<\\/b>\",\"cost\":0,\"tax_class_id\":\"0\",\"text\":\"0 \\u20bd\"}},\"sort_order\":\"2\",\"error\":false}},\"shipping_method\":{\"code\":\"pickup.pickup\",\"title\":\"\\u0421\\u0430\\u043c\\u043e\\u0432\\u044b\\u0432\\u043e\\u0437\",\"description\":\"\\u0421\\u043e \\u0441\\u043a\\u043b\\u0430\\u0434\\u0430 \\u0438\\u043b\\u0438 \\u041f\\u0412\\u0417\",\"cost\":0,\"tax_class_id\":0,\"text\":\"0 \\u20bd\"},\"payment_method\":{\"code\":\"cod\",\"title\":\"\\u041e\\u043f\\u043b\\u0430\\u0442\\u0430 \\u043f\\u0440\\u0438 \\u0434\\u043e\\u0441\\u0442\\u0430\\u0432\\u043a\\u0435\",\"terms\":\"\\u041d\\u0430\\u043b\\u0438\\u0447\\u043d\\u044b\\u043c\\u0438 \\u0438\\u043b\\u0438 \\u043a\\u0430\\u0440\\u0442\\u043e\\u0439\",\"sort_order\":\"1\"},\"comment\":\"\",\"account\":\"guest\",\"order_id\":22}', '2026-08-23 19:49:37'),
-('7731358e037b8b6fd012335e6d', '{\"language\":\"ru-ru\",\"marketing_code\":\"1dJkGly2\",\"affiliate_id\":\"126\",\"currency\":\"RUB\",\"customer_id\":\"127\",\"shipping_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"EXSHOP New York\",\"address_2\":\"727 5th Avenue, New York, NY 10022\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"payment_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"\",\"address_2\":\"\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\\u041c\\u043e\\u0441\\u043a\\u043e\\u0432\\u0441\\u043a\\u0430\\u044f \\u043e\\u0431\\u043b\\u0430\\u0441\\u0442\\u044c\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"last_order_id\":19}', '2026-08-20 16:01:09'),
-('7b2bb0c2781b04fe8835125d3b', '{\"api_id\":\"9\"}', '2026-08-20 11:48:25'),
-('80e2cf55f5f0f92043d596261d', 'false', '2026-08-13 10:55:11'),
-('81d0d2f6ff40c8c776386bf0ac', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-25 10:28:01'),
-('822135dd358383c52932c27b41', '{\"api_id\":\"9\"}', '2026-08-20 12:01:02'),
-('84cb191567d53c34298a080ed4', '{\"api_id\":\"9\"}', '2026-08-28 16:16:05'),
-('8b6c43c23c1ac27632d698f539', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"0d5831f6366e16bbe47c6837dfee03ec\",\"target\":58,\"tolerance\":3,\"expires_at\":1785081035,\"used\":true}},\"passed\":{\"1\":{\"id\":\"0d5831f6366e16bbe47c6837dfee03ec\",\"expires_at\":1785081524}}},\"captcha_passed\":true}', '2026-08-25 18:48:51'),
-('8b78938a6d53d3f91db3bec81d', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 14:22:27'),
-('8bfdd3da5cea7b4109d4cfa94c', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 12:48:15'),
-('8c9b14a03765828d0a8fd83f52', '{\"api_id\":\"9\"}', '2026-08-20 10:22:37'),
-('8ca97189b0c1c554119552e140', '{\"api_id\":\"9\"}', '2026-08-20 14:39:00'),
-('8ed693caf01a46bd41ad08b10c', '{\"api_id\":\"9\"}', '2026-08-25 18:22:53'),
-('8f266e938c770531130273346a', '{\"api_id\":\"9\"}', '2026-08-25 19:16:10'),
-('9285243b6cbf3a3f9f3b345d6c', '{\"api_id\":\"9\"}', '2026-08-15 15:29:20'),
-('943cbffa5de78364ab25e22194', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-25 14:04:20'),
-('94bd9d31b7972ba002d64e1f55', '{\"api_id\":\"9\"}', '2026-08-25 18:04:32'),
-('95d0f3c07e77af158525349ecc', '{\"language\":\"en-gb\",\"currency\":\"RUB\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"0689d08a7898b9e8a50d8aa8d13f3b58\",\"target\":33,\"tolerance\":3,\"expires_at\":1785081866,\"used\":false}},\"passed\":[]}}', '2026-08-25 19:02:26'),
-('965e11db09b358c9f9325241a6', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 20:19:09'),
-('97a05e6966a1671d3b3244ee1c', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 11:47:49'),
-('97e7baa08a657f7ac5831cbc36', '{\"api_id\":\"9\"}', '2026-08-20 11:57:41'),
-('985dccbc70eeb9bb92cb008cba', '{\"api_id\":\"9\"}', '2026-08-25 10:27:55'),
-('99f364d990d12d98f7f2216183', '{\"api_id\":\"9\"}', '2026-08-20 12:48:56'),
-('9ae7b3f4fe725ceebfb123ea78', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"captcha\":\"56529a\",\"captcha_passed\":true}', '2026-08-21 13:01:36'),
-('9c45310e2da73e7e1fd4d72af8', '{\"api_id\":\"9\"}', '2026-08-25 19:53:38'),
-('9d12f2ef9c89a5ee837afe24a5', '{\"api_id\":\"9\"}', '2026-08-20 12:22:55'),
-('9e0693c9886e491d57ff252585', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"2d5c2f86e2e723fa844e9847e89e4ff9\",\"target\":52,\"tolerance\":3,\"expires_at\":1785258776,\"used\":true}},\"passed\":{\"1\":{\"id\":\"2d5c2f86e2e723fa844e9847e89e4ff9\",\"expires_at\":1785259258}}},\"captcha_passed\":true,\"user_id\":\"1\",\"user_token\":\"9Dp6o4UPOxk0B5Y2lSioFN6OfMrHCU7B\",\"redirect\":\"https:\\/\\/exopencart.loc\\/index.php?route=common\\/home\"}', '2026-08-27 20:21:52'),
-('9e787798ab2e50cfc357f1bdd0', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"USD\"}', '2026-08-20 10:23:49'),
-('9f55c51ade4d28eb127e4e8044', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"marketing_code\":\"XcNNJmO2\",\"affiliate_id\":\"126\"}', '2026-08-17 22:56:34'),
-('9fe339b641894a84b0e7363fd5', '{\"api_id\":\"9\"}', '2026-08-20 12:22:35'),
-('a05762dd2dd955624b4457e882', '{\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-25 18:46:53'),
-('a0765e484f97ccfe358cdc7edf', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 14:18:19'),
-('a22df450eaa79fcf2c8376550c', '{\"user_id\":\"1\",\"user_token\":\"pKAeSXCRWWqL8GTcODrhKZ9Ki77akjVc\",\"language\":\"ru-ru\",\"currency\":\"RUB\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"5a5100706e23e51724b40626c1cdde19\",\"target\":36,\"tolerance\":3,\"expires_at\":1785824087,\"used\":false},\"2\":{\"id\":\"460453121ad2d4e52b5b4b51b21e02f5\",\"target\":62,\"tolerance\":3,\"expires_at\":1785824296,\"used\":true}},\"passed\":{\"2\":{\"id\":\"460453121ad2d4e52b5b4b51b21e02f5\",\"expires_at\":1785824780}}},\"captcha_passed\":true,\"path\":\"1_2\",\"account\":\"register\",\"guest\":{\"customer_group_id\":\"1\",\"email\":\"info@exurl.ru\"},\"payment_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"\",\"address_2\":\"\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\\u041c\\u043e\\u0441\\u043a\\u043e\\u0432\\u0441\\u043a\\u0430\\u044f \\u043e\\u0431\\u043b\\u0430\\u0441\\u0442\\u044c\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"shipping_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"\",\"address_2\":\"\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\\u041c\\u043e\\u0441\\u043a\\u043e\\u0432\\u0441\\u043a\\u0430\\u044f \\u043e\\u0431\\u043b\\u0430\\u0441\\u0442\\u044c\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"comment\":\"\"}', '2026-09-03 09:18:18'),
-('a2cb6913639406ceeb161c14b2', '{\"api_id\":\"9\"}', '2026-08-20 11:48:18'),
-('a5c4762fc70d8feccb32531725', '{\"language\":\"en-gb\",\"currency\":\"RUB\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"5706352039284b3d2c32d945033db76d\",\"target\":58,\"tolerance\":3,\"expires_at\":1785082681,\"used\":false}},\"passed\":[]}}', '2026-08-25 19:16:01'),
-('ab1ba741d123e62d42a3ebcc9c', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 12:47:08'),
-('abce4eddefcfa51fd9f8cd6964', '{\"api_id\":\"9\"}', '2026-08-20 11:54:40'),
-('ac0db9fdca277d8824f26f906b', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 11:54:38'),
-('afd4e04886052819c7b10f91a2', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"captcha_passed\":true,\"currency\":\"RUB\"}', '2026-08-25 19:08:12'),
-('b046b6d5efb086672535ceb141', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 12:31:39'),
-('b0f029675d4d83190291b6fb19', '{\"language\":\"en-gb\",\"currency\":\"RUB\"}', '2026-08-19 21:56:12'),
-('b1690c9666de37854202465730', '{\"api_id\":\"9\"}', '2026-08-20 17:09:41'),
-('b18efd5bb3d49355dd29d8f48f', '{\"api_id\":\"9\"}', '2026-08-25 19:16:50'),
-('b22a9413135b029d485004cc88', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"USD\"}', '2026-08-20 11:02:58'),
-('b56bef7e5e3c924a9844f5a047', '{\"api_id\":\"9\"}', '2026-08-25 16:43:01'),
-('b614372075ffbf590680eebb14', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"USD\"}', '2026-08-20 10:21:22'),
-('bab6206dcb4bf2d947f71f427e', '{\"api_id\":\"9\"}', '2026-08-20 10:19:35'),
-('bb6fbb9bec19463e0cfff0218c', '{\"api_id\":\"9\"}', '2026-08-20 11:07:27'),
-('bba83feb561bbc4e5769bc3576', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 14:17:14'),
-('bbc175b99638cf98a28a6a1813', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"965d1fd25ed040fea58bf35b4dce0606\",\"target\":59,\"tolerance\":3,\"expires_at\":1785079503,\"used\":false},\"2\":{\"id\":\"d2f53874d829c2f8dabe37303d247bbe\",\"target\":43,\"tolerance\":3,\"expires_at\":1785079561,\"used\":false}},\"passed\":[]},\"captcha_passed\":true,\"user_id\":\"1\",\"user_token\":\"wZvsqeP5NGhALeRlmowBErgT0t3bIHKr\",\"account\":\"register\",\"last_order_id\":32,\"captcha\":\"50b877\",\"payment_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"\",\"address_2\":\"\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\\u041c\\u043e\\u0441\\u043a\\u043e\\u0432\\u0441\\u043a\\u0430\\u044f \\u043e\\u0431\\u043b\\u0430\\u0441\\u0442\\u044c\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"shipping_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"\",\"address_2\":\"\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\\u041c\\u043e\\u0441\\u043a\\u043e\\u0432\\u0441\\u043a\\u0430\\u044f \\u043e\\u0431\\u043b\\u0430\\u0441\\u0442\\u044c\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"payment_methods\":{\"cod\":{\"code\":\"cod\",\"title\":\"\\u041e\\u043f\\u043b\\u0430\\u0442\\u0430 \\u043f\\u0440\\u0438 \\u0434\\u043e\\u0441\\u0442\\u0430\\u0432\\u043a\\u0435\",\"terms\":\"\\u041d\\u0430\\u043b\\u0438\\u0447\\u043d\\u044b\\u043c\\u0438 \\u0438\\u043b\\u0438 \\u043a\\u0430\\u0440\\u0442\\u043e\\u0439\",\"sort_order\":\"1\"},\"bank_transfer\":{\"code\":\"bank_transfer\",\"title\":\"\\u041e\\u043f\\u043b\\u0430\\u0442\\u0430 \\u043e\\u043d\\u043b\\u0430\\u0439\\u043d\",\"terms\":\"\\u041a\\u0430\\u0440\\u0442\\u043e\\u0439 \\u0438\\u043b\\u0438 QR-\\u043a\\u043e\\u0434\\u043e\\u043c\",\"sort_order\":\"2\"}},\"shipping_methods\":{\"pickup\":{\"title\":\"\\u0421\\u0430\\u043c\\u043e\\u0432\\u044b\\u0432\\u043e\\u0437\",\"quote\":{\"pickup\":{\"code\":\"pickup.pickup\",\"title\":\"\\u0421\\u0430\\u043c\\u043e\\u0432\\u044b\\u0432\\u043e\\u0437\",\"description\":\"\\u0421\\u043e \\u0441\\u043a\\u043b\\u0430\\u0434\\u0430 \\u0438\\u043b\\u0438 \\u041f\\u0412\\u0417\",\"cost\":0,\"tax_class_id\":0,\"text\":\"0 \\u20bd\"}},\"sort_order\":\"1\",\"error\":false},\"flat\":{\"title\":\"\\u0414\\u043e\\u0441\\u0442\\u0430\\u0432\\u043a\\u0430 \\u0434\\u043e \\u0430\\u0434\\u0440\\u0435\\u0441\\u0430\",\"quote\":{\"flat\":{\"code\":\"flat.flat\",\"title\":\"\\u0414\\u043e\\u0441\\u0442\\u0430\\u0432\\u043a\\u0430 \\u0434\\u043e \\u0430\\u0434\\u0440\\u0435\\u0441\\u0430\",\"description\":\"\\u0411\\u0435\\u0441\\u043f\\u043b\\u0430\\u0442\\u043d\\u043e \\u043f\\u0440\\u0438 \\u0437\\u0430\\u043a\\u0430\\u0437\\u0435 \\u043e\\u0442 <b>10 000 \\u20bd<\\/b>\",\"cost\":0,\"tax_class_id\":\"0\",\"text\":\"0 \\u20bd\"}},\"sort_order\":\"2\",\"error\":false}},\"guest\":{\"customer_group_id\":\"1\"}}', '2026-08-25 18:26:28'),
-('bd327e53a91cf891abba3f816d', '{\"api_id\":\"9\"}', '2026-08-20 11:57:42'),
-('bdf2f6ef98f0dd2e92bd730214', '{\"api_id\":\"9\"}', '2026-08-25 18:58:44'),
-('bf7885b018088e0b4a33542198', '{\"language\":\"ru-ru\",\"marketing_code\":\"1dJkGly2\",\"affiliate_id\":\"126\",\"currency\":\"RUB\",\"payment_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"\",\"address_2\":\"\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\\u041c\\u043e\\u0441\\u043a\\u043e\\u0432\\u0441\\u043a\\u0430\\u044f \\u043e\\u0431\\u043b\\u0430\\u0441\\u0442\\u044c\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"shipping_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"EXSHOP New York\",\"address_2\":\"727 5th Avenue, New York, NY 10022\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"captcha\":\"91feb6\",\"account\":\"register\",\"customer_id\":\"127\",\"last_order_id\":3}', '2026-08-19 13:49:51'),
-('c0998fa15f0d6606ce39eab28d', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 14:21:31'),
-('c0f8e84d20b66d3b7f04b85dd8', '{\"api_id\":\"9\"}', '2026-08-20 12:26:59'),
-('c159cfd805c92782b10eb6d541', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 12:22:35'),
-('c32dac2be4d6a0f8f996a184d8', '{\"api_id\":\"9\"}', '2026-08-20 11:43:36'),
-('c37cc52a19a58163f00c5e54fe', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"acc81ce369cf6d97e0d6dfef8c26e90c\",\"target\":34,\"tolerance\":3,\"expires_at\":1784907511,\"used\":true}},\"passed\":{\"1\":{\"id\":\"acc81ce369cf6d97e0d6dfef8c26e90c\",\"expires_at\":1784907993}}},\"captcha_passed\":true,\"user_id\":\"1\",\"user_token\":\"AkSOQf5UtjSFJcRwLZ6aKjwhKs0S1dNY\"}', '2026-08-23 18:37:00'),
-('c3a8147a9c33f084745e58c58f', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"captcha_passed\":true,\"currency\":\"RUB\"}', '2026-08-25 19:16:50'),
-('c54b2276d334e3fdc9aa6ec1c2', '{\"api_id\":\"9\"}', '2026-08-20 11:54:06'),
-('c5c57b7b6cf57e0e3046350878', '{\"api_id\":\"9\"}', '2026-08-21 13:44:27'),
-('c7b2ef1cad67cf48e93912c963', '{\"api_id\":\"9\"}', '2026-08-25 18:00:43'),
-('c9ec30d569159ffbee4fedcd98', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"9cf4b90110a24d90965193f4436c0a45\",\"target\":45,\"tolerance\":3,\"expires_at\":1785262209,\"used\":false}},\"passed\":[]},\"user_id\":\"1\",\"user_token\":\"dKFl6X1WPM05eQWHkJYLv19IdoLDQX7c\",\"captcha_passed\":true}', '2026-08-27 21:08:34'),
-('ca91ad598272a95624f48d5011', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 11:59:02'),
-('cade545281134c1189265e627f', '{\"api_id\":\"9\"}', '2026-08-25 10:27:50'),
-('caebb59effa787b2dc21b94447', '{\"api_id\":\"9\"}', '2026-08-20 12:34:39'),
-('cca77e46a4a4fc9aebd6757aaa', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 12:02:58'),
-('cd977e672848211ff185debe3c', '{\"language\":\"en-gb\",\"currency\":\"RUB\"}', '2026-08-28 16:13:35'),
-('cfaaf69005812d405a88abe14d', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"captcha\":\"ebb090\",\"captcha_passed\":true}', '2026-08-21 12:57:43'),
-('d0030e310c7471a460f5186acb', '{\"api_id\":\"9\"}', '2026-08-20 12:47:12'),
-('d0a690da309e1f23197516a2c9', '{\"api_id\":\"9\"}', '2026-08-20 11:07:24'),
-('d1d40cbee2385cf11424cba137', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 17:09:41'),
-('d3842e83f4904fe925f72d1e1d', '{\"api_id\":\"9\"}', '2026-08-25 19:01:23'),
-('d4f05e0b1c76a7d9d1881552ac', '{\"api_id\":\"9\",\"language\":\"ru-ru\"}', '2026-08-25 19:01:20'),
-('d5bbe499d6a11517aee104ec56', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"last_order_id\":5}', '2026-08-20 10:21:44'),
-('d66b7d4082c28d200eb26063b1', '{\"language\":\"en-gb\",\"currency\":\"RUB\"}', '2026-08-28 16:13:35'),
-('d6dd5ce4b81bfaf97f8388e2bc', '{\"api_id\":\"9\"}', '2026-08-20 12:00:24'),
-('d770ebca740bd8b26f040af621', '{\"api_id\":\"9\"}', '2026-08-20 11:44:19'),
-('d7b38f7e9ad68b9c7f5542b4a5', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 12:26:59'),
-('d88d20cfb353a7be1cfef7b5f9', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"89c2feea584c9c8ef0816d9aaa8c01cd\",\"target\":59,\"tolerance\":3,\"expires_at\":1784812023,\"used\":true}},\"passed\":[]},\"captcha_passed\":true}', '2026-08-22 16:05:09'),
-('da4b1f3577162b5e5c3ddc17a2', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 11:57:21'),
-('da6d0f67087b12b3611b746e48', 'false', '2026-08-22 16:05:39'),
-('dbd797b897217c4b98b984817f', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"captcha\":\"51f905\",\"user_id\":\"1\",\"user_token\":\"M0Coz1p4S9t4euCV3DL3F6rp8YXUIuBq\",\"captcha_passed\":true}', '2026-08-21 12:48:36'),
-('df071e612f44b6a64f3ab90cf1', '{\"api_id\":\"9\"}', '2026-08-20 12:41:29'),
-('e0327ae58e6e0a067f7abbd4aa', '{\"api_id\":\"9\"}', '2026-08-20 12:33:49'),
-('e53ec126b3cbf984fec7224946', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-25 10:32:16'),
-('e57a179d16d9d958a46125f033', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-20 12:48:22'),
-('e92d9ef35949a196ad8e7d6b8a', '{\"language\":\"en-gb\",\"currency\":\"RUB\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"7ead85cf2fab51c1d70587e8469e5951\",\"target\":57,\"tolerance\":3,\"expires_at\":1785081635,\"used\":false}},\"passed\":[]}}', '2026-08-25 18:58:35'),
-('eaf587b850216c6b38efd2cadc', '{\"api_id\":\"9\"}', '2026-08-20 12:00:23'),
-('eb165a65476614889ae56d3fc2', '{\"api_id\":\"9\"}', '2026-08-20 12:44:16'),
-('ecd5a0059781ba357ba32f1ac4', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"captcha\":\"c1c5db\",\"captcha_passed\":true,\"user_id\":\"1\",\"user_token\":\"kMkFjdPnMop9OcXseTIaE1f51I1mnX0B\",\"payment_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"\",\"address_2\":\"\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\\u041c\\u043e\\u0441\\u043a\\u043e\\u0432\\u0441\\u043a\\u0430\\u044f \\u043e\\u0431\\u043b\\u0430\\u0441\\u0442\\u044c\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"shipping_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"EXSHOP New York\",\"address_2\":\"727 5th Avenue, New York, NY 10022\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"9bf2e81ca508e48643fb5d23138fd149\",\"target\":31,\"tolerance\":3,\"expires_at\":1784810690,\"used\":true},\"2\":{\"id\":\"6dedf2676d99fe815548ff8714e06942\",\"target\":65,\"tolerance\":3,\"expires_at\":1784794992,\"used\":false}},\"passed\":{\"1\":{\"id\":\"9bf2e81ca508e48643fb5d23138fd149\",\"expires_at\":1784811178}}},\"payment_methods\":{\"cod\":{\"code\":\"cod\",\"title\":\"\\u041e\\u043f\\u043b\\u0430\\u0442\\u0430 \\u043f\\u0440\\u0438 \\u0434\\u043e\\u0441\\u0442\\u0430\\u0432\\u043a\\u0435\",\"terms\":\"\\u041d\\u0430\\u043b\\u0438\\u0447\\u043d\\u044b\\u043c\\u0438 \\u0438\\u043b\\u0438 \\u043a\\u0430\\u0440\\u0442\\u043e\\u0439\",\"sort_order\":\"1\"},\"bank_transfer\":{\"code\":\"bank_transfer\",\"title\":\"\\u041e\\u043f\\u043b\\u0430\\u0442\\u0430 \\u043e\\u043d\\u043b\\u0430\\u0439\\u043d\",\"terms\":\"\\u041a\\u0430\\u0440\\u0442\\u043e\\u0439 \\u0438\\u043b\\u0438 QR-\\u043a\\u043e\\u0434\\u043e\\u043c\",\"sort_order\":\"2\"}},\"shipping_methods\":{\"pickup\":{\"title\":\"\\u0421\\u0430\\u043c\\u043e\\u0432\\u044b\\u0432\\u043e\\u0437\",\"quote\":{\"pickup\":{\"code\":\"pickup.pickup\",\"title\":\"\\u0421\\u0430\\u043c\\u043e\\u0432\\u044b\\u0432\\u043e\\u0437\",\"description\":\"\\u0421\\u043e \\u0441\\u043a\\u043b\\u0430\\u0434\\u0430 \\u0438\\u043b\\u0438 \\u041f\\u0412\\u0417\",\"cost\":0,\"tax_class_id\":0,\"text\":\"0 \\u20bd\"}},\"sort_order\":\"1\",\"error\":false},\"flat\":{\"title\":\"\\u0414\\u043e\\u0441\\u0442\\u0430\\u0432\\u043a\\u0430 \\u0434\\u043e \\u0430\\u0434\\u0440\\u0435\\u0441\\u0430\",\"quote\":{\"flat\":{\"code\":\"flat.flat\",\"title\":\"\\u0414\\u043e\\u0441\\u0442\\u0430\\u0432\\u043a\\u0430 \\u0434\\u043e \\u0430\\u0434\\u0440\\u0435\\u0441\\u0430\",\"description\":\"\\u0411\\u0435\\u0441\\u043f\\u043b\\u0430\\u0442\\u043d\\u043e \\u043f\\u0440\\u0438 \\u0437\\u0430\\u043a\\u0430\\u0437\\u0435 \\u043e\\u0442 <b>10 000 \\u20bd<\\/b>\",\"cost\":0,\"tax_class_id\":\"0\",\"text\":\"0 \\u20bd\"}},\"sort_order\":\"2\",\"error\":false}},\"account\":\"guest\",\"shipping_method\":{\"code\":\"pickup.pickup\",\"title\":\"\\u0421\\u0430\\u043c\\u043e\\u0432\\u044b\\u0432\\u043e\\u0437\",\"description\":\"\\u0421\\u043e \\u0441\\u043a\\u043b\\u0430\\u0434\\u0430 \\u0438\\u043b\\u0438 \\u041f\\u0412\\u0417\",\"cost\":0,\"tax_class_id\":0,\"text\":\"0 \\u20bd\"},\"payment_method\":{\"code\":\"cod\",\"title\":\"\\u041e\\u043f\\u043b\\u0430\\u0442\\u0430 \\u043f\\u0440\\u0438 \\u0434\\u043e\\u0441\\u0442\\u0430\\u0432\\u043a\\u0435\",\"terms\":\"\\u041d\\u0430\\u043b\\u0438\\u0447\\u043d\\u044b\\u043c\\u0438 \\u0438\\u043b\\u0438 \\u043a\\u0430\\u0440\\u0442\\u043e\\u0439\",\"sort_order\":\"1\"},\"comment\":\"\"}', '2026-08-22 15:47:19'),
-('ed7ae0772f553833126baf9303', '{\"api_id\":\"9\"}', '2026-08-20 14:22:28'),
-('f138443a1611d5ed6a23d500ea', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"captcha\":\"6c1161\",\"user_id\":\"1\",\"user_token\":\"r677NhMZ7Grsd6eQTcXFFq1GYT5ZLK7r\",\"captcha_passed\":true}', '2026-08-21 12:53:53'),
-('f2e8efc83337d91036a256aecd', '{\"language\":\"ru-ru\",\"marketing_code\":\"eFL3kZ0B\",\"affiliate_id\":\"128\",\"currency\":\"RUB\",\"payment_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"\",\"address_2\":\"\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\\u041c\\u043e\\u0441\\u043a\\u043e\\u0432\\u0441\\u043a\\u0430\\u044f \\u043e\\u0431\\u043b\\u0430\\u0441\\u0442\\u044c\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"shipping_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"EXSHOP New York\",\"address_2\":\"727 5th Avenue, New York, NY 10022\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"captcha\":\"9b6c49\",\"account\":\"register\",\"customer_id\":\"129\",\"last_order_id\":20}', '2026-08-20 19:57:17'),
-('f531c581e3a51c861d05620f13', '{\"api_id\":\"9\"}', '2026-08-20 14:39:08'),
-('f5ac89ec8aa27b2ca9870d0114', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-25 18:46:35'),
-('f61b9e3b6fd9567d2b0fd68b07', '{\"api_id\":\"9\"}', '2026-08-25 16:41:04'),
-('f9c22346c79b6729b37d6493a3', '{\"language\":\"en-gb\",\"currency\":\"RUB\"}', '2026-08-17 12:01:10'),
-('fb8bf43cc3f835e94b8109834a', '{\"api_id\":\"9\"}', '2026-08-20 12:31:39'),
-('fcf96b556c12f21620691b0808', '{\"api_id\":\"9\"}', '2026-08-20 11:59:02'),
-('fd56f289432acf4ab39d96423e', '{\"api_id\":\"9\"}', '2026-08-25 16:51:12'),
-('fdcf72c16b5defb168a3391faa', '{\"api_id\":\"9\"}', '2026-08-20 20:19:09'),
-('ffd58bcb973ec99aaaf2117f62', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-08-25 16:43:01');
+('053f11ffcfec271eaaf624950d', '{\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2027-01-16 16:37:07'),
+('0672713cc002dbd121c0820521', '{\"user_id\":\"1\",\"user_token\":\"qZ6msd1pBnAOsC8fFC8Lp2NlnQ6r28gA\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2026-12-24 14:01:02'),
+('7032b08e3f9f212b3fef3d36c5', '{\"api_id\":\"9\"}', '2027-01-17 18:47:10'),
+('70ed88ea9e54c626c5984cc601', '{\"language\":\"ru-ru\",\"currency\":\"RUB\",\"user_id\":\"1\",\"user_token\":\"aFRFbkqkxsGRbcW20O5OL03XkAl5wShp\",\"excaptcha\":{\"challenges\":{\"1\":{\"id\":\"6914e3950027a96cfe4427f11e2e504c\",\"target\":73,\"tolerance\":3,\"expires_at\":1797582434,\"used\":false},\"2\":{\"id\":\"ce8f9c344eadeda4ae40352fba558c52\",\"target\":48,\"tolerance\":3,\"expires_at\":1797582434,\"used\":false}},\"passed\":[]},\"account\":\"register\",\"payment_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"\",\"address_2\":\"\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\\u041c\\u043e\\u0441\\u043a\\u043e\\u0432\\u0441\\u043a\\u0430\\u044f \\u043e\\u0431\\u043b\\u0430\\u0441\\u0442\\u044c\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"shipping_address\":{\"address_id\":0,\"country_id\":\"176\",\"zone_id\":\"2751\",\"firstname\":\"\",\"lastname\":\"\",\"company\":\"\",\"address_1\":\"EXSHOP New York\",\"address_2\":\"727 5th Avenue, New York, NY 10022\",\"address_format\":\"{postcode} {zone} {city} {address_1} {address_2}\",\"postcode\":\"\",\"city\":\"\",\"zone\":\"\",\"zone_code\":\"\",\"country\":\"\\u0420\\u043e\\u0441\\u0441\\u0438\\u0439\\u0441\\u043a\\u0430\\u044f \\u0424\\u0435\\u0434\\u0435\\u0440\\u0430\\u0446\\u0438\\u044f\",\"custom_field\":null},\"last_order_id\":37}', '2027-01-17 18:53:08'),
+('72a8f6bc09af500b009b5b53e1', '{\"language\":\"en-gb\",\"currency\":\"RUB\"}', '2027-01-12 14:20:00'),
+('81c022a262bb7e94a2c5669f52', '{\"api_id\":\"9\"}', '2027-01-16 15:29:45'),
+('8581778bce99e7a2e014410d2b', '{\"api_id\":\"9\"}', '2026-12-24 13:38:12'),
+('a9f4bfc00979378e00e24e0ae8', '{\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2027-01-16 16:38:06'),
+('c57ac0ab32b3d710dd5d1893b3', '{\"api_id\":\"9\",\"language\":\"ru-ru\",\"currency\":\"RUB\"}', '2027-01-17 18:47:10'),
+('d7625127d1acbb3bdf1f80a52d', '{\"language\":\"en-gb\",\"currency\":\"RUB\"}', '2027-01-12 14:20:00');
 
 -- --------------------------------------------------------
 
@@ -7012,11 +6827,11 @@ INSERT INTO `oc_session` (`session_id`, `data`, `expire`) VALUES
 --
 
 CREATE TABLE `oc_setting` (
-  `setting_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL DEFAULT '0',
-  `code` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `key` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `value` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `setting_id` int NOT NULL,
+  `store_id` int NOT NULL DEFAULT '0',
+  `code` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `key` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `value` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `serialized` tinyint(1) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -7061,17 +6876,16 @@ INSERT INTO `oc_setting` (`setting_id`, `store_id`, `code`, `key`, `value`, `ser
 (125, 0, 'total_voucher', 'total_voucher_status', '1', 0),
 (126, 0, 'module_category', 'module_category_status', '1', 0),
 (13845, 0, 'module_account', 'module_account_status', '1', 0),
-(35542, 0, 'theme_default', 'theme_default_image_location_height', '480', 0),
-(35541, 0, 'theme_default', 'theme_default_image_location_width', '480', 0),
-(35540, 0, 'theme_default', 'theme_default_image_cart_height', '120', 0),
-(35539, 0, 'theme_default', 'theme_default_image_cart_width', '120', 0),
-(35538, 0, 'theme_default', 'theme_default_image_wishlist_height', '360', 0),
-(35532, 0, 'theme_default', 'theme_default_image_additional_height', '74', 0),
-(35533, 0, 'theme_default', 'theme_default_image_related_width', '480', 0),
-(35534, 0, 'theme_default', 'theme_default_image_related_height', '360', 0),
-(35535, 0, 'theme_default', 'theme_default_image_compare_width', '200', 0),
-(35536, 0, 'theme_default', 'theme_default_image_compare_height', '200', 0),
-(35537, 0, 'theme_default', 'theme_default_image_wishlist_width', '480', 0),
+(73488, 0, 'theme_default', 'theme_default_image_location_width', '480', 0),
+(73486, 0, 'theme_default', 'theme_default_image_cart_width', '120', 0),
+(73487, 0, 'theme_default', 'theme_default_image_cart_height', '120', 0),
+(73485, 0, 'theme_default', 'theme_default_image_wishlist_height', '360', 0),
+(73484, 0, 'theme_default', 'theme_default_image_wishlist_width', '480', 0),
+(73483, 0, 'theme_default', 'theme_default_image_compare_height', '200', 0),
+(73482, 0, 'theme_default', 'theme_default_image_compare_width', '200', 0),
+(73481, 0, 'theme_default', 'theme_default_image_related_height', '360', 0),
+(73480, 0, 'theme_default', 'theme_default_image_related_width', '480', 0),
+(73479, 0, 'theme_default', 'theme_default_image_additional_height', '74', 0),
 (9657, 0, 'dashboard_activity', 'dashboard_activity_sort_order', '7', 0),
 (9656, 0, 'dashboard_activity', 'dashboard_activity_status', '1', 0),
 (156, 0, 'dashboard_sale', 'dashboard_sale_status', '1', 0),
@@ -7127,25 +6941,23 @@ INSERT INTO `oc_setting` (`setting_id`, `store_id`, `code`, `key`, `value`, `ser
 (10428, 0, 'currency_ecb', 'currency_ecb_status', '1', 0),
 (231, 0, 'module_blog_category', 'module_blog_category_status', '1', 0),
 (232, 0, 'domovoy', 'domovoy_folders_logs', '{\"size\":368743,\"unit\":{\"size\":360.1000000000000227373675443232059478759765625,\"unit\":\"\\u041a\\u0431\\u0430\\u0439\\u0442\"},\"files\":5,\"date\":\"2022-12-16 13:06:53\"}', 1),
-(35531, 0, 'theme_default', 'theme_default_image_additional_width', '74', 0),
-(35530, 0, 'theme_default', 'theme_default_image_product_height', '360', 0),
-(35529, 0, 'theme_default', 'theme_default_image_product_width', '480', 0),
-(35528, 0, 'theme_default', 'theme_default_image_popup_height', '1000', 0),
-(35527, 0, 'theme_default', 'theme_default_image_popup_width', '1000', 0),
+(73478, 0, 'theme_default', 'theme_default_image_additional_width', '74', 0),
+(73477, 0, 'theme_default', 'theme_default_image_product_height', '360', 0),
+(73476, 0, 'theme_default', 'theme_default_image_product_width', '480', 0),
+(73475, 0, 'theme_default', 'theme_default_image_popup_height', '1000', 0),
+(73474, 0, 'theme_default', 'theme_default_image_popup_width', '1000', 0),
 (21255, 0, 'dashboard_chart', 'dashboard_chart_sort_order', '6', 0),
 (35516, 0, 'payment_bank_transfer', 'payment_bank_transfer_sort_order', '2', 0),
 (35515, 0, 'payment_bank_transfer', 'payment_bank_transfer_status', '1', 0),
-(47317, 0, 'feed_sitemap', 'feed_sitemap_settings', '{\"blog_categories\":\"1\",\"blog_articles\":\"1\"}', 1),
 (65299, 0, 'configblog', 'configblog_review_status', '1', 0),
 (36381, 0, 'shipping_flat', 'shipping_flat_status', '1', 0),
-(35526, 0, 'theme_default', 'theme_default_image_thumb_height', '720', 0),
-(35524, 0, 'theme_default', 'theme_default_image_manufacturer_height', '80', 0),
-(35525, 0, 'theme_default', 'theme_default_image_thumb_width', '720', 0),
+(73473, 0, 'theme_default', 'theme_default_image_thumb_height', '720', 0),
+(73472, 0, 'theme_default', 'theme_default_image_thumb_width', '720', 0),
+(73471, 0, 'theme_default', 'theme_default_image_manufacturer_height', '80', 0),
 (1635, 0, 'shipping_pickup', 'shipping_pickup_geo_zone_id', '0', 0),
 (1636, 0, 'shipping_pickup', 'shipping_pickup_status', '1', 0),
 (1637, 0, 'shipping_pickup', 'shipping_pickup_sort_order', '1', 0),
 (36378, 0, 'shipping_flat', 'shipping_flat_free', '10000', 0),
-(35521, 0, 'theme_default', 'theme_default_image_category_width', '80', 0),
 (35512, 0, 'payment_bank_transfer', 'payment_bank_transfer_total', '0', 0),
 (35511, 0, 'payment_bank_transfer', 'payment_bank_transfer_bank2', 'Invoice will be send you after our manager approve your order', 0),
 (35510, 0, 'payment_bank_transfer', 'payment_bank_transfer_bank1', 'После подтверждения заказа менеджер выставит вам счет на оплату', 0),
@@ -7169,14 +6981,13 @@ INSERT INTO `oc_setting` (`setting_id`, `store_id`, `code`, `key`, `value`, `ser
 (40190, 0, 'developer', 'developer_webp', '0', 0),
 (40189, 0, 'developer', 'developer_js', '0', 0),
 (44978, 0, 'menu_default', 'menu_default_settings', '{\"cache\":\"0\",\"show_catalog\":\"1\",\"button\":{\"1\":\"\",\"2\":\"\"},\"show_images\":\"0\",\"width\":\"60\",\"height\":\"60\",\"show_brands\":\"1\",\"brands_modal\":\"0\",\"show_special\":\"1\",\"show_blog\":\"1\",\"show_contacts\":\"1\"}', 1),
-(35523, 0, 'theme_default', 'theme_default_image_manufacturer_width', '80', 0),
-(35522, 0, 'theme_default', 'theme_default_image_category_height', '80', 0),
-(35520, 0, 'theme_default', 'theme_default_product_description_length', '160', 0),
-(35519, 0, 'theme_default', 'theme_default_product_limit', '12', 0),
-(35518, 0, 'theme_default', 'theme_default_status', '1', 0),
+(73470, 0, 'theme_default', 'theme_default_image_manufacturer_width', '80', 0),
+(73469, 0, 'theme_default', 'theme_default_image_category_height', '80', 0),
+(73468, 0, 'theme_default', 'theme_default_image_category_width', '80', 0),
+(73467, 0, 'theme_default', 'theme_default_product_description_length', '160', 0),
 (16041, 0, 'module_privacy', 'module_privacy_content', '{\"1\":{\"button\":\"\\u0417\\u0430\\u043c\\u0435\\u0447\\u0430\\u0442\\u0435\\u043b\\u044c\\u043d\\u043e\",\"text\":\"\\u041f\\u0440\\u043e\\u0434\\u043e\\u043b\\u0436\\u0430\\u044f \\u0438\\u0441\\u043f\\u043e\\u043b\\u044c\\u0437\\u043e\\u0432\\u0430\\u043d\\u0438\\u0435 \\u044d\\u0442\\u043e\\u0433\\u043e \\u0441\\u0430\\u0439\\u0442\\u0430 \\u0432\\u044b \\u043f\\u043e\\u0434\\u0442\\u0432\\u0435\\u0440\\u0436\\u0434\\u0430\\u0435\\u0442\\u0435, \\u0447\\u0442\\u043e \\u043e\\u0437\\u043d\\u0430\\u043a\\u043e\\u043c\\u0438\\u043b\\u0438\\u0441\\u044c \\u0438 \\u043f\\u0440\\u0438\\u043d\\u0438\\u043c\\u0430\\u0435\\u0442\\u0435 \\u0443\\u0441\\u043b\\u043e\\u0432\\u0438\\u044f \\u0441\\u0442\\u0430\\u0442\\u044c\\u0438\"},\"2\":{\"button\":\"I agree\",\"text\":\"By continuing to use this site you confirm that you have read and accept the terms of the article\"}}', 1),
 (16042, 0, 'module_privacy', 'module_privacy_information', '9', 0),
-(35517, 0, 'theme_default', 'theme_default_directory', 'default', 0),
+(73466, 0, 'theme_default', 'theme_default_product_limit', '12', 0),
 (52161, 0, 'module_extheme', 'module_extheme_changed', '1', 0),
 (52160, 0, 'module_extheme', 'module_extheme_directory', 'default', 0),
 (65298, 0, 'configblog', 'configblog_article_download', '1', 0),
@@ -7188,174 +6999,175 @@ INSERT INTO `oc_setting` (`setting_id`, `store_id`, `code`, `key`, `value`, `ser
 (65291, 0, 'configblog', 'configblog_meta_description', '{\"1\":\"\\u041c\\u0435\\u0442\\u0430 \\u043e\\u043f\\u0438\\u0441\\u0430\\u043d\\u0438\\u0435 \\u0431\\u043b\\u043e\\u0433\\u0430\",\"2\":\"The blog meta description\"}', 1),
 (65292, 0, 'configblog', 'configblog_blog_description', '{\"1\":\"\\u0421\\u0432\\u0435\\u0436\\u0438\\u0435 \\u0438\\u0434\\u0435\\u0438, \\u043f\\u043e\\u043b\\u0435\\u0437\\u043d\\u044b\\u0435 \\u0433\\u0430\\u0439\\u0434\\u044b \\u0438 \\u0430\\u043a\\u0442\\u0443\\u0430\\u043b\\u044c\\u043d\\u044b\\u0435 \\u043d\\u043e\\u0432\\u043e\\u0441\\u0442\\u0438 - \\u0432 \\u043d\\u0430\\u0448\\u0435\\u043c \\u0431\\u043b\\u043e\\u0433\\u0435 \\u0432\\u044b \\u043d\\u0430\\u0439\\u0434\\u0435\\u0442\\u0435 \\u043e\\u0442\\u0432\\u0435\\u0442\\u044b \\u043d\\u0430 \\u0441\\u0430\\u043c\\u044b\\u0435 \\u0432\\u0430\\u0436\\u043d\\u044b\\u0435 \\u0432\\u043e\\u043f\\u0440\\u043e\\u0441\\u044b.\",\"2\":\"Fresh ideas, practical guides, and the latest news - discover expert answers to your key questions in our blog.\"}', 1),
 (65290, 0, 'configblog', 'configblog_meta_title', '{\"1\":\"\\u0417\\u0430\\u0433\\u043e\\u043b\\u043e\\u0432\\u043e\\u043a \\u0434\\u043b\\u044f \\u0431\\u043b\\u043e\\u0433\\u0430\",\"2\":\"Title for the blog\"}', 1),
-(73420, 0, 'config', 'config_seopro_addslash', '0', 0),
-(73421, 0, 'config', 'config_seopro_lowercase', '1', 0),
 (40188, 0, 'developer', 'developer_css', '0', 0),
 (40187, 0, 'developer', 'developer_sass', '0', 0),
 (40186, 0, 'developer', 'developer_theme', '0', 0),
-(73423, 0, 'config', 'config_valide_param_flag', '0', 0),
-(73424, 0, 'config', 'config_valide_params', 'block\r\nfrommarket\r\ngclid\r\nfbclid\r\nkeyword\r\nlist_type\r\nopenstat\r\nopenstat_service\r\nopenstat_campaign\r\nopenstat_ad\r\nopenstat_source\r\nposition\r\nsource\r\ntracking\r\ntype\r\nyclid\r\nymclid\r\nuri\r\nurltype\r\nutm_source\r\nutm_medium\r\nutm_campaign\r\nutm_term\r\nutm_content', 0),
-(73425, 0, 'config', 'config_canonical_method', '1', 0),
-(73426, 0, 'config', 'config_canonical_self', '1', 0),
-(73427, 0, 'config', 'config_add_prevnext', '0', 0),
-(73428, 0, 'config', 'config_noindex_status', '1', 0),
-(73429, 0, 'config', 'config_noindex_disallow_params', 'page\r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    ', 0),
-(73422, 0, 'config', 'config_page_postfix', '', 0),
-(73419, 0, 'config', 'config_seo_url_cache', '0', 0),
-(73416, 0, 'config', 'config_seo_pro', '1', 0),
-(73417, 0, 'config', 'config_seo_url_flat_structure', '1', 0),
-(73418, 0, 'config', 'config_seo_url_include_path', '0', 0),
-(73413, 0, 'config', 'config_error_display', '1', 0),
-(73414, 0, 'config', 'config_error_log', '1', 0),
-(73415, 0, 'config', 'config_error_filename', 'error.log', 0),
-(73406, 0, 'config', 'config_rl_status', '0', 0),
-(73407, 0, 'config', 'config_rl_soft_limit', '60', 0),
-(73408, 0, 'config', 'config_rl_hard_limit', '90', 0),
-(73409, 0, 'config', 'config_rl_whitelist', '', 0),
-(73410, 0, 'config', 'config_file_max_size', '10000000', 0),
-(73411, 0, 'config', 'config_file_ext_allowed', 'zip\r\ntxt\r\npng\r\njpe\r\njpeg\r\njpg\r\ngif\r\nbmp\r\nico\r\ntiff\r\ntif\r\nsvg\r\nsvgz\r\nzip\r\nrar\r\nmsi\r\ncab\r\nmp3\r\nqt\r\nmov\r\npdf\r\npsd\r\nai\r\neps\r\nps\r\ndoc', 0),
-(73412, 0, 'config', 'config_file_mime_allowed', 'text/plain\r\nimage/png\r\nimage/jpeg\r\nimage/gif\r\nimage/bmp\r\nimage/tiff\r\nimage/svg+xml\r\napplication/zip\r\n&quot;application/zip&quot;\r\napplication/x-zip\r\n&quot;application/x-zip&quot;\r\napplication/x-zip-compressed\r\n&quot;application/x-zip-compressed&quot;\r\napplication/rar\r\n&quot;application/rar&quot;\r\napplication/x-rar\r\n&quot;application/x-rar&quot;\r\napplication/x-rar-compressed\r\n&quot;application/x-rar-compressed&quot;\r\napplication/octet-stream\r\n&quot;application/octet-stream&quot;\r\naudio/mpeg\r\nvideo/quicktime\r\napplication/pdf', 0),
-(73405, 0, 'config', 'config_encryption', '1kv5A0hYwjmPfkFX4vBpwBUMQWdzNM4InQAbJQI0h2axK9yaAb9Xj8WOBW85aXVGQuCHydp3sLNgvI9M9hdUqRwxKiUQTLC2917fWDQJ9w1pr0JkGTLfIOvTRdhDPPtQSm3Has2E1npdnOWr0LJ22SyIKPRDC39SIE4IBLu1nj9ScQnP6IZAInizwr2Lfl7GYXqtW74dNsFAUuEgLuja1znjFO9SpCrFSRIaWhQ9fJ60eL1QnxAWlKSIDB2kD62hFNkg9zWpX9MwV6wBLzJJpmLRobGKfT0c7ItIU3gHbHksLkVcXsXFwUy0j2lk85j7tC5VcYT2RhY8Ladu9wkQX943oaBUonGrNmz7tFFeCd22FjjfaKiY7fO1j3C0fXGuqjbria4WhjrOLFOq1kvNB5KC0DyA7hRv1GtZ6n8HvSJAVABIfIIaQnyyjpurJx8fFZ07XjiOPX7AV5V8RbJhUHTc8rG3gegWZf7EdHrXKMrvBkeCjAQQzZMG7VwzuVkvyv7yvp5OwAiG7q46U6yieJLlVvoA6mZqiB3hQR2TrdS2JOvZX2GF46Bk04A0TTphWeswG52SkIPzZjz5SLxzn6jWs8rK4g6JhYyIvuJG7Zej2jz0se89c9Qdlo0JfyLhZ8zNTH2OIiGiik4rc9m4I9ZQfALyf7qXXXdeBfQoLVD8rBNDEgeIyQumhtNl5RrjfbeoM4ILLg1u09ahqaamBblLkHMLCWJj5KTjSjC9IXWPPcUqgEdoIsegZFL5DG9QroQmQrTtc2yBxbm0uG4LTVfwau56U9hW52fa25DujBfWtDD7YvwHvrthODTEkwWqYkpROJqOsjN8FUqaeTyeRfeP4Bg1mOeEqSSCTI8CqZGEMpQdWkKNk9NrufgTjd4tPCEZW6kloP4FfrJz4g86iydyXOnG1R7sOKD3rcUHPjHvr6tpR54n3FDwrzbY1NGyInY4381R3JNIVaxHcA0YEbrYftReTttSL5Tk6WjF4IV6RDFJW4fMsUEmcpo5jgNN', 0),
-(73394, 0, 'config', 'config_compression', '9', 0),
-(73395, 0, 'config', 'config_cache_product', '0', 0),
-(73396, 0, 'config', 'config_cache_product_attribute', '0', 0),
-(73397, 0, 'config', 'config_cache_product_option', '0', 0),
-(73398, 0, 'config', 'config_cache_warmer', '0', 0),
-(73399, 0, 'config', 'config_cache_warmer_key', '', 0),
-(73400, 0, 'config', 'config_admin_code', '', 0),
-(73401, 0, 'config', 'config_forced_captcha', '0', 0),
-(73402, 0, 'config', 'config_secure', '1', 0),
-(73403, 0, 'config', 'config_password', '1', 0),
-(73404, 0, 'config', 'config_shared', '0', 0),
+(73639, 0, 'config', 'config_password', '1', 0),
+(73640, 0, 'config', 'config_shared', '0', 0),
+(73641, 0, 'config', 'config_encryption', '1kv5A0hYwjmPfkFX4vBpwBUMQWdzNM4InQAbJQI0h2axK9yaAb9Xj8WOBW85aXVGQuCHydp3sLNgvI9M9hdUqRwxKiUQTLC2917fWDQJ9w1pr0JkGTLfIOvTRdhDPPtQSm3Has2E1npdnOWr0LJ22SyIKPRDC39SIE4IBLu1nj9ScQnP6IZAInizwr2Lfl7GYXqtW74dNsFAUuEgLuja1znjFO9SpCrFSRIaWhQ9fJ60eL1QnxAWlKSIDB2kD62hFNkg9zWpX9MwV6wBLzJJpmLRobGKfT0c7ItIU3gHbHksLkVcXsXFwUy0j2lk85j7tC5VcYT2RhY8Ladu9wkQX943oaBUonGrNmz7tFFeCd22FjjfaKiY7fO1j3C0fXGuqjbria4WhjrOLFOq1kvNB5KC0DyA7hRv1GtZ6n8HvSJAVABIfIIaQnyyjpurJx8fFZ07XjiOPX7AV5V8RbJhUHTc8rG3gegWZf7EdHrXKMrvBkeCjAQQzZMG7VwzuVkvyv7yvp5OwAiG7q46U6yieJLlVvoA6mZqiB3hQR2TrdS2JOvZX2GF46Bk04A0TTphWeswG52SkIPzZjz5SLxzn6jWs8rK4g6JhYyIvuJG7Zej2jz0se89c9Qdlo0JfyLhZ8zNTH2OIiGiik4rc9m4I9ZQfALyf7qXXXdeBfQoLVD8rBNDEgeIyQumhtNl5RrjfbeoM4ILLg1u09ahqaamBblLkHMLCWJj5KTjSjC9IXWPPcUqgEdoIsegZFL5DG9QroQmQrTtc2yBxbm0uG4LTVfwau56U9hW52fa25DujBfWtDD7YvwHvrthODTEkwWqYkpROJqOsjN8FUqaeTyeRfeP4Bg1mOeEqSSCTI8CqZGEMpQdWkKNk9NrufgTjd4tPCEZW6kloP4FfrJz4g86iydyXOnG1R7sOKD3rcUHPjHvr6tpR54n3FDwrzbY1NGyInY4381R3JNIVaxHcA0YEbrYftReTttSL5Tk6WjF4IV6RDFJW4fMsUEmcpo5jgNN', 0),
+(73642, 0, 'config', 'config_rl_status', '0', 0),
+(73643, 0, 'config', 'config_rl_soft_limit', '60', 0),
+(73644, 0, 'config', 'config_rl_hard_limit', '90', 0),
+(73645, 0, 'config', 'config_rl_whitelist', '', 0),
+(73646, 0, 'config', 'config_file_max_size', '10000000', 0),
+(73647, 0, 'config', 'config_file_ext_allowed', 'zip\r\ntxt\r\npng\r\njpe\r\njpeg\r\njpg\r\ngif\r\nbmp\r\nico\r\ntiff\r\ntif\r\nsvg\r\nsvgz\r\nzip\r\nrar\r\nmsi\r\ncab\r\nmp3\r\nqt\r\nmov\r\npdf\r\npsd\r\nai\r\neps\r\nps\r\ndoc', 0),
+(73648, 0, 'config', 'config_file_mime_allowed', 'text/plain\r\nimage/png\r\nimage/jpeg\r\nimage/gif\r\nimage/bmp\r\nimage/tiff\r\nimage/svg+xml\r\napplication/zip\r\n&quot;application/zip&quot;\r\napplication/x-zip\r\n&quot;application/x-zip&quot;\r\napplication/x-zip-compressed\r\n&quot;application/x-zip-compressed&quot;\r\napplication/rar\r\n&quot;application/rar&quot;\r\napplication/x-rar\r\n&quot;application/x-rar&quot;\r\napplication/x-rar-compressed\r\n&quot;application/x-rar-compressed&quot;\r\napplication/octet-stream\r\n&quot;application/octet-stream&quot;\r\naudio/mpeg\r\nvideo/quicktime\r\napplication/pdf', 0),
+(73649, 0, 'config', 'config_error_display', '1', 0),
+(73650, 0, 'config', 'config_error_log', '1', 0),
+(73651, 0, 'config', 'config_error_filename', 'error.log', 0),
+(73652, 0, 'config', 'config_seo_pro', '1', 0),
+(73653, 0, 'config', 'config_seo_url_flat_structure', '0', 0),
+(73654, 0, 'config', 'config_seo_url_include_path', '1', 0),
+(73655, 0, 'config', 'config_seo_url_cache', '0', 0),
+(73656, 0, 'config', 'config_seopro_addslash', '0', 0),
+(73657, 0, 'config', 'config_seopro_lowercase', '1', 0),
+(73658, 0, 'config', 'config_page_postfix', '', 0),
+(73659, 0, 'config', 'config_valide_param_flag', '0', 0),
+(73660, 0, 'config', 'config_valide_params', 'block\r\nfrommarket\r\ngclid\r\nfbclid\r\nkeyword\r\nlist_type\r\nopenstat\r\nopenstat_service\r\nopenstat_campaign\r\nopenstat_ad\r\nopenstat_source\r\nposition\r\nsource\r\ntracking\r\ntype\r\nyclid\r\nymclid\r\nuri\r\nurltype\r\nutm_source\r\nutm_medium\r\nutm_campaign\r\nutm_term\r\nutm_content', 0),
+(73661, 0, 'config', 'config_canonical_method', '1', 0),
+(73662, 0, 'config', 'config_canonical_self', '1', 0),
+(73663, 0, 'config', 'config_add_prevnext', '0', 0),
+(73664, 0, 'config', 'config_noindex_status', '1', 0),
+(73665, 0, 'config', 'config_noindex_disallow_params', 'page\r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    \r\n                    ', 0),
+(73638, 0, 'config', 'config_secure', '1', 0),
+(73637, 0, 'config', 'config_forced_captcha', '0', 0),
+(73636, 0, 'config', 'config_admin_code', '', 0),
+(73635, 0, 'config', 'config_cache_warmer_key', '', 0),
+(73634, 0, 'config', 'config_cache_warmer', '0', 0),
+(73633, 0, 'config', 'config_cache_product_option', '0', 0),
+(73632, 0, 'config', 'config_cache_product_attribute', '0', 0),
+(73631, 0, 'config', 'config_cache_product', '0', 0),
+(73630, 0, 'config', 'config_compression', '9', 0),
 (44977, 0, 'menu_default', 'menu_default_status', '1', 0),
-(47316, 0, 'feed_sitemap', 'feed_sitemap_cron_token', 'JxPGumpCxnRYYdel2bZK6ZPggYaKYwpd', 0),
-(47315, 0, 'feed_sitemap', 'feed_sitemap_status', '1', 0),
-(73392, 0, 'config', 'config_seo_url', '1', 0),
-(73393, 0, 'config', 'config_robots', 'abot\r\ndbot\r\nebot\r\nhbot\r\nkbot\r\nlbot\r\nmbot\r\nnbot\r\nobot\r\npbot\r\nrbot\r\nsbot\r\ntbot\r\nvbot\r\nybot\r\nzbot\r\nbot.\r\nbot/\r\n_bot\r\n.bot\r\n/bot\r\n-bot\r\n:bot\r\n(bot\r\ncrawl\r\nslurp\r\nspider\r\nseek\r\naccoona\r\nacoon\r\nadressendeutschland\r\nah-ha.com\r\nahoy\r\naltavista\r\nananzi\r\nanthill\r\nappie\r\narachnophilia\r\narale\r\naraneo\r\naranha\r\narchitext\r\naretha\r\narks\r\nasterias\r\natlocal\r\natn\r\natomz\r\naugurfind\r\nbackrub\r\nbannana_bot\r\nbaypup\r\nbdfetch\r\nbig brother\r\nbiglotron\r\nbjaaland\r\nblackwidow\r\nblaiz\r\nblog\r\nblo.\r\nbloodhound\r\nboitho\r\nbooch\r\nbradley\r\nbutterfly\r\ncalif\r\ncassandra\r\nccubee\r\ncfetch\r\ncharlotte\r\nchurl\r\ncienciaficcion\r\ncmc\r\ncollective\r\ncomagent\r\ncombine\r\ncomputingsite\r\ncsci\r\ncurl\r\ncusco\r\ndaumoa\r\ndeepindex\r\ndelorie\r\ndepspid\r\ndeweb\r\ndie blinde kuh\r\ndigger\r\nditto\r\ndmoz\r\ndocomo\r\ndownload express\r\ndtaagent\r\ndwcp\r\nebiness\r\nebingbong\r\ne-collector\r\nejupiter\r\nemacs-w3 search engine\r\nesther\r\nevliya celebi\r\nezresult\r\nfalcon\r\nfelix ide\r\nferret\r\nfetchrover\r\nfido\r\nfindlinks\r\nfireball\r\nfish search\r\nfouineur\r\nfunnelweb\r\ngazz\r\ngcreep\r\ngenieknows\r\ngetterroboplus\r\ngeturl\r\nglx\r\ngoforit\r\ngolem\r\ngrabber\r\ngrapnel\r\ngralon\r\ngriffon\r\ngromit\r\ngrub\r\ngulliver\r\nhamahakki\r\nharvest\r\nhavindex\r\nhelix\r\nheritrix\r\nhku www octopus\r\nhomerweb\r\nhtdig\r\nhtml index\r\nhtml_analyzer\r\nhtmlgobble\r\nhubater\r\nhyper-decontextualizer\r\nia_archiver\r\nibm_planetwide\r\nichiro\r\niconsurf\r\niltrovatore\r\nimage.kapsi.net\r\nimagelock\r\nincywincy\r\nindexer\r\ninfobee\r\ninformant\r\ningrid\r\ninktomisearch.com\r\ninspector web\r\nintelliagent\r\ninternet shinchakubin\r\nip3000\r\niron33\r\nisraeli-search\r\nivia\r\njack\r\njakarta\r\njavabee\r\njetbot\r\njumpstation\r\nkatipo\r\nkdd-explorer\r\nkilroy\r\nknowledge\r\nkototoi\r\nkretrieve\r\nlabelgrabber\r\nlachesis\r\nlarbin\r\nlegs\r\nlibwww\r\nlinkalarm\r\nlink validator\r\nlinkscan\r\nlockon\r\nlwp\r\nlycos\r\nmagpie\r\nmantraagent\r\nmapoftheinternet\r\nmarvin/\r\nmattie\r\nmediafox\r\nmediapartners\r\nmercator\r\nmerzscope\r\nmicrosoft url control\r\nminirank\r\nmiva\r\nmj12\r\nmnogosearch\r\nmoget\r\nmonster\r\nmoose\r\nmotor\r\nmultitext\r\nmuncher\r\nmuscatferret\r\nmwd.search\r\nmyweb\r\nnajdi\r\nnameprotect\r\nnationaldirectory\r\nnazilla\r\nncsa beta\r\nnec-meshexplorer\r\nnederland.zoek\r\nnetcarta webmap engine\r\nnetmechanic\r\nnetresearchserver\r\nnetscoop\r\nnewscan-online\r\nnhse\r\nnokia6682/\r\nnomad\r\nnoyona\r\nnutch\r\nnzexplorer\r\nobjectssearch\r\noccam\r\nomni\r\nopen text\r\nopenfind\r\nopenintelligencedata\r\norb search\r\nosis-project\r\npack rat\r\npageboy\r\npagebull\r\npage_verifier\r\npanscient\r\nparasite\r\npartnersite\r\npatric\r\npear.\r\npegasus\r\nperegrinator\r\npgp key agent\r\nphantom\r\nphpdig\r\npicosearch\r\npiltdownman\r\npimptrain\r\npinpoint\r\npioneer\r\npiranha\r\nplumtreewebaccessor\r\npogodak\r\npoirot\r\npompos\r\npoppelsdorf\r\npoppi\r\npopular iconoclast\r\npsycheclone\r\npublisher\r\npython\r\nrambler\r\nraven search\r\nroach\r\nroad runner\r\nroadhouse\r\nrobbie\r\nrobofox\r\nrobozilla\r\nrules\r\nsalty\r\nsbider\r\nscooter\r\nscoutjet\r\nscrubby\r\nsearch.\r\nsearchprocess\r\nsemanticdiscovery\r\nsenrigan\r\nsg-scout\r\nshai\'hulud\r\nshark\r\nshopwiki\r\nsidewinder\r\nsift\r\nsilk\r\nsimmany\r\nsite searcher\r\nsite valet\r\nsitetech-rover\r\nskymob.com\r\nsleek\r\nsmartwit\r\nsna-\r\nsnappy\r\nsnooper\r\nsohu\r\nspeedfind\r\nsphere\r\nsphider\r\nspinner\r\nspyder\r\nsteeler/\r\nsuke\r\nsuntek\r\nsupersnooper\r\nsurfnomore\r\nsven\r\nsygol\r\nszukacz\r\ntach black widow\r\ntarantula\r\ntempleton\r\n/teoma\r\nt-h-u-n-d-e-r-s-t-o-n-e\r\ntheophrastus\r\ntitan\r\ntitin\r\ntkwww\r\ntoutatis\r\nt-rex\r\ntutorgig\r\ntwiceler\r\ntwisted\r\nucsd\r\nudmsearch\r\nurl check\r\nupdated\r\nvagabondo\r\nvalkyrie\r\nverticrawl\r\nvictoria\r\nvision-search\r\nvolcano\r\nvoyager/\r\nvoyager-hc\r\nw3c_validator\r\nw3m2\r\nw3mir\r\nwalker\r\nwallpaper\r\nwanderer\r\nwauuu\r\nwavefire\r\nweb core\r\nweb hopper\r\nweb wombat\r\nwebbandit\r\nwebcatcher\r\nwebcopy\r\nwebfoot\r\nweblayers\r\nweblinker\r\nweblog monitor\r\nwebmirror\r\nwebmonkey\r\nwebquest\r\nwebreaper\r\nwebsitepulse\r\nwebsnarf\r\nwebstolperer\r\nwebvac\r\nwebwalk\r\nwebwatch\r\nwebwombat\r\nwebzinger\r\nwhizbang\r\nwhowhere\r\nwild ferret\r\nworldlight\r\nwwwc\r\nwwwster\r\nxenu\r\nxget\r\nxift\r\nxirq\r\nyandex\r\nyanga\r\nyeti\r\nyodao\r\nzao\r\nzippp\r\nzyborg', 0),
-(73391, 0, 'config', 'config_maintenance', '0', 0),
-(73390, 0, 'config', 'config_mail_alert_email', '', 0),
-(73389, 0, 'config', 'config_mail_alert', '[\"order\"]', 1),
-(73388, 0, 'config', 'config_mail_smtp_timeout', '5', 0),
-(73386, 0, 'config', 'config_mail_smtp_password', '', 0),
-(73387, 0, 'config', 'config_mail_smtp_port', '25', 0),
-(73385, 0, 'config', 'config_mail_smtp_username', '', 0),
-(73382, 0, 'config', 'config_mail_engine', 'mail', 0),
-(73383, 0, 'config', 'config_mail_parameter', '', 0),
-(73384, 0, 'config', 'config_mail_smtp_hostname', '', 0),
-(73381, 0, 'config', 'config_product_popup_image_mode', 'scale', 0),
-(73380, 0, 'config', 'config_product_thumb_image_mode', 'default', 0),
-(73379, 0, 'config', 'config_product_list_image_mode', 'default', 0),
-(73378, 0, 'config', 'config_category_image_mode', 'default', 0),
-(73377, 0, 'config', 'config_og_fallback_height', '315', 0),
-(73376, 0, 'config', 'config_og_fallback_width', '600', 0),
-(73375, 0, 'config', 'config_og_fallback', 'catalog/og_fallback.png', 0),
-(73374, 0, 'config', 'config_icon', 'catalog/favicon.png', 0),
-(73373, 0, 'config', 'config_logo_height', '36', 0),
-(73371, 0, 'config', 'config_logo', 'catalog/logo.png', 0),
-(73372, 0, 'config', 'config_logo_width', '147', 0),
-(73370, 0, 'config', 'config_captcha_page', '[\"register\",\"guest\",\"review\",\"return\",\"contact\"]', 1),
-(73369, 0, 'config', 'config_captcha', 'excaptcha', 0),
-(73368, 0, 'config', 'config_return_status_id', '1', 0),
-(73367, 0, 'config', 'config_return_id', '9', 0),
-(73366, 0, 'config', 'config_show_contact_form', '1', 0),
-(73365, 0, 'config', 'config_show_email_contacts', '1', 0),
-(73364, 0, 'config', 'config_show_email_footer', '1', 0),
-(73363, 0, 'config', 'config_show_email_header', '1', 0),
-(73362, 0, 'config', 'config_show_telephone_contacts', '1', 0),
-(73361, 0, 'config', 'config_show_telephone_footer', '1', 0),
-(73359, 0, 'config', 'config_affiliate_id', '10', 0),
-(73360, 0, 'config', 'config_show_telephone_header', '1', 0),
-(73358, 0, 'config', 'config_affiliate_payout_minimum', '5000', 0),
-(73357, 0, 'config', 'config_affiliate_allow_payout', '1', 0),
-(73356, 0, 'config', 'config_affiliate_commission', '5', 0),
-(73355, 0, 'config', 'config_affiliate_auto', '1', 0),
-(73354, 0, 'config', 'config_affiliate_approval', '0', 0),
-(73353, 0, 'config', 'config_affiliate_group_id', '1', 0),
-(73352, 0, 'config', 'config_stock_checkout', '0', 0),
-(73351, 0, 'config', 'config_stock_warning', '1', 0),
-(73350, 0, 'config', 'config_stock_display', '0', 0),
-(73349, 0, 'config', 'config_api_id', '9', 0),
-(73348, 0, 'config', 'config_fraud_status_id', '16', 0),
-(73346, 0, 'config', 'config_processing_status', '[\"16\",\"2\",\"8\",\"11\",\"10\",\"15\",\"1\",\"9\",\"7\",\"12\",\"13\"]', 1),
-(73347, 0, 'config', 'config_complete_status', '[\"3\",\"5\"]', 1),
-(73344, 0, 'config', 'config_checkout_id', '9', 0),
-(73345, 0, 'config', 'config_order_status_id', '1', 0),
-(73343, 0, 'config', 'config_checkout_guest', '0', 0),
-(73342, 0, 'config', 'config_cart_weight', '1', 0),
-(73341, 0, 'config', 'config_ask_payment_address', '0', 0),
-(73340, 0, 'config', 'config_invoice_prefix', 'INV-2026-00', 0),
-(73339, 0, 'config', 'config_account_id', '9', 0),
-(73338, 0, 'config', 'config_login_attempts', '5', 0),
-(73337, 0, 'config', 'config_customer_price', '0', 0),
-(73336, 0, 'config', 'config_customer_group_display', '[\"1\"]', 1),
-(73335, 0, 'config', 'config_customer_group_id', '1', 0),
-(73334, 0, 'config', 'config_customer_search', '0', 0),
-(73333, 0, 'config', 'config_customer_activity', '0', 0),
-(73331, 0, 'config', 'config_tax_customer', 'shipping', 0),
-(73332, 0, 'config', 'config_customer_online', '0', 0),
-(73330, 0, 'config', 'config_tax_default', 'shipping', 0),
-(73329, 0, 'config', 'config_tax', '0', 0),
-(73327, 0, 'config', 'config_voucher_min', '1', 0),
-(73328, 0, 'config', 'config_voucher_max', '1000', 0),
-(73326, 0, 'config', 'config_review_images_limit', '5', 0),
-(73325, 0, 'config', 'config_review_images', '0', 0),
-(73324, 0, 'config', 'config_review_guest', '1', 0),
-(73323, 0, 'config', 'config_review_status', '1', 0),
-(73322, 0, 'config', 'config_show_product_siblings', '1', 0),
-(73321, 0, 'config', 'config_show_options_price', '1', 0),
-(73320, 0, 'config', 'config_out_of_stock_to_end', '0', 0),
-(73319, 0, 'config', 'config_special_sort_order', 'ASC', 0),
-(73318, 0, 'config', 'config_special_sort_param', 'p.sort_order', 0),
-(73317, 0, 'config', 'config_search_sort_order', 'ASC', 0),
-(73316, 0, 'config', 'config_search_sort_param', 'p.sort_order', 0),
-(73313, 0, 'config', 'config_category_sort_order', 'ASC', 0),
-(73314, 0, 'config', 'config_manufacturer_sort_param', 'p.sort_order', 0),
-(73315, 0, 'config', 'config_manufacturer_sort_order', 'ASC', 0),
-(73312, 0, 'config', 'config_category_sort_param', 'p.price', 0),
-(73311, 0, 'config', 'config_limit_autocomplete', '10', 0),
-(73310, 0, 'config', 'config_limit_admin', '30', 0),
-(73309, 0, 'config', 'config_product_count', '0', 0),
-(73308, 0, 'config', 'config_weight_class_id', '1', 0),
-(73307, 0, 'config', 'config_length_class_id', '1', 0),
-(73306, 0, 'config', 'config_currency_engine', 'cbr', 0),
-(73305, 0, 'config', 'config_currency_auto', '1', 0),
-(73304, 0, 'config', 'config_currency', 'RUB', 0),
-(73303, 0, 'config', 'config_admin_language', 'ru-ru', 0),
-(73302, 0, 'config', 'config_language', 'ru-ru', 0),
-(73301, 0, 'config', 'config_timezone', 'Europe/Moscow', 0),
-(73299, 0, 'config', 'config_city', 'Москва', 0),
-(73300, 0, 'config', 'config_postal', '110050', 0),
-(73298, 0, 'config', 'config_zone_id', '2751', 0),
-(73297, 0, 'config', 'config_country_id', '176', 0),
-(73296, 0, 'config', 'config_location', '[\"1\",\"2\"]', 1),
-(73295, 0, 'config', 'config_comment', '', 0),
-(73294, 0, 'config', 'config_open', '10:00 - 18:00', 0),
-(73293, 0, 'config', 'config_image', '', 0),
-(73289, 0, 'config', 'config_email', 'info@exopencart.ru', 0),
-(73290, 0, 'config', 'config_telephone', '+1 777 420 69 69', 0),
-(73291, 0, 'config', 'config_fax', '', 0),
-(73292, 0, 'config', 'config_social_media', '[{\"name\":\"whatsapp\",\"url\":\"https:\\/\\/wa.me\\/79994206969\",\"icon\":\"&lt;svg xmlns=&quot;http:\\/\\/www.w3.org\\/2000\\/svg&quot; width=&quot;100&quot; height=&quot;100&quot; fill=&quot;currentColor&quot; viewBox=&quot;0 0 16 16&quot;&gt;   &lt;path d=&quot;M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232&quot;&gt;&lt;\\/path&gt; &lt;\\/svg&gt;\",\"contact\":\"1\",\"header\":\"1\"},{\"name\":\"telegram\",\"url\":\"https:\\/\\/t.me\\/exopencart\",\"icon\":\"&lt;svg xmlns=&quot;http:\\/\\/www.w3.org\\/2000\\/svg&quot; width=&quot;100&quot; height=&quot;100&quot; fill=&quot;currentColor&quot; viewBox=&quot;0 0 16 16&quot;&gt;   &lt;path d=&quot;M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.287 5.906c-.778.324-2.334.994-4.666 2.01-.378.15-.577.298-.595.442-.03.243.275.339.69.47l.175.055c.408.133.958.288 1.243.294.26.006.549-.1.868-.32 2.179-1.471 3.304-2.214 3.374-2.23.05-.012.12-.026.166.016.047.041.042.12.037.141-.03.129-1.227 1.241-1.846 1.817-.193.18-.33.307-.358.336a8.154 8.154 0 0 1-.188.186c-.38.366-.664.64.015 1.088.327.216.589.393.85.571.284.194.568.387.936.629.093.06.183.125.27.187.331.236.63.448.997.414.214-.02.435-.22.547-.82.265-1.417.786-4.486.906-5.751a1.426 1.426 0 0 0-.013-.315.337.337 0 0 0-.114-.217.526.526 0 0 0-.31-.093c-.3.005-.763.166-2.984 1.09z&quot;\\/&gt; &lt;\\/svg&gt;\",\"contact\":\"1\",\"header\":\"1\"},{\"name\":\"xcom\",\"url\":\"https:\\/\\/x.com\\/exopencart\",\"icon\":\"&lt;svg xmlns=&quot;http:\\/\\/www.w3.org\\/2000\\/svg&quot; width=&quot;100&quot; height=&quot;100&quot; fill=&quot;currentColor&quot; viewBox=&quot;0 0 16 16&quot;&gt;   &lt;path d=&quot;M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z&quot;\\/&gt; &lt;\\/svg&gt;\",\"contact\":\"1\",\"header\":\"1\"}]', 1),
+(73595, 0, 'config', 'config_affiliate_id', '10', 0),
+(73596, 0, 'config', 'config_show_telephone_header', '1', 0),
+(73597, 0, 'config', 'config_show_telephone_footer', '1', 0),
+(73598, 0, 'config', 'config_show_telephone_contacts', '1', 0),
+(73599, 0, 'config', 'config_show_email_header', '1', 0),
+(73600, 0, 'config', 'config_show_email_footer', '1', 0),
+(73601, 0, 'config', 'config_show_email_contacts', '1', 0),
+(73602, 0, 'config', 'config_show_contact_form', '1', 0),
+(73603, 0, 'config', 'config_return_id', '9', 0),
+(73604, 0, 'config', 'config_return_status_id', '1', 0),
+(73605, 0, 'config', 'config_captcha', 'excaptcha', 0),
+(73606, 0, 'config', 'config_captcha_page', '[\"register\",\"guest\",\"review\",\"return\",\"contact\"]', 1),
+(73607, 0, 'config', 'config_logo', 'catalog/logo.png', 0),
+(73608, 0, 'config', 'config_logo_width', '147', 0),
+(73609, 0, 'config', 'config_logo_height', '36', 0),
+(73610, 0, 'config', 'config_icon', 'catalog/favicon.png', 0),
+(73611, 0, 'config', 'config_og_fallback', 'catalog/og_fallback.png', 0),
+(73612, 0, 'config', 'config_og_fallback_width', '600', 0),
+(73613, 0, 'config', 'config_og_fallback_height', '315', 0),
+(73614, 0, 'config', 'config_category_image_mode', 'default', 0),
+(73615, 0, 'config', 'config_product_list_image_mode', 'default', 0),
+(73616, 0, 'config', 'config_product_thumb_image_mode', 'default', 0),
+(73617, 0, 'config', 'config_product_popup_image_mode', 'scale', 0),
+(73618, 0, 'config', 'config_mail_engine', 'mail', 0),
+(73619, 0, 'config', 'config_mail_parameter', '', 0),
+(73620, 0, 'config', 'config_mail_smtp_hostname', '', 0),
+(73621, 0, 'config', 'config_mail_smtp_username', '', 0),
+(73622, 0, 'config', 'config_mail_smtp_password', '', 0),
+(73623, 0, 'config', 'config_mail_smtp_port', '25', 0),
+(73624, 0, 'config', 'config_mail_smtp_timeout', '5', 0),
+(73625, 0, 'config', 'config_mail_alert', '[\"order\"]', 1),
+(73626, 0, 'config', 'config_mail_alert_email', '', 0),
+(73627, 0, 'config', 'config_maintenance', '0', 0),
+(73628, 0, 'config', 'config_seo_url', '1', 0),
+(73629, 0, 'config', 'config_robots', 'abot\r\ndbot\r\nebot\r\nhbot\r\nkbot\r\nlbot\r\nmbot\r\nnbot\r\nobot\r\npbot\r\nrbot\r\nsbot\r\ntbot\r\nvbot\r\nybot\r\nzbot\r\nbot.\r\nbot/\r\n_bot\r\n.bot\r\n/bot\r\n-bot\r\n:bot\r\n(bot\r\ncrawl\r\nslurp\r\nspider\r\nseek\r\naccoona\r\nacoon\r\nadressendeutschland\r\nah-ha.com\r\nahoy\r\naltavista\r\nananzi\r\nanthill\r\nappie\r\narachnophilia\r\narale\r\naraneo\r\naranha\r\narchitext\r\naretha\r\narks\r\nasterias\r\natlocal\r\natn\r\natomz\r\naugurfind\r\nbackrub\r\nbannana_bot\r\nbaypup\r\nbdfetch\r\nbig brother\r\nbiglotron\r\nbjaaland\r\nblackwidow\r\nblaiz\r\nblog\r\nblo.\r\nbloodhound\r\nboitho\r\nbooch\r\nbradley\r\nbutterfly\r\ncalif\r\ncassandra\r\nccubee\r\ncfetch\r\ncharlotte\r\nchurl\r\ncienciaficcion\r\ncmc\r\ncollective\r\ncomagent\r\ncombine\r\ncomputingsite\r\ncsci\r\ncurl\r\ncusco\r\ndaumoa\r\ndeepindex\r\ndelorie\r\ndepspid\r\ndeweb\r\ndie blinde kuh\r\ndigger\r\nditto\r\ndmoz\r\ndocomo\r\ndownload express\r\ndtaagent\r\ndwcp\r\nebiness\r\nebingbong\r\ne-collector\r\nejupiter\r\nemacs-w3 search engine\r\nesther\r\nevliya celebi\r\nezresult\r\nfalcon\r\nfelix ide\r\nferret\r\nfetchrover\r\nfido\r\nfindlinks\r\nfireball\r\nfish search\r\nfouineur\r\nfunnelweb\r\ngazz\r\ngcreep\r\ngenieknows\r\ngetterroboplus\r\ngeturl\r\nglx\r\ngoforit\r\ngolem\r\ngrabber\r\ngrapnel\r\ngralon\r\ngriffon\r\ngromit\r\ngrub\r\ngulliver\r\nhamahakki\r\nharvest\r\nhavindex\r\nhelix\r\nheritrix\r\nhku www octopus\r\nhomerweb\r\nhtdig\r\nhtml index\r\nhtml_analyzer\r\nhtmlgobble\r\nhubater\r\nhyper-decontextualizer\r\nia_archiver\r\nibm_planetwide\r\nichiro\r\niconsurf\r\niltrovatore\r\nimage.kapsi.net\r\nimagelock\r\nincywincy\r\nindexer\r\ninfobee\r\ninformant\r\ningrid\r\ninktomisearch.com\r\ninspector web\r\nintelliagent\r\ninternet shinchakubin\r\nip3000\r\niron33\r\nisraeli-search\r\nivia\r\njack\r\njakarta\r\njavabee\r\njetbot\r\njumpstation\r\nkatipo\r\nkdd-explorer\r\nkilroy\r\nknowledge\r\nkototoi\r\nkretrieve\r\nlabelgrabber\r\nlachesis\r\nlarbin\r\nlegs\r\nlibwww\r\nlinkalarm\r\nlink validator\r\nlinkscan\r\nlockon\r\nlwp\r\nlycos\r\nmagpie\r\nmantraagent\r\nmapoftheinternet\r\nmarvin/\r\nmattie\r\nmediafox\r\nmediapartners\r\nmercator\r\nmerzscope\r\nmicrosoft url control\r\nminirank\r\nmiva\r\nmj12\r\nmnogosearch\r\nmoget\r\nmonster\r\nmoose\r\nmotor\r\nmultitext\r\nmuncher\r\nmuscatferret\r\nmwd.search\r\nmyweb\r\nnajdi\r\nnameprotect\r\nnationaldirectory\r\nnazilla\r\nncsa beta\r\nnec-meshexplorer\r\nnederland.zoek\r\nnetcarta webmap engine\r\nnetmechanic\r\nnetresearchserver\r\nnetscoop\r\nnewscan-online\r\nnhse\r\nnokia6682/\r\nnomad\r\nnoyona\r\nnutch\r\nnzexplorer\r\nobjectssearch\r\noccam\r\nomni\r\nopen text\r\nopenfind\r\nopenintelligencedata\r\norb search\r\nosis-project\r\npack rat\r\npageboy\r\npagebull\r\npage_verifier\r\npanscient\r\nparasite\r\npartnersite\r\npatric\r\npear.\r\npegasus\r\nperegrinator\r\npgp key agent\r\nphantom\r\nphpdig\r\npicosearch\r\npiltdownman\r\npimptrain\r\npinpoint\r\npioneer\r\npiranha\r\nplumtreewebaccessor\r\npogodak\r\npoirot\r\npompos\r\npoppelsdorf\r\npoppi\r\npopular iconoclast\r\npsycheclone\r\npublisher\r\npython\r\nrambler\r\nraven search\r\nroach\r\nroad runner\r\nroadhouse\r\nrobbie\r\nrobofox\r\nrobozilla\r\nrules\r\nsalty\r\nsbider\r\nscooter\r\nscoutjet\r\nscrubby\r\nsearch.\r\nsearchprocess\r\nsemanticdiscovery\r\nsenrigan\r\nsg-scout\r\nshai\'hulud\r\nshark\r\nshopwiki\r\nsidewinder\r\nsift\r\nsilk\r\nsimmany\r\nsite searcher\r\nsite valet\r\nsitetech-rover\r\nskymob.com\r\nsleek\r\nsmartwit\r\nsna-\r\nsnappy\r\nsnooper\r\nsohu\r\nspeedfind\r\nsphere\r\nsphider\r\nspinner\r\nspyder\r\nsteeler/\r\nsuke\r\nsuntek\r\nsupersnooper\r\nsurfnomore\r\nsven\r\nsygol\r\nszukacz\r\ntach black widow\r\ntarantula\r\ntempleton\r\n/teoma\r\nt-h-u-n-d-e-r-s-t-o-n-e\r\ntheophrastus\r\ntitan\r\ntitin\r\ntkwww\r\ntoutatis\r\nt-rex\r\ntutorgig\r\ntwiceler\r\ntwisted\r\nucsd\r\nudmsearch\r\nurl check\r\nupdated\r\nvagabondo\r\nvalkyrie\r\nverticrawl\r\nvictoria\r\nvision-search\r\nvolcano\r\nvoyager/\r\nvoyager-hc\r\nw3c_validator\r\nw3m2\r\nw3mir\r\nwalker\r\nwallpaper\r\nwanderer\r\nwauuu\r\nwavefire\r\nweb core\r\nweb hopper\r\nweb wombat\r\nwebbandit\r\nwebcatcher\r\nwebcopy\r\nwebfoot\r\nweblayers\r\nweblinker\r\nweblog monitor\r\nwebmirror\r\nwebmonkey\r\nwebquest\r\nwebreaper\r\nwebsitepulse\r\nwebsnarf\r\nwebstolperer\r\nwebvac\r\nwebwalk\r\nwebwatch\r\nwebwombat\r\nwebzinger\r\nwhizbang\r\nwhowhere\r\nwild ferret\r\nworldlight\r\nwwwc\r\nwwwster\r\nxenu\r\nxget\r\nxift\r\nxirq\r\nyandex\r\nyanga\r\nyeti\r\nyodao\r\nzao\r\nzippp\r\nzyborg', 0),
+(73594, 0, 'config', 'config_affiliate_payout_minimum', '5000', 0),
+(73593, 0, 'config', 'config_affiliate_allow_payout', '1', 0),
+(73592, 0, 'config', 'config_affiliate_commission', '5', 0),
+(73591, 0, 'config', 'config_affiliate_auto', '1', 0),
+(73590, 0, 'config', 'config_affiliate_approval', '0', 0),
+(73589, 0, 'config', 'config_affiliate_group_id', '1', 0),
+(73588, 0, 'config', 'config_stock_checkout', '0', 0),
+(73587, 0, 'config', 'config_stock_warning', '1', 0),
+(73586, 0, 'config', 'config_stock_display', '0', 0),
+(73585, 0, 'config', 'config_api_id', '9', 0),
+(73584, 0, 'config', 'config_fraud_status_id', '16', 0),
+(73583, 0, 'config', 'config_complete_status', '[\"3\",\"5\"]', 1),
+(73582, 0, 'config', 'config_processing_status', '[\"16\",\"2\",\"8\",\"11\",\"10\",\"15\",\"1\",\"9\",\"7\",\"12\",\"13\"]', 1),
+(73581, 0, 'config', 'config_order_status_id', '1', 0),
+(73579, 0, 'config', 'config_checkout_guest', '0', 0),
+(73580, 0, 'config', 'config_checkout_id', '9', 0),
+(73578, 0, 'config', 'config_cart_weight', '1', 0),
+(73577, 0, 'config', 'config_ask_payment_address', '0', 0),
+(73576, 0, 'config', 'config_invoice_prefix', 'INV-2026-00', 0),
+(73575, 0, 'config', 'config_account_id', '9', 0),
+(73574, 0, 'config', 'config_login_attempts', '5', 0),
+(73573, 0, 'config', 'config_customer_price', '0', 0),
+(73572, 0, 'config', 'config_customer_group_display', '[\"1\"]', 1),
+(73571, 0, 'config', 'config_customer_group_id', '1', 0),
+(73570, 0, 'config', 'config_customer_search', '0', 0),
+(73569, 0, 'config', 'config_customer_activity', '0', 0),
+(73568, 0, 'config', 'config_customer_online', '0', 0),
+(73567, 0, 'config', 'config_tax_customer', 'shipping', 0),
+(73566, 0, 'config', 'config_tax_default', 'shipping', 0),
+(73565, 0, 'config', 'config_tax', '0', 0),
+(73564, 0, 'config', 'config_voucher_max', '1000', 0),
+(73563, 0, 'config', 'config_voucher_min', '1', 0),
+(73562, 0, 'config', 'config_review_images_limit', '5', 0),
+(73560, 0, 'config', 'config_review_guest', '1', 0),
+(73561, 0, 'config', 'config_review_images', '0', 0),
+(73559, 0, 'config', 'config_review_status', '1', 0),
+(73558, 0, 'config', 'config_show_product_siblings', '1', 0),
+(73557, 0, 'config', 'config_show_options_price', '1', 0),
+(73556, 0, 'config', 'config_out_of_stock_to_end', '0', 0),
+(73555, 0, 'config', 'config_special_sort_order', 'ASC', 0),
+(73554, 0, 'config', 'config_special_sort_param', 'p.sort_order', 0),
+(73553, 0, 'config', 'config_search_sort_order', 'ASC', 0),
+(73552, 0, 'config', 'config_search_sort_param', 'p.sort_order', 0),
+(73551, 0, 'config', 'config_manufacturer_sort_order', 'ASC', 0),
+(73550, 0, 'config', 'config_manufacturer_sort_param', 'p.sort_order', 0),
+(73549, 0, 'config', 'config_category_sort_order', 'ASC', 0),
+(73548, 0, 'config', 'config_category_sort_param', 'p.price', 0),
+(73547, 0, 'config', 'config_limit_autocomplete', '10', 0),
+(73546, 0, 'config', 'config_limit_admin', '30', 0),
+(73545, 0, 'config', 'config_product_count', '0', 0),
+(73544, 0, 'config', 'config_weight_class_id', '1', 0),
+(73543, 0, 'config', 'config_length_class_id', '1', 0),
+(73542, 0, 'config', 'config_currency_engine', 'cbr', 0),
+(73541, 0, 'config', 'config_currency_auto', '1', 0),
+(73540, 0, 'config', 'config_currency', 'RUB', 0),
+(73539, 0, 'config', 'config_admin_language', 'ru-ru', 0),
+(73538, 0, 'config', 'config_language', 'ru-ru', 0),
+(73537, 0, 'config', 'config_timezone', 'Europe/Moscow', 0),
+(73536, 0, 'config', 'config_postal', '110050', 0),
+(73535, 0, 'config', 'config_city', 'Москва', 0),
+(73534, 0, 'config', 'config_zone_id', '2751', 0),
+(73533, 0, 'config', 'config_country_id', '176', 0),
+(73532, 0, 'config', 'config_location', '[\"1\",\"2\"]', 1),
+(73531, 0, 'config', 'config_comment', '', 0),
+(73530, 0, 'config', 'config_open', '10:00 - 18:00', 0),
+(73529, 0, 'config', 'config_image', '', 0),
+(73524, 0, 'config', 'config_geocode', 'https://yandex.ru/map-widget/v1/?um=constructor%3Acf0da8fa05f10eb5764f1e0487b4b2a963a2a02ad1c06290acc58a05f78e5230&amp;amp;source=constructor', 0),
+(73525, 0, 'config', 'config_email', 'info@exopencart.ru', 0),
+(73526, 0, 'config', 'config_telephone', '+1 777 420 69 69', 0),
+(73527, 0, 'config', 'config_fax', '', 0),
+(73528, 0, 'config', 'config_social_media', '[{\"name\":\"whatsapp\",\"url\":\"https:\\/\\/wa.me\\/79994206969\",\"icon\":\"&lt;svg xmlns=&quot;http:\\/\\/www.w3.org\\/2000\\/svg&quot; width=&quot;100&quot; height=&quot;100&quot; fill=&quot;currentColor&quot; viewBox=&quot;0 0 16 16&quot;&gt;   &lt;path d=&quot;M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232&quot;&gt;&lt;\\/path&gt; &lt;\\/svg&gt;\",\"contact\":\"1\",\"header\":\"1\"},{\"name\":\"telegram\",\"url\":\"https:\\/\\/t.me\\/exopencart\",\"icon\":\"&lt;svg xmlns=&quot;http:\\/\\/www.w3.org\\/2000\\/svg&quot; width=&quot;100&quot; height=&quot;100&quot; fill=&quot;currentColor&quot; viewBox=&quot;0 0 16 16&quot;&gt;   &lt;path d=&quot;M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.287 5.906c-.778.324-2.334.994-4.666 2.01-.378.15-.577.298-.595.442-.03.243.275.339.69.47l.175.055c.408.133.958.288 1.243.294.26.006.549-.1.868-.32 2.179-1.471 3.304-2.214 3.374-2.23.05-.012.12-.026.166.016.047.041.042.12.037.141-.03.129-1.227 1.241-1.846 1.817-.193.18-.33.307-.358.336a8.154 8.154 0 0 1-.188.186c-.38.366-.664.64.015 1.088.327.216.589.393.85.571.284.194.568.387.936.629.093.06.183.125.27.187.331.236.63.448.997.414.214-.02.435-.22.547-.82.265-1.417.786-4.486.906-5.751a1.426 1.426 0 0 0-.013-.315.337.337 0 0 0-.114-.217.526.526 0 0 0-.31-.093c-.3.005-.763.166-2.984 1.09z&quot;\\/&gt; &lt;\\/svg&gt;\",\"contact\":\"1\",\"header\":\"1\"},{\"name\":\"xcom\",\"url\":\"https:\\/\\/x.com\\/exopencart\",\"icon\":\"&lt;svg xmlns=&quot;http:\\/\\/www.w3.org\\/2000\\/svg&quot; width=&quot;100&quot; height=&quot;100&quot; fill=&quot;currentColor&quot; viewBox=&quot;0 0 16 16&quot;&gt;   &lt;path d=&quot;M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z&quot;\\/&gt; &lt;\\/svg&gt;\",\"contact\":\"1\",\"header\":\"1\"}]', 1),
 (65289, 0, 'configblog', 'configblog_html_h1', '{\"1\":\"\\u0411\\u043b\\u043e\\u0433\",\"2\":\"Blog\"}', 1),
 (65288, 0, 'configblog', 'configblog_name', '{\"1\":\"\\u0411\\u043b\\u043e\\u0433\",\"2\":\"Blog\"}', 1),
 (65307, 0, 'configblog', 'configblog_image_related_height', '300', 0),
-(73288, 0, 'config', 'config_geocode', 'https://yandex.ru/map-widget/v1/?um=constructor%3Acf0da8fa05f10eb5764f1e0487b4b2a963a2a02ad1c06290acc58a05f78e5230&amp;amp;source=constructor', 0),
-(73287, 0, 'config', 'config_address', 'Planet Earth, Solar System, Milky Way, Universe', 0),
-(73286, 0, 'config', 'config_owner', 'EX LTD', 0),
-(73285, 0, 'config', 'config_name', 'exopencart', 0),
-(73284, 0, 'config', 'config_layout_id', '4', 0),
-(73283, 0, 'config', 'config_theme_toggle', '1', 0),
-(73282, 0, 'config', 'config_default_theme', 'light', 0),
-(73281, 0, 'config', 'config_pwa_install', '0', 0),
-(73280, 0, 'config', 'config_pwa_mode', '0', 0),
-(73279, 0, 'config', 'config_theme', 'default', 0),
-(73278, 0, 'config', 'config_meta_keyword', '', 0),
-(73275, 0, 'config', 'config_title_seo_phrase', '{\"1\":\"\",\"2\":\"\"}', 1),
-(73276, 0, 'config', 'config_heading_seo_phrase', '{\"1\":\"\",\"2\":\"\"}', 1),
-(73277, 0, 'config', 'config_meta_description', 'Tired of 30+ conflicting extensions? Exopencart delivers a clean, fast OpenCart fork: Bulma theme, rewritten checkout, bulk discounts, fractional quantities, dark mode, live search, and built-in Telegram bot. Stable and production-ready. Explore the demo.', 0),
-(73274, 0, 'config', 'config_meta_title', 'Modern OpenCart Without Module Hell | Demo', 0),
+(73521, 0, 'config', 'config_name', 'exopencart', 0),
+(73522, 0, 'config', 'config_owner', 'EX LTD', 0),
+(73523, 0, 'config', 'config_address', 'Planet Earth, Solar System, Milky Way, Universe', 0),
+(73520, 0, 'config', 'config_layout_id', '4', 0),
+(73519, 0, 'config', 'config_theme_toggle', '1', 0),
+(73518, 0, 'config', 'config_default_theme', 'light', 0),
+(73517, 0, 'config', 'config_pwa_install', '0', 0),
+(73516, 0, 'config', 'config_pwa_mode', '0', 0),
+(73515, 0, 'config', 'config_theme', 'default', 0),
+(73514, 0, 'config', 'config_meta_keyword', '', 0),
+(73511, 0, 'config', 'config_title_seo_phrase', '{\"1\":\"\",\"2\":\"\"}', 1),
+(73512, 0, 'config', 'config_heading_seo_phrase', '{\"1\":\"\",\"2\":\"\"}', 1),
+(73513, 0, 'config', 'config_meta_description', 'Tired of 30+ conflicting extensions? Exopencart delivers a clean, fast OpenCart fork: Bulma theme, rewritten checkout, bulk discounts, fractional quantities, dark mode, live search, and built-in Telegram bot. Stable and production-ready. Explore the demo.', 0),
+(73510, 0, 'config', 'config_meta_title', 'Modern OpenCart Without Module Hell | Demo', 0),
 (73430, 0, 'payment_excrypto', 'payment_excrypto_status', '1', 0),
 (73431, 0, 'payment_excrypto', 'payment_excrypto_settings', '{\"api_key\":\"PutYourApiKeyHere\",\"ipn_secret\":\"PutYourIpnKeyHere\",\"user_pay_fee\":\"0\",\"pay_currency\":\"\",\"waiting\":\"1\",\"sending\":\"1\",\"partially_paid\":\"1\",\"confirming\":\"1\",\"confirmed\":\"1\",\"finished\":\"15\",\"failed\":\"10\",\"expired\":\"16\"}', 1),
-(73432, 0, 'payment_excrypto', 'payment_excrypto_sort_order', '1', 0);
+(73432, 0, 'payment_excrypto', 'payment_excrypto_sort_order', '1', 0),
+(73465, 0, 'theme_default', 'theme_default_status', '1', 0),
+(73464, 0, 'theme_default', 'theme_default_directory', 'default', 0),
+(73489, 0, 'theme_default', 'theme_default_image_location_height', '480', 0);
 
 -- --------------------------------------------------------
 
@@ -7364,9 +7176,9 @@ INSERT INTO `oc_setting` (`setting_id`, `store_id`, `code`, `key`, `value`, `ser
 --
 
 CREATE TABLE `oc_shipping_courier` (
-  `shipping_courier_id` int(11) NOT NULL,
-  `shipping_courier_code` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
-  `shipping_courier_name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT ''
+  `shipping_courier_id` int NOT NULL,
+  `shipping_courier_code` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '',
+  `shipping_courier_name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT ''
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -7388,8 +7200,8 @@ INSERT INTO `oc_shipping_courier` (`shipping_courier_id`, `shipping_courier_code
 --
 
 CREATE TABLE `oc_statistics` (
-  `statistics_id` int(11) NOT NULL,
-  `code` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `statistics_id` int NOT NULL,
+  `code` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `value` decimal(15,4) NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -7398,7 +7210,7 @@ CREATE TABLE `oc_statistics` (
 --
 
 INSERT INTO `oc_statistics` (`statistics_id`, `code`, `value`) VALUES
-(1, 'order_sale', '28831370.2000'),
+(1, 'order_sale', '28991360.2000'),
 (2, 'order_processing', '0.0000'),
 (3, 'order_complete', '0.0000'),
 (4, 'order_other', '0.0000'),
@@ -7413,9 +7225,9 @@ INSERT INTO `oc_statistics` (`statistics_id`, `code`, `value`) VALUES
 --
 
 CREATE TABLE `oc_stock_status` (
-  `stock_status_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `name` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL
+  `stock_status_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `name` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -7439,11 +7251,11 @@ INSERT INTO `oc_stock_status` (`stock_status_id`, `language_id`, `name`) VALUES
 --
 
 CREATE TABLE `oc_store` (
-  `store_id` int(11) NOT NULL,
-  `name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `city` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `url` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ssl` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `store_id` int NOT NULL,
+  `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `city` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `url` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ssl` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
@@ -7453,9 +7265,9 @@ CREATE TABLE `oc_store` (
 --
 
 CREATE TABLE `oc_tax_class` (
-  `tax_class_id` int(11) NOT NULL,
-  `title` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `description` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tax_class_id` int NOT NULL,
+  `title` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `description` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL,
   `date_modified` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -7475,11 +7287,11 @@ INSERT INTO `oc_tax_class` (`tax_class_id`, `title`, `description`, `date_added`
 --
 
 CREATE TABLE `oc_tax_rate` (
-  `tax_rate_id` int(11) NOT NULL,
-  `geo_zone_id` int(11) NOT NULL DEFAULT '0',
-  `name` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tax_rate_id` int NOT NULL,
+  `geo_zone_id` int NOT NULL DEFAULT '0',
+  `name` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `rate` decimal(15,4) NOT NULL DEFAULT '0.0000',
-  `type` char(1) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `type` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL,
   `date_modified` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -7499,8 +7311,8 @@ INSERT INTO `oc_tax_rate` (`tax_rate_id`, `geo_zone_id`, `name`, `rate`, `type`,
 --
 
 CREATE TABLE `oc_tax_rate_to_customer_group` (
-  `tax_rate_id` int(11) NOT NULL,
-  `customer_group_id` int(11) NOT NULL
+  `tax_rate_id` int NOT NULL,
+  `customer_group_id` int NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -7518,11 +7330,11 @@ INSERT INTO `oc_tax_rate_to_customer_group` (`tax_rate_id`, `customer_group_id`)
 --
 
 CREATE TABLE `oc_tax_rule` (
-  `tax_rule_id` int(11) NOT NULL,
-  `tax_class_id` int(11) NOT NULL,
-  `tax_rate_id` int(11) NOT NULL,
-  `based` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `priority` int(5) NOT NULL DEFAULT '1'
+  `tax_rule_id` int NOT NULL,
+  `tax_class_id` int NOT NULL,
+  `tax_rate_id` int NOT NULL,
+  `based` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `priority` int NOT NULL DEFAULT '1'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -7542,11 +7354,11 @@ INSERT INTO `oc_tax_rule` (`tax_rule_id`, `tax_class_id`, `tax_rate_id`, `based`
 --
 
 CREATE TABLE `oc_theme` (
-  `theme_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL,
-  `theme` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `route` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `code` mediumtext COLLATE utf8mb4_unicode_ci NOT NULL,
+  `theme_id` int NOT NULL,
+  `store_id` int NOT NULL,
+  `theme` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `route` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `code` mediumtext CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -7557,12 +7369,12 @@ CREATE TABLE `oc_theme` (
 --
 
 CREATE TABLE `oc_translation` (
-  `translation_id` int(11) NOT NULL,
-  `store_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `route` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `key` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `value` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `translation_id` int NOT NULL,
+  `store_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `route` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `key` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `value` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -7573,10 +7385,10 @@ CREATE TABLE `oc_translation` (
 --
 
 CREATE TABLE `oc_upload` (
-  `upload_id` int(11) NOT NULL,
-  `name` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `filename` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `code` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `upload_id` int NOT NULL,
+  `name` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `filename` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `code` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -7587,17 +7399,17 @@ CREATE TABLE `oc_upload` (
 --
 
 CREATE TABLE `oc_user` (
-  `user_id` int(11) NOT NULL,
-  `user_group_id` int(11) NOT NULL,
-  `username` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `password` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `salt` varchar(9) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `firstname` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `lastname` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email` varchar(96) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `code` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `ip` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `user_id` int NOT NULL,
+  `user_group_id` int NOT NULL,
+  `username` varchar(20) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `password` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `salt` varchar(9) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `firstname` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `lastname` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(96) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `code` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `ip` varchar(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `status` tinyint(1) NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -7616,9 +7428,9 @@ INSERT INTO `oc_user` (`user_id`, `user_group_id`, `username`, `password`, `salt
 --
 
 CREATE TABLE `oc_user_group` (
-  `user_group_id` int(11) NOT NULL,
-  `name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `permission` text COLLATE utf8mb4_unicode_ci NOT NULL
+  `user_group_id` int NOT NULL,
+  `name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `permission` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -7626,7 +7438,7 @@ CREATE TABLE `oc_user_group` (
 --
 
 INSERT INTO `oc_user_group` (`user_group_id`, `name`, `permission`) VALUES
-(1, 'Administrator', '{\"access\":[\"blog\\/article\",\"blog\\/category\",\"blog\\/review\",\"blog\\/setting\",\"catalog\\/attribute\",\"catalog\\/attribute_group\",\"catalog\\/category\",\"catalog\\/download\",\"catalog\\/filter\",\"catalog\\/information\",\"catalog\\/manufacturer\",\"catalog\\/option\",\"catalog\\/product\",\"catalog\\/recurring\",\"catalog\\/review\",\"common\\/column_left\",\"common\\/developer\",\"common\\/filemanager\",\"common\\/profile\",\"common\\/security\",\"customer\\/custom_field\",\"customer\\/customer\",\"customer\\/customer_approval\",\"customer\\/customer_group\",\"customer\\/incoming\",\"design\\/banner\",\"design\\/layout\",\"design\\/seo_url\",\"design\\/theme\",\"design\\/translation\",\"event\\/language\",\"event\\/statistics\",\"event\\/theme\",\"extension\\/advertise\\/google\",\"extension\\/analytics\\/google\",\"extension\\/captcha\\/basic\",\"extension\\/captcha\\/google\",\"extension\\/captcha\\/yandex\",\"extension\\/currency\\/cbr\",\"extension\\/currency\\/ecb\",\"extension\\/currency\\/fixer\",\"extension\\/currency\\/nbu\",\"extension\\/dashboard\\/activity\",\"extension\\/dashboard\\/chart\",\"extension\\/dashboard\\/customer\",\"extension\\/dashboard\\/map\",\"extension\\/dashboard\\/online\",\"extension\\/dashboard\\/order\",\"extension\\/dashboard\\/recent\",\"extension\\/dashboard\\/sale\",\"extension\\/extension\\/advertise\",\"extension\\/extension\\/analytics\",\"extension\\/extension\\/captcha\",\"extension\\/extension\\/currency\",\"extension\\/extension\\/dashboard\",\"extension\\/extension\\/feed\",\"extension\\/extension\\/fraud\",\"extension\\/extension\\/menu\",\"extension\\/extension\\/module\",\"extension\\/extension\\/payment\",\"extension\\/extension\\/report\",\"extension\\/extension\\/shipping\",\"extension\\/extension\\/theme\",\"extension\\/extension\\/total\",\"extension\\/feed\\/google_base\",\"extension\\/feed\\/sitemap\",\"extension\\/feed\\/unisender\",\"extension\\/feed\\/yandex_market\",\"extension\\/feed\\/yandex_turbo\",\"extension\\/fraud\\/fraudlabspro\",\"extension\\/fraud\\/ip\",\"extension\\/fraud\\/maxmind\",\"extension\\/menu\\/default\",\"extension\\/module\\/account\",\"extension\\/module\\/amazon_login\",\"extension\\/module\\/amazon_pay\",\"extension\\/module\\/anycategories\",\"extension\\/module\\/banner\",\"extension\\/module\\/bestseller\",\"extension\\/module\\/blog_category\",\"extension\\/module\\/blog_featured\",\"extension\\/module\\/blog_latest\",\"extension\\/module\\/carousel\",\"extension\\/module\\/category\",\"extension\\/module\\/divido_calculator\",\"extension\\/module\\/exbot\",\"extension\\/module\\/extheme\",\"extension\\/module\\/featured\",\"extension\\/module\\/featured_article\",\"extension\\/module\\/featured_product\",\"extension\\/module\\/filter\",\"extension\\/module\\/google_hangouts\",\"extension\\/module\\/html\",\"extension\\/module\\/information\",\"extension\\/module\\/klarna_checkout_module\",\"extension\\/module\\/latest\",\"extension\\/module\\/laybuy_layout\",\"extension\\/module\\/paypal_smart_button\",\"extension\\/module\\/pilibaba_button\",\"extension\\/module\\/pp_braintree_button\",\"extension\\/module\\/privacy\",\"extension\\/module\\/sagepay_direct_cards\",\"extension\\/module\\/sagepay_server_cards\",\"extension\\/module\\/slideshow\",\"extension\\/module\\/special\",\"extension\\/module\\/store\",\"extension\\/payment\\/alipay\",\"extension\\/payment\\/alipay_cross\",\"extension\\/payment\\/amazon_login_pay\",\"extension\\/payment\\/authorizenet_aim\",\"extension\\/payment\\/authorizenet_sim\",\"extension\\/payment\\/bank_transfer\",\"extension\\/payment\\/bluepay_hosted\",\"extension\\/payment\\/bluepay_redirect\",\"extension\\/payment\\/cardconnect\",\"extension\\/payment\\/cardinity\",\"extension\\/payment\\/cheque\",\"extension\\/payment\\/cod\",\"extension\\/payment\\/divido\",\"extension\\/payment\\/eway\",\"extension\\/payment\\/firstdata\",\"extension\\/payment\\/firstdata_remote\",\"extension\\/payment\\/free_checkout\",\"extension\\/payment\\/g2apay\",\"extension\\/payment\\/globalpay\",\"extension\\/payment\\/globalpay_remote\",\"extension\\/payment\\/klarna_account\",\"extension\\/payment\\/klarna_checkout\",\"extension\\/payment\\/klarna_invoice\",\"extension\\/payment\\/laybuy\",\"extension\\/payment\\/liqpay\",\"extension\\/payment\\/nochex\",\"extension\\/payment\\/ocstore_w1\",\"extension\\/payment\\/paymate\",\"extension\\/payment\\/paypal\",\"extension\\/payment\\/paypoint\",\"extension\\/payment\\/payza\",\"extension\\/payment\\/perpetual_payments\",\"extension\\/payment\\/pilibaba\",\"extension\\/payment\\/pp_braintree\",\"extension\\/payment\\/pp_express\",\"extension\\/payment\\/pp_payflow\",\"extension\\/payment\\/pp_payflow_iframe\",\"extension\\/payment\\/pp_pro\",\"extension\\/payment\\/pp_pro_iframe\",\"extension\\/payment\\/pp_standard\",\"extension\\/payment\\/realex\",\"extension\\/payment\\/realex_remote\",\"extension\\/payment\\/sagepay_direct\",\"extension\\/payment\\/sagepay_server\",\"extension\\/payment\\/sagepay_us\",\"extension\\/payment\\/securetrading_pp\",\"extension\\/payment\\/securetrading_ws\",\"extension\\/payment\\/skrill\",\"extension\\/payment\\/squareup\",\"extension\\/payment\\/twocheckout\",\"extension\\/payment\\/web_payment_software\",\"extension\\/payment\\/webmoney_wmb\",\"extension\\/payment\\/webmoney_wme\",\"extension\\/payment\\/webmoney_wmk\",\"extension\\/payment\\/webmoney_wmr\",\"extension\\/payment\\/webmoney_wmu\",\"extension\\/payment\\/webmoney_wmv\",\"extension\\/payment\\/webmoney_wmz\",\"extension\\/payment\\/wechat_pay\",\"extension\\/payment\\/worldpay\",\"extension\\/report\\/customer_activity\",\"extension\\/report\\/customer_order\",\"extension\\/report\\/customer_reward\",\"extension\\/report\\/customer_search\",\"extension\\/report\\/customer_transaction\",\"extension\\/report\\/marketing\",\"extension\\/report\\/product_purchased\",\"extension\\/report\\/product_viewed\",\"extension\\/report\\/sale_coupon\",\"extension\\/report\\/sale_order\",\"extension\\/report\\/sale_return\",\"extension\\/report\\/sale_shipping\",\"extension\\/report\\/sale_tax\",\"extension\\/shipping\\/auspost\",\"extension\\/shipping\\/ec_ship\",\"extension\\/shipping\\/fedex\",\"extension\\/shipping\\/flat\",\"extension\\/shipping\\/free\",\"extension\\/shipping\\/item\",\"extension\\/shipping\\/parcelforce_48\",\"extension\\/shipping\\/pickup\",\"extension\\/shipping\\/royal_mail\",\"extension\\/shipping\\/ups\",\"extension\\/shipping\\/usps\",\"extension\\/shipping\\/weight\",\"extension\\/theme\\/default\",\"extension\\/total\\/coupon\",\"extension\\/total\\/credit\",\"extension\\/total\\/handling\",\"extension\\/total\\/klarna_fee\",\"extension\\/total\\/low_order_fee\",\"extension\\/total\\/reward\",\"extension\\/total\\/shipping\",\"extension\\/total\\/sub_total\",\"extension\\/total\\/tax\",\"extension\\/total\\/total\",\"extension\\/total\\/voucher\",\"localisation\\/country\",\"localisation\\/currency\",\"localisation\\/geo_zone\",\"localisation\\/language\",\"localisation\\/length_class\",\"localisation\\/location\",\"localisation\\/order_status\",\"localisation\\/quantity_class\",\"localisation\\/return_action\",\"localisation\\/return_reason\",\"localisation\\/return_status\",\"localisation\\/stock_status\",\"localisation\\/tax_class\",\"localisation\\/tax_rate\",\"localisation\\/weight_class\",\"localisation\\/zone\",\"mail\\/affiliate\",\"mail\\/customer\",\"mail\\/forgotten\",\"mail\\/return\",\"mail\\/reward\",\"mail\\/transaction\",\"marketing\\/contact\",\"marketing\\/coupon\",\"marketing\\/marketing\",\"marketplace\\/api\",\"marketplace\\/event\",\"marketplace\\/extension\",\"marketplace\\/install\",\"marketplace\\/installer\",\"marketplace\\/modification\",\"report\\/online\",\"report\\/report\",\"report\\/statistics\",\"sale\\/order\",\"sale\\/recurring\",\"sale\\/return\",\"sale\\/voucher\",\"sale\\/voucher_theme\",\"search\\/search\",\"setting\\/redirect\",\"setting\\/setting\",\"setting\\/store\",\"startup\\/error\",\"startup\\/event\",\"startup\\/login\",\"startup\\/permission\",\"startup\\/router\",\"startup\\/sass\",\"startup\\/startup\",\"tool\\/backup\",\"tool\\/log\",\"tool\\/upload\",\"user\\/api\",\"user\\/user\",\"user\\/user_permission\",\"extension\\/module\\/auth\",\"extension\\/module\\/auth\",\"extension\\/module\\/auth\",\"extension\\/captcha\\/basic\",\"captcha\\/basic\",\"extension\\/captcha\\/excaptcha\",\"captcha\\/excaptcha\",\"extension\\/captcha\\/google\",\"captcha\\/google\",\"extension\\/captcha\\/basic\",\"captcha\\/basic\",\"extension\\/payment\\/excrypto\"],\"modify\":[\"blog\\/article\",\"blog\\/category\",\"blog\\/review\",\"blog\\/setting\",\"catalog\\/attribute\",\"catalog\\/attribute_group\",\"catalog\\/category\",\"catalog\\/download\",\"catalog\\/filter\",\"catalog\\/information\",\"catalog\\/manufacturer\",\"catalog\\/option\",\"catalog\\/product\",\"catalog\\/recurring\",\"catalog\\/review\",\"common\\/column_left\",\"common\\/developer\",\"common\\/filemanager\",\"common\\/profile\",\"common\\/security\",\"customer\\/custom_field\",\"customer\\/customer\",\"customer\\/customer_approval\",\"customer\\/customer_group\",\"customer\\/incoming\",\"design\\/banner\",\"design\\/layout\",\"design\\/seo_url\",\"design\\/theme\",\"design\\/translation\",\"event\\/language\",\"event\\/statistics\",\"event\\/theme\",\"extension\\/advertise\\/google\",\"extension\\/analytics\\/google\",\"extension\\/captcha\\/basic\",\"extension\\/captcha\\/google\",\"extension\\/captcha\\/yandex\",\"extension\\/currency\\/cbr\",\"extension\\/currency\\/ecb\",\"extension\\/currency\\/fixer\",\"extension\\/currency\\/nbu\",\"extension\\/dashboard\\/activity\",\"extension\\/dashboard\\/chart\",\"extension\\/dashboard\\/customer\",\"extension\\/dashboard\\/map\",\"extension\\/dashboard\\/online\",\"extension\\/dashboard\\/order\",\"extension\\/dashboard\\/recent\",\"extension\\/dashboard\\/sale\",\"extension\\/extension\\/advertise\",\"extension\\/extension\\/analytics\",\"extension\\/extension\\/captcha\",\"extension\\/extension\\/currency\",\"extension\\/extension\\/dashboard\",\"extension\\/extension\\/feed\",\"extension\\/extension\\/fraud\",\"extension\\/extension\\/menu\",\"extension\\/extension\\/module\",\"extension\\/extension\\/payment\",\"extension\\/extension\\/report\",\"extension\\/extension\\/shipping\",\"extension\\/extension\\/theme\",\"extension\\/extension\\/total\",\"extension\\/feed\\/google_base\",\"extension\\/feed\\/sitemap\",\"extension\\/feed\\/unisender\",\"extension\\/feed\\/yandex_market\",\"extension\\/feed\\/yandex_turbo\",\"extension\\/fraud\\/fraudlabspro\",\"extension\\/fraud\\/ip\",\"extension\\/fraud\\/maxmind\",\"extension\\/menu\\/default\",\"extension\\/module\\/account\",\"extension\\/module\\/amazon_login\",\"extension\\/module\\/amazon_pay\",\"extension\\/module\\/anycategories\",\"extension\\/module\\/banner\",\"extension\\/module\\/bestseller\",\"extension\\/module\\/blog_category\",\"extension\\/module\\/blog_featured\",\"extension\\/module\\/blog_latest\",\"extension\\/module\\/carousel\",\"extension\\/module\\/category\",\"extension\\/module\\/divido_calculator\",\"extension\\/module\\/exbot\",\"extension\\/module\\/extheme\",\"extension\\/module\\/featured\",\"extension\\/module\\/featured_article\",\"extension\\/module\\/featured_product\",\"extension\\/module\\/filter\",\"extension\\/module\\/google_hangouts\",\"extension\\/module\\/html\",\"extension\\/module\\/information\",\"extension\\/module\\/klarna_checkout_module\",\"extension\\/module\\/latest\",\"extension\\/module\\/laybuy_layout\",\"extension\\/module\\/paypal_smart_button\",\"extension\\/module\\/pilibaba_button\",\"extension\\/module\\/pp_braintree_button\",\"extension\\/module\\/privacy\",\"extension\\/module\\/sagepay_direct_cards\",\"extension\\/module\\/sagepay_server_cards\",\"extension\\/module\\/slideshow\",\"extension\\/module\\/special\",\"extension\\/module\\/store\",\"extension\\/payment\\/alipay\",\"extension\\/payment\\/alipay_cross\",\"extension\\/payment\\/amazon_login_pay\",\"extension\\/payment\\/authorizenet_aim\",\"extension\\/payment\\/authorizenet_sim\",\"extension\\/payment\\/bank_transfer\",\"extension\\/payment\\/bluepay_hosted\",\"extension\\/payment\\/bluepay_redirect\",\"extension\\/payment\\/cardconnect\",\"extension\\/payment\\/cardinity\",\"extension\\/payment\\/cheque\",\"extension\\/payment\\/cod\",\"extension\\/payment\\/divido\",\"extension\\/payment\\/eway\",\"extension\\/payment\\/firstdata\",\"extension\\/payment\\/firstdata_remote\",\"extension\\/payment\\/free_checkout\",\"extension\\/payment\\/g2apay\",\"extension\\/payment\\/globalpay\",\"extension\\/payment\\/globalpay_remote\",\"extension\\/payment\\/klarna_account\",\"extension\\/payment\\/klarna_checkout\",\"extension\\/payment\\/klarna_invoice\",\"extension\\/payment\\/laybuy\",\"extension\\/payment\\/liqpay\",\"extension\\/payment\\/nochex\",\"extension\\/payment\\/ocstore_w1\",\"extension\\/payment\\/paymate\",\"extension\\/payment\\/paypal\",\"extension\\/payment\\/paypoint\",\"extension\\/payment\\/payza\",\"extension\\/payment\\/perpetual_payments\",\"extension\\/payment\\/pilibaba\",\"extension\\/payment\\/pp_braintree\",\"extension\\/payment\\/pp_express\",\"extension\\/payment\\/pp_payflow\",\"extension\\/payment\\/pp_payflow_iframe\",\"extension\\/payment\\/pp_pro\",\"extension\\/payment\\/pp_pro_iframe\",\"extension\\/payment\\/pp_standard\",\"extension\\/payment\\/realex\",\"extension\\/payment\\/realex_remote\",\"extension\\/payment\\/sagepay_direct\",\"extension\\/payment\\/sagepay_server\",\"extension\\/payment\\/sagepay_us\",\"extension\\/payment\\/securetrading_pp\",\"extension\\/payment\\/securetrading_ws\",\"extension\\/payment\\/skrill\",\"extension\\/payment\\/squareup\",\"extension\\/payment\\/twocheckout\",\"extension\\/payment\\/web_payment_software\",\"extension\\/payment\\/webmoney_wmb\",\"extension\\/payment\\/webmoney_wme\",\"extension\\/payment\\/webmoney_wmk\",\"extension\\/payment\\/webmoney_wmr\",\"extension\\/payment\\/webmoney_wmu\",\"extension\\/payment\\/webmoney_wmv\",\"extension\\/payment\\/webmoney_wmz\",\"extension\\/payment\\/wechat_pay\",\"extension\\/payment\\/worldpay\",\"extension\\/report\\/customer_activity\",\"extension\\/report\\/customer_order\",\"extension\\/report\\/customer_reward\",\"extension\\/report\\/customer_search\",\"extension\\/report\\/customer_transaction\",\"extension\\/report\\/marketing\",\"extension\\/report\\/product_purchased\",\"extension\\/report\\/product_viewed\",\"extension\\/report\\/sale_coupon\",\"extension\\/report\\/sale_order\",\"extension\\/report\\/sale_return\",\"extension\\/report\\/sale_shipping\",\"extension\\/report\\/sale_tax\",\"extension\\/shipping\\/auspost\",\"extension\\/shipping\\/ec_ship\",\"extension\\/shipping\\/fedex\",\"extension\\/shipping\\/flat\",\"extension\\/shipping\\/free\",\"extension\\/shipping\\/item\",\"extension\\/shipping\\/parcelforce_48\",\"extension\\/shipping\\/pickup\",\"extension\\/shipping\\/royal_mail\",\"extension\\/shipping\\/ups\",\"extension\\/shipping\\/usps\",\"extension\\/shipping\\/weight\",\"extension\\/theme\\/default\",\"extension\\/total\\/coupon\",\"extension\\/total\\/credit\",\"extension\\/total\\/handling\",\"extension\\/total\\/klarna_fee\",\"extension\\/total\\/low_order_fee\",\"extension\\/total\\/reward\",\"extension\\/total\\/shipping\",\"extension\\/total\\/sub_total\",\"extension\\/total\\/tax\",\"extension\\/total\\/total\",\"extension\\/total\\/voucher\",\"localisation\\/country\",\"localisation\\/currency\",\"localisation\\/geo_zone\",\"localisation\\/language\",\"localisation\\/length_class\",\"localisation\\/location\",\"localisation\\/order_status\",\"localisation\\/quantity_class\",\"localisation\\/return_action\",\"localisation\\/return_reason\",\"localisation\\/return_status\",\"localisation\\/stock_status\",\"localisation\\/tax_class\",\"localisation\\/tax_rate\",\"localisation\\/weight_class\",\"localisation\\/zone\",\"mail\\/affiliate\",\"mail\\/customer\",\"mail\\/forgotten\",\"mail\\/return\",\"mail\\/reward\",\"mail\\/transaction\",\"marketing\\/contact\",\"marketing\\/coupon\",\"marketing\\/marketing\",\"marketplace\\/api\",\"marketplace\\/event\",\"marketplace\\/extension\",\"marketplace\\/install\",\"marketplace\\/installer\",\"marketplace\\/modification\",\"report\\/online\",\"report\\/report\",\"report\\/statistics\",\"sale\\/order\",\"sale\\/recurring\",\"sale\\/return\",\"sale\\/voucher\",\"sale\\/voucher_theme\",\"search\\/search\",\"setting\\/redirect\",\"setting\\/setting\",\"setting\\/store\",\"startup\\/error\",\"startup\\/event\",\"startup\\/login\",\"startup\\/permission\",\"startup\\/router\",\"startup\\/sass\",\"startup\\/startup\",\"tool\\/backup\",\"tool\\/log\",\"tool\\/upload\",\"user\\/api\",\"user\\/user\",\"user\\/user_permission\",\"extension\\/module\\/auth\",\"extension\\/module\\/auth\",\"extension\\/module\\/auth\",\"extension\\/captcha\\/basic\",\"captcha\\/basic\",\"extension\\/captcha\\/excaptcha\",\"captcha\\/excaptcha\",\"extension\\/captcha\\/google\",\"captcha\\/google\",\"extension\\/captcha\\/basic\",\"captcha\\/basic\",\"extension\\/payment\\/excrypto\"],\"hiden\":[\"extension\\/module\\/amazon_login\",\"extension\\/module\\/amazon_pay\",\"extension\\/module\\/divido_calculator\",\"extension\\/module\\/featured_article\",\"extension\\/module\\/featured_product\",\"extension\\/module\\/google_hangouts\",\"extension\\/module\\/klarna_checkout_module\",\"extension\\/module\\/laybuy_layout\",\"extension\\/module\\/paypal_smart_button\",\"extension\\/module\\/pilibaba_button\",\"extension\\/module\\/pp_braintree_button\",\"extension\\/module\\/sagepay_direct_cards\",\"extension\\/module\\/sagepay_server_cards\",\"extension\\/payment\\/alipay\",\"extension\\/payment\\/alipay_cross\",\"extension\\/payment\\/amazon_login_pay\",\"extension\\/payment\\/authorizenet_aim\",\"extension\\/payment\\/authorizenet_sim\",\"extension\\/payment\\/bluepay_hosted\",\"extension\\/payment\\/bluepay_redirect\",\"extension\\/payment\\/cardconnect\",\"extension\\/payment\\/cardinity\",\"extension\\/payment\\/divido\",\"extension\\/payment\\/eway\",\"extension\\/payment\\/firstdata\",\"extension\\/payment\\/firstdata_remote\",\"extension\\/payment\\/g2apay\",\"extension\\/payment\\/globalpay\",\"extension\\/payment\\/globalpay_remote\",\"extension\\/payment\\/klarna_account\",\"extension\\/payment\\/klarna_checkout\",\"extension\\/payment\\/klarna_invoice\",\"extension\\/payment\\/laybuy\",\"extension\\/payment\\/liqpay\",\"extension\\/payment\\/nochex\",\"extension\\/payment\\/ocstore_w1\",\"extension\\/payment\\/paymate\",\"extension\\/payment\\/paypal\",\"extension\\/payment\\/paypoint\",\"extension\\/payment\\/payza\",\"extension\\/payment\\/perpetual_payments\",\"extension\\/payment\\/pilibaba\",\"extension\\/payment\\/pp_braintree\",\"extension\\/payment\\/pp_express\",\"extension\\/payment\\/pp_payflow\",\"extension\\/payment\\/pp_payflow_iframe\",\"extension\\/payment\\/pp_pro\",\"extension\\/payment\\/pp_pro_iframe\",\"extension\\/payment\\/pp_standard\",\"extension\\/payment\\/realex\",\"extension\\/payment\\/realex_remote\",\"extension\\/payment\\/sagepay_direct\",\"extension\\/payment\\/sagepay_server\",\"extension\\/payment\\/sagepay_us\",\"extension\\/payment\\/securetrading_pp\",\"extension\\/payment\\/securetrading_ws\",\"extension\\/payment\\/skrill\",\"extension\\/payment\\/squareup\",\"extension\\/payment\\/twocheckout\",\"extension\\/payment\\/web_payment_software\",\"extension\\/payment\\/webmoney_wmb\",\"extension\\/payment\\/webmoney_wme\",\"extension\\/payment\\/webmoney_wmk\",\"extension\\/payment\\/webmoney_wmr\",\"extension\\/payment\\/webmoney_wmu\",\"extension\\/payment\\/webmoney_wmv\",\"extension\\/payment\\/webmoney_wmz\",\"extension\\/payment\\/wechat_pay\",\"extension\\/payment\\/worldpay\",\"extension\\/shipping\\/auspost\",\"extension\\/shipping\\/ec_ship\",\"extension\\/shipping\\/fedex\",\"extension\\/shipping\\/parcelforce_48\",\"extension\\/shipping\\/royal_mail\",\"extension\\/shipping\\/ups\",\"extension\\/shipping\\/usps\"]}'),
+(1, 'Administrator', '{\"access\":[\"blog\\/article\",\"blog\\/category\",\"blog\\/review\",\"blog\\/setting\",\"catalog\\/attribute\",\"catalog\\/attribute_group\",\"catalog\\/category\",\"catalog\\/download\",\"catalog\\/filter\",\"catalog\\/information\",\"catalog\\/manufacturer\",\"catalog\\/option\",\"catalog\\/product\",\"catalog\\/recurring\",\"catalog\\/review\",\"common\\/column_left\",\"common\\/developer\",\"common\\/filemanager\",\"common\\/profile\",\"common\\/security\",\"customer\\/custom_field\",\"customer\\/customer\",\"customer\\/customer_approval\",\"customer\\/customer_group\",\"customer\\/incoming\",\"design\\/banner\",\"design\\/layout\",\"design\\/seo_url\",\"design\\/theme\",\"design\\/translation\",\"event\\/language\",\"event\\/statistics\",\"event\\/theme\",\"extension\\/advertise\\/google\",\"extension\\/analytics\\/google\",\"extension\\/captcha\\/basic\",\"extension\\/captcha\\/google\",\"extension\\/captcha\\/yandex\",\"extension\\/currency\\/cbr\",\"extension\\/currency\\/ecb\",\"extension\\/currency\\/fixer\",\"extension\\/currency\\/nbu\",\"extension\\/dashboard\\/activity\",\"extension\\/dashboard\\/chart\",\"extension\\/dashboard\\/customer\",\"extension\\/dashboard\\/map\",\"extension\\/dashboard\\/online\",\"extension\\/dashboard\\/order\",\"extension\\/dashboard\\/recent\",\"extension\\/dashboard\\/sale\",\"extension\\/extension\\/advertise\",\"extension\\/extension\\/analytics\",\"extension\\/extension\\/captcha\",\"extension\\/extension\\/currency\",\"extension\\/extension\\/dashboard\",\"extension\\/extension\\/feed\",\"extension\\/extension\\/fraud\",\"extension\\/extension\\/menu\",\"extension\\/extension\\/module\",\"extension\\/extension\\/payment\",\"extension\\/extension\\/report\",\"extension\\/extension\\/shipping\",\"extension\\/extension\\/theme\",\"extension\\/extension\\/total\",\"extension\\/feed\\/google_base\",\"extension\\/feed\\/sitemap\",\"extension\\/feed\\/unisender\",\"extension\\/feed\\/yandex_market\",\"extension\\/feed\\/yandex_turbo\",\"extension\\/fraud\\/fraudlabspro\",\"extension\\/fraud\\/ip\",\"extension\\/fraud\\/maxmind\",\"extension\\/menu\\/default\",\"extension\\/module\\/account\",\"extension\\/module\\/amazon_login\",\"extension\\/module\\/amazon_pay\",\"extension\\/module\\/anycategories\",\"extension\\/module\\/banner\",\"extension\\/module\\/bestseller\",\"extension\\/module\\/blog_category\",\"extension\\/module\\/blog_featured\",\"extension\\/module\\/blog_latest\",\"extension\\/module\\/carousel\",\"extension\\/module\\/category\",\"extension\\/module\\/divido_calculator\",\"extension\\/module\\/exbot\",\"extension\\/module\\/extheme\",\"extension\\/module\\/featured\",\"extension\\/module\\/featured_article\",\"extension\\/module\\/featured_product\",\"extension\\/module\\/filter\",\"extension\\/module\\/google_hangouts\",\"extension\\/module\\/html\",\"extension\\/module\\/information\",\"extension\\/module\\/klarna_checkout_module\",\"extension\\/module\\/latest\",\"extension\\/module\\/laybuy_layout\",\"extension\\/module\\/paypal_smart_button\",\"extension\\/module\\/pilibaba_button\",\"extension\\/module\\/pp_braintree_button\",\"extension\\/module\\/privacy\",\"extension\\/module\\/sagepay_direct_cards\",\"extension\\/module\\/sagepay_server_cards\",\"extension\\/module\\/slideshow\",\"extension\\/module\\/special\",\"extension\\/module\\/store\",\"extension\\/payment\\/alipay\",\"extension\\/payment\\/alipay_cross\",\"extension\\/payment\\/amazon_login_pay\",\"extension\\/payment\\/authorizenet_aim\",\"extension\\/payment\\/authorizenet_sim\",\"extension\\/payment\\/bank_transfer\",\"extension\\/payment\\/bluepay_hosted\",\"extension\\/payment\\/bluepay_redirect\",\"extension\\/payment\\/cardconnect\",\"extension\\/payment\\/cardinity\",\"extension\\/payment\\/cheque\",\"extension\\/payment\\/cod\",\"extension\\/payment\\/divido\",\"extension\\/payment\\/eway\",\"extension\\/payment\\/firstdata\",\"extension\\/payment\\/firstdata_remote\",\"extension\\/payment\\/free_checkout\",\"extension\\/payment\\/g2apay\",\"extension\\/payment\\/globalpay\",\"extension\\/payment\\/globalpay_remote\",\"extension\\/payment\\/klarna_account\",\"extension\\/payment\\/klarna_checkout\",\"extension\\/payment\\/klarna_invoice\",\"extension\\/payment\\/laybuy\",\"extension\\/payment\\/liqpay\",\"extension\\/payment\\/nochex\",\"extension\\/payment\\/ocstore_w1\",\"extension\\/payment\\/paymate\",\"extension\\/payment\\/paypal\",\"extension\\/payment\\/paypoint\",\"extension\\/payment\\/payza\",\"extension\\/payment\\/perpetual_payments\",\"extension\\/payment\\/pilibaba\",\"extension\\/payment\\/pp_braintree\",\"extension\\/payment\\/pp_express\",\"extension\\/payment\\/pp_payflow\",\"extension\\/payment\\/pp_payflow_iframe\",\"extension\\/payment\\/pp_pro\",\"extension\\/payment\\/pp_pro_iframe\",\"extension\\/payment\\/pp_standard\",\"extension\\/payment\\/realex\",\"extension\\/payment\\/realex_remote\",\"extension\\/payment\\/sagepay_direct\",\"extension\\/payment\\/sagepay_server\",\"extension\\/payment\\/sagepay_us\",\"extension\\/payment\\/securetrading_pp\",\"extension\\/payment\\/securetrading_ws\",\"extension\\/payment\\/skrill\",\"extension\\/payment\\/squareup\",\"extension\\/payment\\/twocheckout\",\"extension\\/payment\\/web_payment_software\",\"extension\\/payment\\/webmoney_wmb\",\"extension\\/payment\\/webmoney_wme\",\"extension\\/payment\\/webmoney_wmk\",\"extension\\/payment\\/webmoney_wmr\",\"extension\\/payment\\/webmoney_wmu\",\"extension\\/payment\\/webmoney_wmv\",\"extension\\/payment\\/webmoney_wmz\",\"extension\\/payment\\/wechat_pay\",\"extension\\/payment\\/worldpay\",\"extension\\/report\\/customer_activity\",\"extension\\/report\\/customer_order\",\"extension\\/report\\/customer_reward\",\"extension\\/report\\/customer_search\",\"extension\\/report\\/customer_transaction\",\"extension\\/report\\/marketing\",\"extension\\/report\\/product_purchased\",\"extension\\/report\\/product_viewed\",\"extension\\/report\\/sale_coupon\",\"extension\\/report\\/sale_order\",\"extension\\/report\\/sale_return\",\"extension\\/report\\/sale_shipping\",\"extension\\/report\\/sale_tax\",\"extension\\/shipping\\/auspost\",\"extension\\/shipping\\/ec_ship\",\"extension\\/shipping\\/fedex\",\"extension\\/shipping\\/flat\",\"extension\\/shipping\\/free\",\"extension\\/shipping\\/item\",\"extension\\/shipping\\/parcelforce_48\",\"extension\\/shipping\\/pickup\",\"extension\\/shipping\\/royal_mail\",\"extension\\/shipping\\/ups\",\"extension\\/shipping\\/usps\",\"extension\\/shipping\\/weight\",\"extension\\/theme\\/default\",\"extension\\/total\\/coupon\",\"extension\\/total\\/credit\",\"extension\\/total\\/handling\",\"extension\\/total\\/klarna_fee\",\"extension\\/total\\/low_order_fee\",\"extension\\/total\\/reward\",\"extension\\/total\\/shipping\",\"extension\\/total\\/sub_total\",\"extension\\/total\\/tax\",\"extension\\/total\\/total\",\"extension\\/total\\/voucher\",\"localisation\\/country\",\"localisation\\/currency\",\"localisation\\/geo_zone\",\"localisation\\/language\",\"localisation\\/length_class\",\"localisation\\/location\",\"localisation\\/order_status\",\"localisation\\/quantity_class\",\"localisation\\/return_action\",\"localisation\\/return_reason\",\"localisation\\/return_status\",\"localisation\\/stock_status\",\"localisation\\/tax_class\",\"localisation\\/tax_rate\",\"localisation\\/weight_class\",\"localisation\\/zone\",\"mail\\/affiliate\",\"mail\\/customer\",\"mail\\/forgotten\",\"mail\\/return\",\"mail\\/reward\",\"mail\\/transaction\",\"marketing\\/contact\",\"marketing\\/coupon\",\"marketing\\/marketing\",\"marketplace\\/api\",\"marketplace\\/event\",\"marketplace\\/extension\",\"marketplace\\/install\",\"marketplace\\/installer\",\"marketplace\\/modification\",\"report\\/online\",\"report\\/report\",\"report\\/statistics\",\"sale\\/order\",\"sale\\/recurring\",\"sale\\/return\",\"sale\\/voucher\",\"sale\\/voucher_theme\",\"search\\/search\",\"setting\\/redirect\",\"setting\\/setting\",\"setting\\/store\",\"startup\\/error\",\"startup\\/event\",\"startup\\/login\",\"startup\\/permission\",\"startup\\/router\",\"startup\\/sass\",\"startup\\/startup\",\"tool\\/backup\",\"tool\\/log\",\"tool\\/upload\",\"user\\/api\",\"user\\/user\",\"user\\/user_permission\",\"extension\\/module\\/auth\",\"extension\\/module\\/auth\",\"extension\\/module\\/auth\",\"extension\\/captcha\\/basic\",\"captcha\\/basic\",\"extension\\/captcha\\/excaptcha\",\"captcha\\/excaptcha\",\"extension\\/captcha\\/google\",\"captcha\\/google\",\"extension\\/captcha\\/basic\",\"captcha\\/basic\",\"extension\\/payment\\/excrypto\",\"extension\\/feed\\/yandex_market\",\"extension\\/feed\\/yafeed\"],\"modify\":[\"blog\\/article\",\"blog\\/category\",\"blog\\/review\",\"blog\\/setting\",\"catalog\\/attribute\",\"catalog\\/attribute_group\",\"catalog\\/category\",\"catalog\\/download\",\"catalog\\/filter\",\"catalog\\/information\",\"catalog\\/manufacturer\",\"catalog\\/option\",\"catalog\\/product\",\"catalog\\/recurring\",\"catalog\\/review\",\"common\\/column_left\",\"common\\/developer\",\"common\\/filemanager\",\"common\\/profile\",\"common\\/security\",\"customer\\/custom_field\",\"customer\\/customer\",\"customer\\/customer_approval\",\"customer\\/customer_group\",\"customer\\/incoming\",\"design\\/banner\",\"design\\/layout\",\"design\\/seo_url\",\"design\\/theme\",\"design\\/translation\",\"event\\/language\",\"event\\/statistics\",\"event\\/theme\",\"extension\\/advertise\\/google\",\"extension\\/analytics\\/google\",\"extension\\/captcha\\/basic\",\"extension\\/captcha\\/google\",\"extension\\/captcha\\/yandex\",\"extension\\/currency\\/cbr\",\"extension\\/currency\\/ecb\",\"extension\\/currency\\/fixer\",\"extension\\/currency\\/nbu\",\"extension\\/dashboard\\/activity\",\"extension\\/dashboard\\/chart\",\"extension\\/dashboard\\/customer\",\"extension\\/dashboard\\/map\",\"extension\\/dashboard\\/online\",\"extension\\/dashboard\\/order\",\"extension\\/dashboard\\/recent\",\"extension\\/dashboard\\/sale\",\"extension\\/extension\\/advertise\",\"extension\\/extension\\/analytics\",\"extension\\/extension\\/captcha\",\"extension\\/extension\\/currency\",\"extension\\/extension\\/dashboard\",\"extension\\/extension\\/feed\",\"extension\\/extension\\/fraud\",\"extension\\/extension\\/menu\",\"extension\\/extension\\/module\",\"extension\\/extension\\/payment\",\"extension\\/extension\\/report\",\"extension\\/extension\\/shipping\",\"extension\\/extension\\/theme\",\"extension\\/extension\\/total\",\"extension\\/feed\\/google_base\",\"extension\\/feed\\/sitemap\",\"extension\\/feed\\/unisender\",\"extension\\/feed\\/yandex_market\",\"extension\\/feed\\/yandex_turbo\",\"extension\\/fraud\\/fraudlabspro\",\"extension\\/fraud\\/ip\",\"extension\\/fraud\\/maxmind\",\"extension\\/menu\\/default\",\"extension\\/module\\/account\",\"extension\\/module\\/amazon_login\",\"extension\\/module\\/amazon_pay\",\"extension\\/module\\/anycategories\",\"extension\\/module\\/banner\",\"extension\\/module\\/bestseller\",\"extension\\/module\\/blog_category\",\"extension\\/module\\/blog_featured\",\"extension\\/module\\/blog_latest\",\"extension\\/module\\/carousel\",\"extension\\/module\\/category\",\"extension\\/module\\/divido_calculator\",\"extension\\/module\\/exbot\",\"extension\\/module\\/extheme\",\"extension\\/module\\/featured\",\"extension\\/module\\/featured_article\",\"extension\\/module\\/featured_product\",\"extension\\/module\\/filter\",\"extension\\/module\\/google_hangouts\",\"extension\\/module\\/html\",\"extension\\/module\\/information\",\"extension\\/module\\/klarna_checkout_module\",\"extension\\/module\\/latest\",\"extension\\/module\\/laybuy_layout\",\"extension\\/module\\/paypal_smart_button\",\"extension\\/module\\/pilibaba_button\",\"extension\\/module\\/pp_braintree_button\",\"extension\\/module\\/privacy\",\"extension\\/module\\/sagepay_direct_cards\",\"extension\\/module\\/sagepay_server_cards\",\"extension\\/module\\/slideshow\",\"extension\\/module\\/special\",\"extension\\/module\\/store\",\"extension\\/payment\\/alipay\",\"extension\\/payment\\/alipay_cross\",\"extension\\/payment\\/amazon_login_pay\",\"extension\\/payment\\/authorizenet_aim\",\"extension\\/payment\\/authorizenet_sim\",\"extension\\/payment\\/bank_transfer\",\"extension\\/payment\\/bluepay_hosted\",\"extension\\/payment\\/bluepay_redirect\",\"extension\\/payment\\/cardconnect\",\"extension\\/payment\\/cardinity\",\"extension\\/payment\\/cheque\",\"extension\\/payment\\/cod\",\"extension\\/payment\\/divido\",\"extension\\/payment\\/eway\",\"extension\\/payment\\/firstdata\",\"extension\\/payment\\/firstdata_remote\",\"extension\\/payment\\/free_checkout\",\"extension\\/payment\\/g2apay\",\"extension\\/payment\\/globalpay\",\"extension\\/payment\\/globalpay_remote\",\"extension\\/payment\\/klarna_account\",\"extension\\/payment\\/klarna_checkout\",\"extension\\/payment\\/klarna_invoice\",\"extension\\/payment\\/laybuy\",\"extension\\/payment\\/liqpay\",\"extension\\/payment\\/nochex\",\"extension\\/payment\\/ocstore_w1\",\"extension\\/payment\\/paymate\",\"extension\\/payment\\/paypal\",\"extension\\/payment\\/paypoint\",\"extension\\/payment\\/payza\",\"extension\\/payment\\/perpetual_payments\",\"extension\\/payment\\/pilibaba\",\"extension\\/payment\\/pp_braintree\",\"extension\\/payment\\/pp_express\",\"extension\\/payment\\/pp_payflow\",\"extension\\/payment\\/pp_payflow_iframe\",\"extension\\/payment\\/pp_pro\",\"extension\\/payment\\/pp_pro_iframe\",\"extension\\/payment\\/pp_standard\",\"extension\\/payment\\/realex\",\"extension\\/payment\\/realex_remote\",\"extension\\/payment\\/sagepay_direct\",\"extension\\/payment\\/sagepay_server\",\"extension\\/payment\\/sagepay_us\",\"extension\\/payment\\/securetrading_pp\",\"extension\\/payment\\/securetrading_ws\",\"extension\\/payment\\/skrill\",\"extension\\/payment\\/squareup\",\"extension\\/payment\\/twocheckout\",\"extension\\/payment\\/web_payment_software\",\"extension\\/payment\\/webmoney_wmb\",\"extension\\/payment\\/webmoney_wme\",\"extension\\/payment\\/webmoney_wmk\",\"extension\\/payment\\/webmoney_wmr\",\"extension\\/payment\\/webmoney_wmu\",\"extension\\/payment\\/webmoney_wmv\",\"extension\\/payment\\/webmoney_wmz\",\"extension\\/payment\\/wechat_pay\",\"extension\\/payment\\/worldpay\",\"extension\\/report\\/customer_activity\",\"extension\\/report\\/customer_order\",\"extension\\/report\\/customer_reward\",\"extension\\/report\\/customer_search\",\"extension\\/report\\/customer_transaction\",\"extension\\/report\\/marketing\",\"extension\\/report\\/product_purchased\",\"extension\\/report\\/product_viewed\",\"extension\\/report\\/sale_coupon\",\"extension\\/report\\/sale_order\",\"extension\\/report\\/sale_return\",\"extension\\/report\\/sale_shipping\",\"extension\\/report\\/sale_tax\",\"extension\\/shipping\\/auspost\",\"extension\\/shipping\\/ec_ship\",\"extension\\/shipping\\/fedex\",\"extension\\/shipping\\/flat\",\"extension\\/shipping\\/free\",\"extension\\/shipping\\/item\",\"extension\\/shipping\\/parcelforce_48\",\"extension\\/shipping\\/pickup\",\"extension\\/shipping\\/royal_mail\",\"extension\\/shipping\\/ups\",\"extension\\/shipping\\/usps\",\"extension\\/shipping\\/weight\",\"extension\\/theme\\/default\",\"extension\\/total\\/coupon\",\"extension\\/total\\/credit\",\"extension\\/total\\/handling\",\"extension\\/total\\/klarna_fee\",\"extension\\/total\\/low_order_fee\",\"extension\\/total\\/reward\",\"extension\\/total\\/shipping\",\"extension\\/total\\/sub_total\",\"extension\\/total\\/tax\",\"extension\\/total\\/total\",\"extension\\/total\\/voucher\",\"localisation\\/country\",\"localisation\\/currency\",\"localisation\\/geo_zone\",\"localisation\\/language\",\"localisation\\/length_class\",\"localisation\\/location\",\"localisation\\/order_status\",\"localisation\\/quantity_class\",\"localisation\\/return_action\",\"localisation\\/return_reason\",\"localisation\\/return_status\",\"localisation\\/stock_status\",\"localisation\\/tax_class\",\"localisation\\/tax_rate\",\"localisation\\/weight_class\",\"localisation\\/zone\",\"mail\\/affiliate\",\"mail\\/customer\",\"mail\\/forgotten\",\"mail\\/return\",\"mail\\/reward\",\"mail\\/transaction\",\"marketing\\/contact\",\"marketing\\/coupon\",\"marketing\\/marketing\",\"marketplace\\/api\",\"marketplace\\/event\",\"marketplace\\/extension\",\"marketplace\\/install\",\"marketplace\\/installer\",\"marketplace\\/modification\",\"report\\/online\",\"report\\/report\",\"report\\/statistics\",\"sale\\/order\",\"sale\\/recurring\",\"sale\\/return\",\"sale\\/voucher\",\"sale\\/voucher_theme\",\"search\\/search\",\"setting\\/redirect\",\"setting\\/setting\",\"setting\\/store\",\"startup\\/error\",\"startup\\/event\",\"startup\\/login\",\"startup\\/permission\",\"startup\\/router\",\"startup\\/sass\",\"startup\\/startup\",\"tool\\/backup\",\"tool\\/log\",\"tool\\/upload\",\"user\\/api\",\"user\\/user\",\"user\\/user_permission\",\"extension\\/module\\/auth\",\"extension\\/module\\/auth\",\"extension\\/module\\/auth\",\"extension\\/captcha\\/basic\",\"captcha\\/basic\",\"extension\\/captcha\\/excaptcha\",\"captcha\\/excaptcha\",\"extension\\/captcha\\/google\",\"captcha\\/google\",\"extension\\/captcha\\/basic\",\"captcha\\/basic\",\"extension\\/payment\\/excrypto\",\"extension\\/feed\\/yandex_market\",\"extension\\/feed\\/yafeed\"],\"hiden\":[\"extension\\/module\\/amazon_login\",\"extension\\/module\\/amazon_pay\",\"extension\\/module\\/divido_calculator\",\"extension\\/module\\/featured_article\",\"extension\\/module\\/featured_product\",\"extension\\/module\\/google_hangouts\",\"extension\\/module\\/klarna_checkout_module\",\"extension\\/module\\/laybuy_layout\",\"extension\\/module\\/paypal_smart_button\",\"extension\\/module\\/pilibaba_button\",\"extension\\/module\\/pp_braintree_button\",\"extension\\/module\\/sagepay_direct_cards\",\"extension\\/module\\/sagepay_server_cards\",\"extension\\/payment\\/alipay\",\"extension\\/payment\\/alipay_cross\",\"extension\\/payment\\/amazon_login_pay\",\"extension\\/payment\\/authorizenet_aim\",\"extension\\/payment\\/authorizenet_sim\",\"extension\\/payment\\/bluepay_hosted\",\"extension\\/payment\\/bluepay_redirect\",\"extension\\/payment\\/cardconnect\",\"extension\\/payment\\/cardinity\",\"extension\\/payment\\/divido\",\"extension\\/payment\\/eway\",\"extension\\/payment\\/firstdata\",\"extension\\/payment\\/firstdata_remote\",\"extension\\/payment\\/g2apay\",\"extension\\/payment\\/globalpay\",\"extension\\/payment\\/globalpay_remote\",\"extension\\/payment\\/klarna_account\",\"extension\\/payment\\/klarna_checkout\",\"extension\\/payment\\/klarna_invoice\",\"extension\\/payment\\/laybuy\",\"extension\\/payment\\/liqpay\",\"extension\\/payment\\/nochex\",\"extension\\/payment\\/ocstore_w1\",\"extension\\/payment\\/paymate\",\"extension\\/payment\\/paypal\",\"extension\\/payment\\/paypoint\",\"extension\\/payment\\/payza\",\"extension\\/payment\\/perpetual_payments\",\"extension\\/payment\\/pilibaba\",\"extension\\/payment\\/pp_braintree\",\"extension\\/payment\\/pp_express\",\"extension\\/payment\\/pp_payflow\",\"extension\\/payment\\/pp_payflow_iframe\",\"extension\\/payment\\/pp_pro\",\"extension\\/payment\\/pp_pro_iframe\",\"extension\\/payment\\/pp_standard\",\"extension\\/payment\\/realex\",\"extension\\/payment\\/realex_remote\",\"extension\\/payment\\/sagepay_direct\",\"extension\\/payment\\/sagepay_server\",\"extension\\/payment\\/sagepay_us\",\"extension\\/payment\\/securetrading_pp\",\"extension\\/payment\\/securetrading_ws\",\"extension\\/payment\\/skrill\",\"extension\\/payment\\/squareup\",\"extension\\/payment\\/twocheckout\",\"extension\\/payment\\/web_payment_software\",\"extension\\/payment\\/webmoney_wmb\",\"extension\\/payment\\/webmoney_wme\",\"extension\\/payment\\/webmoney_wmk\",\"extension\\/payment\\/webmoney_wmr\",\"extension\\/payment\\/webmoney_wmu\",\"extension\\/payment\\/webmoney_wmv\",\"extension\\/payment\\/webmoney_wmz\",\"extension\\/payment\\/wechat_pay\",\"extension\\/payment\\/worldpay\",\"extension\\/shipping\\/auspost\",\"extension\\/shipping\\/ec_ship\",\"extension\\/shipping\\/fedex\",\"extension\\/shipping\\/parcelforce_48\",\"extension\\/shipping\\/royal_mail\",\"extension\\/shipping\\/ups\",\"extension\\/shipping\\/usps\"]}'),
 (10, 'Demonstration', '{\"access\":[\"blog\\/article\",\"blog\\/category\",\"blog\\/review\",\"blog\\/setting\",\"catalog\\/attribute\",\"catalog\\/attribute_group\",\"catalog\\/category\",\"catalog\\/download\",\"catalog\\/filter\",\"catalog\\/information\",\"catalog\\/manufacturer\",\"catalog\\/option\",\"catalog\\/product\",\"catalog\\/recurring\",\"catalog\\/review\",\"common\\/column_left\",\"common\\/developer\",\"common\\/filemanager\",\"common\\/profile\",\"common\\/security\",\"customer\\/custom_field\",\"customer\\/customer\",\"customer\\/customer_approval\",\"customer\\/customer_group\",\"design\\/banner\",\"design\\/layout\",\"design\\/seo_url\",\"design\\/theme\",\"design\\/translation\",\"event\\/language\",\"event\\/statistics\",\"event\\/theme\",\"extension\\/advertise\\/google\",\"extension\\/analytics\\/google\",\"extension\\/captcha\\/basic\",\"extension\\/captcha\\/google\",\"extension\\/currency\\/cbr\",\"extension\\/currency\\/ecb\",\"extension\\/currency\\/fixer\",\"extension\\/currency\\/nbu\",\"extension\\/dashboard\\/activity\",\"extension\\/dashboard\\/chart\",\"extension\\/dashboard\\/customer\",\"extension\\/dashboard\\/map\",\"extension\\/dashboard\\/online\",\"extension\\/dashboard\\/order\",\"extension\\/dashboard\\/recent\",\"extension\\/dashboard\\/sale\",\"extension\\/extension\\/advertise\",\"extension\\/extension\\/analytics\",\"extension\\/extension\\/captcha\",\"extension\\/extension\\/currency\",\"extension\\/extension\\/dashboard\",\"extension\\/extension\\/feed\",\"extension\\/extension\\/fraud\",\"extension\\/extension\\/menu\",\"extension\\/extension\\/module\",\"extension\\/extension\\/payment\",\"extension\\/extension\\/report\",\"extension\\/extension\\/shipping\",\"extension\\/extension\\/theme\",\"extension\\/extension\\/total\",\"extension\\/feed\\/google_base\",\"extension\\/feed\\/google_sitemap\",\"extension\\/feed\\/unisender\",\"extension\\/feed\\/yandex_market\",\"extension\\/feed\\/yandex_turbo\",\"extension\\/fraud\\/fraudlabspro\",\"extension\\/fraud\\/ip\",\"extension\\/fraud\\/maxmind\",\"extension\\/menu\\/default\",\"extension\\/module\\/account\",\"extension\\/module\\/amazon_login\",\"extension\\/module\\/amazon_pay\",\"extension\\/module\\/anycategories\",\"extension\\/module\\/banner\",\"extension\\/module\\/bestseller\",\"extension\\/module\\/blog_category\",\"extension\\/module\\/blog_featured\",\"extension\\/module\\/blog_latest\",\"extension\\/module\\/carousel\",\"extension\\/module\\/category\",\"extension\\/module\\/divido_calculator\",\"extension\\/module\\/exbot\",\"extension\\/module\\/extheme\",\"extension\\/module\\/featured\",\"extension\\/module\\/featured_article\",\"extension\\/module\\/featured_product\",\"extension\\/module\\/filter\",\"extension\\/module\\/google_hangouts\",\"extension\\/module\\/html\",\"extension\\/module\\/information\",\"extension\\/module\\/klarna_checkout_module\",\"extension\\/module\\/latest\",\"extension\\/module\\/laybuy_layout\",\"extension\\/module\\/paypal_smart_button\",\"extension\\/module\\/pilibaba_button\",\"extension\\/module\\/pp_braintree_button\",\"extension\\/module\\/privacy\",\"extension\\/module\\/sagepay_direct_cards\",\"extension\\/module\\/sagepay_server_cards\",\"extension\\/module\\/slideshow\",\"extension\\/module\\/special\",\"extension\\/module\\/store\",\"extension\\/payment\\/alipay\",\"extension\\/payment\\/alipay_cross\",\"extension\\/payment\\/amazon_login_pay\",\"extension\\/payment\\/authorizenet_aim\",\"extension\\/payment\\/authorizenet_sim\",\"extension\\/payment\\/bank_transfer\",\"extension\\/payment\\/bluepay_hosted\",\"extension\\/payment\\/bluepay_redirect\",\"extension\\/payment\\/cardconnect\",\"extension\\/payment\\/cardinity\",\"extension\\/payment\\/cheque\",\"extension\\/payment\\/cod\",\"extension\\/payment\\/divido\",\"extension\\/payment\\/eway\",\"extension\\/payment\\/firstdata\",\"extension\\/payment\\/firstdata_remote\",\"extension\\/payment\\/free_checkout\",\"extension\\/payment\\/g2apay\",\"extension\\/payment\\/globalpay\",\"extension\\/payment\\/globalpay_remote\",\"extension\\/payment\\/klarna_account\",\"extension\\/payment\\/klarna_checkout\",\"extension\\/payment\\/klarna_invoice\",\"extension\\/payment\\/laybuy\",\"extension\\/payment\\/liqpay\",\"extension\\/payment\\/nochex\",\"extension\\/payment\\/ocstore_w1\",\"extension\\/payment\\/paymate\",\"extension\\/payment\\/paypal\",\"extension\\/payment\\/paypoint\",\"extension\\/payment\\/payza\",\"extension\\/payment\\/perpetual_payments\",\"extension\\/payment\\/pilibaba\",\"extension\\/payment\\/pp_braintree\",\"extension\\/payment\\/pp_express\",\"extension\\/payment\\/pp_payflow\",\"extension\\/payment\\/pp_payflow_iframe\",\"extension\\/payment\\/pp_pro\",\"extension\\/payment\\/pp_pro_iframe\",\"extension\\/payment\\/pp_standard\",\"extension\\/payment\\/realex\",\"extension\\/payment\\/realex_remote\",\"extension\\/payment\\/sagepay_direct\",\"extension\\/payment\\/sagepay_server\",\"extension\\/payment\\/sagepay_us\",\"extension\\/payment\\/securetrading_pp\",\"extension\\/payment\\/securetrading_ws\",\"extension\\/payment\\/skrill\",\"extension\\/payment\\/squareup\",\"extension\\/payment\\/twocheckout\",\"extension\\/payment\\/web_payment_software\",\"extension\\/payment\\/webmoney_wmb\",\"extension\\/payment\\/webmoney_wme\",\"extension\\/payment\\/webmoney_wmk\",\"extension\\/payment\\/webmoney_wmr\",\"extension\\/payment\\/webmoney_wmu\",\"extension\\/payment\\/webmoney_wmv\",\"extension\\/payment\\/webmoney_wmz\",\"extension\\/payment\\/wechat_pay\",\"extension\\/payment\\/worldpay\",\"extension\\/report\\/customer_activity\",\"extension\\/report\\/customer_order\",\"extension\\/report\\/customer_reward\",\"extension\\/report\\/customer_search\",\"extension\\/report\\/customer_transaction\",\"extension\\/report\\/marketing\",\"extension\\/report\\/product_purchased\",\"extension\\/report\\/product_viewed\",\"extension\\/report\\/sale_coupon\",\"extension\\/report\\/sale_order\",\"extension\\/report\\/sale_return\",\"extension\\/report\\/sale_shipping\",\"extension\\/report\\/sale_tax\",\"extension\\/shipping\\/auspost\",\"extension\\/shipping\\/ec_ship\",\"extension\\/shipping\\/fedex\",\"extension\\/shipping\\/flat\",\"extension\\/shipping\\/free\",\"extension\\/shipping\\/item\",\"extension\\/shipping\\/parcelforce_48\",\"extension\\/shipping\\/pickup\",\"extension\\/shipping\\/royal_mail\",\"extension\\/shipping\\/ups\",\"extension\\/shipping\\/usps\",\"extension\\/shipping\\/weight\",\"extension\\/theme\\/default\",\"extension\\/total\\/coupon\",\"extension\\/total\\/credit\",\"extension\\/total\\/handling\",\"extension\\/total\\/klarna_fee\",\"extension\\/total\\/low_order_fee\",\"extension\\/total\\/reward\",\"extension\\/total\\/shipping\",\"extension\\/total\\/sub_total\",\"extension\\/total\\/tax\",\"extension\\/total\\/total\",\"extension\\/total\\/voucher\",\"localisation\\/country\",\"localisation\\/currency\",\"localisation\\/geo_zone\",\"localisation\\/language\",\"localisation\\/length_class\",\"localisation\\/location\",\"localisation\\/order_status\",\"localisation\\/return_action\",\"localisation\\/return_reason\",\"localisation\\/return_status\",\"localisation\\/stock_status\",\"localisation\\/tax_class\",\"localisation\\/tax_rate\",\"localisation\\/weight_class\",\"localisation\\/zone\",\"mail\\/affiliate\",\"mail\\/customer\",\"mail\\/forgotten\",\"mail\\/return\",\"mail\\/reward\",\"mail\\/transaction\",\"marketing\\/contact\",\"marketing\\/coupon\",\"marketing\\/marketing\",\"marketplace\\/api\",\"marketplace\\/event\",\"marketplace\\/extension\",\"marketplace\\/install\",\"marketplace\\/installer\",\"marketplace\\/modification\",\"report\\/online\",\"report\\/report\",\"report\\/statistics\",\"sale\\/order\",\"sale\\/recurring\",\"sale\\/return\",\"sale\\/voucher\",\"sale\\/voucher_theme\",\"search\\/search\",\"setting\\/setting\",\"setting\\/store\",\"startup\\/error\",\"startup\\/event\",\"startup\\/login\",\"startup\\/permission\",\"startup\\/router\",\"startup\\/sass\",\"startup\\/startup\",\"tool\\/backup\",\"tool\\/log\",\"tool\\/upload\",\"user\\/api\",\"user\\/user\",\"user\\/user_permission\"]}');
 
 -- --------------------------------------------------------
@@ -7636,15 +7448,15 @@ INSERT INTO `oc_user_group` (`user_group_id`, `name`, `permission`) VALUES
 --
 
 CREATE TABLE `oc_voucher` (
-  `voucher_id` int(11) NOT NULL,
-  `order_id` int(11) NOT NULL,
-  `code` varchar(10) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `from_name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `from_email` varchar(96) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `to_name` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `to_email` varchar(96) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `voucher_theme_id` int(11) NOT NULL,
-  `message` text COLLATE utf8mb4_unicode_ci NOT NULL,
+  `voucher_id` int NOT NULL,
+  `order_id` int NOT NULL,
+  `code` varchar(10) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `from_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `from_email` varchar(96) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `to_name` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `to_email` varchar(96) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `voucher_theme_id` int NOT NULL,
+  `message` text CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `amount` decimal(15,4) NOT NULL,
   `status` tinyint(1) NOT NULL,
   `date_added` datetime NOT NULL
@@ -7657,9 +7469,9 @@ CREATE TABLE `oc_voucher` (
 --
 
 CREATE TABLE `oc_voucher_history` (
-  `voucher_history_id` int(11) NOT NULL,
-  `voucher_id` int(11) NOT NULL,
-  `order_id` int(11) NOT NULL,
+  `voucher_history_id` int NOT NULL,
+  `voucher_id` int NOT NULL,
+  `order_id` int NOT NULL,
   `amount` decimal(15,4) NOT NULL,
   `date_added` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -7671,8 +7483,8 @@ CREATE TABLE `oc_voucher_history` (
 --
 
 CREATE TABLE `oc_voucher_theme` (
-  `voucher_theme_id` int(11) NOT NULL,
-  `image` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL
+  `voucher_theme_id` int NOT NULL,
+  `image` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -7689,9 +7501,9 @@ INSERT INTO `oc_voucher_theme` (`voucher_theme_id`, `image`) VALUES
 --
 
 CREATE TABLE `oc_voucher_theme_description` (
-  `voucher_theme_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `name` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL
+  `voucher_theme_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `name` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -7709,7 +7521,7 @@ INSERT INTO `oc_voucher_theme_description` (`voucher_theme_id`, `language_id`, `
 --
 
 CREATE TABLE `oc_weight_class` (
-  `weight_class_id` int(11) NOT NULL,
+  `weight_class_id` int NOT NULL,
   `value` decimal(15,8) NOT NULL DEFAULT '0.00000000'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -7730,10 +7542,10 @@ INSERT INTO `oc_weight_class` (`weight_class_id`, `value`) VALUES
 --
 
 CREATE TABLE `oc_weight_class_description` (
-  `weight_class_id` int(11) NOT NULL,
-  `language_id` int(11) NOT NULL,
-  `title` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `unit` varchar(4) COLLATE utf8mb4_unicode_ci NOT NULL
+  `weight_class_id` int NOT NULL,
+  `language_id` int NOT NULL,
+  `title` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `unit` varchar(4) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
@@ -7757,10 +7569,10 @@ INSERT INTO `oc_weight_class_description` (`weight_class_id`, `language_id`, `ti
 --
 
 CREATE TABLE `oc_zone` (
-  `zone_id` int(11) NOT NULL,
-  `country_id` int(11) NOT NULL,
-  `name` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `code` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `zone_id` int NOT NULL,
+  `country_id` int NOT NULL,
+  `name` varchar(128) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
+  `code` varchar(32) CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL,
   `status` tinyint(1) NOT NULL DEFAULT '1'
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -11889,10 +11701,10 @@ INSERT INTO `oc_zone` (`zone_id`, `country_id`, `name`, `code`, `status`) VALUES
 --
 
 CREATE TABLE `oc_zone_to_geo_zone` (
-  `zone_to_geo_zone_id` int(11) NOT NULL,
-  `country_id` int(11) NOT NULL,
-  `zone_id` int(11) NOT NULL DEFAULT '0',
-  `geo_zone_id` int(11) NOT NULL,
+  `zone_to_geo_zone_id` int NOT NULL,
+  `country_id` int NOT NULL,
+  `zone_id` int NOT NULL DEFAULT '0',
+  `geo_zone_id` int NOT NULL,
   `date_added` datetime NOT NULL,
   `date_modified` datetime NOT NULL
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
@@ -13023,601 +12835,601 @@ ALTER TABLE `oc_zone_to_geo_zone`
 -- AUTO_INCREMENT for table `oc_address`
 --
 ALTER TABLE `oc_address`
-  MODIFY `address_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=158;
+  MODIFY `address_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=158;
 
 --
 -- AUTO_INCREMENT for table `oc_api`
 --
 ALTER TABLE `oc_api`
-  MODIFY `api_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+  MODIFY `api_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `oc_api_ip`
 --
 ALTER TABLE `oc_api_ip`
-  MODIFY `api_ip_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `api_ip_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `oc_api_session`
 --
 ALTER TABLE `oc_api_session`
-  MODIFY `api_session_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1000;
+  MODIFY `api_session_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=1004;
 
 --
 -- AUTO_INCREMENT for table `oc_article`
 --
 ALTER TABLE `oc_article`
-  MODIFY `article_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=154;
+  MODIFY `article_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=154;
 
 --
 -- AUTO_INCREMENT for table `oc_article_image`
 --
 ALTER TABLE `oc_article_image`
-  MODIFY `article_image_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4321;
+  MODIFY `article_image_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4321;
 
 --
 -- AUTO_INCREMENT for table `oc_attribute`
 --
 ALTER TABLE `oc_attribute`
-  MODIFY `attribute_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=187;
+  MODIFY `attribute_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=187;
 
 --
 -- AUTO_INCREMENT for table `oc_attribute_group`
 --
 ALTER TABLE `oc_attribute_group`
-  MODIFY `attribute_group_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `attribute_group_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `oc_banner`
 --
 ALTER TABLE `oc_banner`
-  MODIFY `banner_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `banner_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `oc_banner_image`
 --
 ALTER TABLE `oc_banner_image`
-  MODIFY `banner_image_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=271;
+  MODIFY `banner_image_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=271;
 
 --
 -- AUTO_INCREMENT for table `oc_blog_category`
 --
 ALTER TABLE `oc_blog_category`
-  MODIFY `blog_category_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=76;
+  MODIFY `blog_category_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=76;
 
 --
 -- AUTO_INCREMENT for table `oc_cart`
 --
 ALTER TABLE `oc_cart`
-  MODIFY `cart_id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=65;
+  MODIFY `cart_id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `oc_category`
 --
 ALTER TABLE `oc_category`
-  MODIFY `category_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
+  MODIFY `category_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=51;
 
 --
 -- AUTO_INCREMENT for table `oc_country`
 --
 ALTER TABLE `oc_country`
-  MODIFY `country_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=258;
+  MODIFY `country_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=258;
 
 --
 -- AUTO_INCREMENT for table `oc_coupon`
 --
 ALTER TABLE `oc_coupon`
-  MODIFY `coupon_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `coupon_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `oc_coupon_history`
 --
 ALTER TABLE `oc_coupon_history`
-  MODIFY `coupon_history_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `coupon_history_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `oc_coupon_product`
 --
 ALTER TABLE `oc_coupon_product`
-  MODIFY `coupon_product_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `coupon_product_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `oc_currency`
 --
 ALTER TABLE `oc_currency`
-  MODIFY `currency_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `currency_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `oc_customer`
 --
 ALTER TABLE `oc_customer`
-  MODIFY `customer_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=154;
+  MODIFY `customer_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=156;
 
 --
 -- AUTO_INCREMENT for table `oc_customer_activity`
 --
 ALTER TABLE `oc_customer_activity`
-  MODIFY `customer_activity_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `customer_activity_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `oc_customer_approval`
 --
 ALTER TABLE `oc_customer_approval`
-  MODIFY `customer_approval_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `customer_approval_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `oc_customer_group`
 --
 ALTER TABLE `oc_customer_group`
-  MODIFY `customer_group_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `customer_group_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `oc_customer_history`
 --
 ALTER TABLE `oc_customer_history`
-  MODIFY `customer_history_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `customer_history_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `oc_customer_ip`
 --
 ALTER TABLE `oc_customer_ip`
-  MODIFY `customer_ip_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=183;
+  MODIFY `customer_ip_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=185;
 
 --
 -- AUTO_INCREMENT for table `oc_customer_login`
 --
 ALTER TABLE `oc_customer_login`
-  MODIFY `customer_login_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=63;
+  MODIFY `customer_login_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=65;
 
 --
 -- AUTO_INCREMENT for table `oc_customer_reward`
 --
 ALTER TABLE `oc_customer_reward`
-  MODIFY `customer_reward_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `customer_reward_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `oc_customer_search`
 --
 ALTER TABLE `oc_customer_search`
-  MODIFY `customer_search_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `customer_search_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `oc_customer_transaction`
 --
 ALTER TABLE `oc_customer_transaction`
-  MODIFY `customer_transaction_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56;
+  MODIFY `customer_transaction_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=56;
 
 --
 -- AUTO_INCREMENT for table `oc_custom_field`
 --
 ALTER TABLE `oc_custom_field`
-  MODIFY `custom_field_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `custom_field_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `oc_custom_field_value`
 --
 ALTER TABLE `oc_custom_field_value`
-  MODIFY `custom_field_value_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `custom_field_value_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `oc_download`
 --
 ALTER TABLE `oc_download`
-  MODIFY `download_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `download_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `oc_event`
 --
 ALTER TABLE `oc_event`
-  MODIFY `event_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=50;
+  MODIFY `event_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=50;
 
 --
 -- AUTO_INCREMENT for table `oc_extension`
 --
 ALTER TABLE `oc_extension`
-  MODIFY `extension_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=123;
+  MODIFY `extension_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=125;
 
 --
 -- AUTO_INCREMENT for table `oc_extension_install`
 --
 ALTER TABLE `oc_extension_install`
-  MODIFY `extension_install_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `extension_install_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `oc_extension_path`
 --
 ALTER TABLE `oc_extension_path`
-  MODIFY `extension_path_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `extension_path_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `oc_filter`
 --
 ALTER TABLE `oc_filter`
-  MODIFY `filter_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `filter_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `oc_filter_group`
 --
 ALTER TABLE `oc_filter_group`
-  MODIFY `filter_group_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `filter_group_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `oc_geo_zone`
 --
 ALTER TABLE `oc_geo_zone`
-  MODIFY `geo_zone_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `geo_zone_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `oc_googleshopping_product`
 --
 ALTER TABLE `oc_googleshopping_product`
-  MODIFY `product_advertise_google_id` int(11) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `product_advertise_google_id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `oc_incoming`
 --
 ALTER TABLE `oc_incoming`
-  MODIFY `incoming_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `incoming_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `oc_information`
 --
 ALTER TABLE `oc_information`
-  MODIFY `information_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
+  MODIFY `information_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=15;
 
 --
 -- AUTO_INCREMENT for table `oc_language`
 --
 ALTER TABLE `oc_language`
-  MODIFY `language_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `language_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `oc_layout`
 --
 ALTER TABLE `oc_layout`
-  MODIFY `layout_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=23;
+  MODIFY `layout_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=24;
 
 --
 -- AUTO_INCREMENT for table `oc_layout_module`
 --
 ALTER TABLE `oc_layout_module`
-  MODIFY `layout_module_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=334;
+  MODIFY `layout_module_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=340;
 
 --
 -- AUTO_INCREMENT for table `oc_layout_route`
 --
 ALTER TABLE `oc_layout_route`
-  MODIFY `layout_route_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=320;
+  MODIFY `layout_route_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=330;
 
 --
 -- AUTO_INCREMENT for table `oc_length_class`
 --
 ALTER TABLE `oc_length_class`
-  MODIFY `length_class_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `length_class_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `oc_location`
 --
 ALTER TABLE `oc_location`
-  MODIFY `location_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `location_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `oc_manufacturer`
 --
 ALTER TABLE `oc_manufacturer`
-  MODIFY `manufacturer_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `manufacturer_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `oc_marketing`
 --
 ALTER TABLE `oc_marketing`
-  MODIFY `marketing_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `marketing_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `oc_modification`
 --
 ALTER TABLE `oc_modification`
-  MODIFY `modification_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `modification_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `oc_modification_backup`
 --
 ALTER TABLE `oc_modification_backup`
-  MODIFY `backup_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `backup_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `oc_module`
 --
 ALTER TABLE `oc_module`
-  MODIFY `module_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
+  MODIFY `module_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=45;
 
 --
 -- AUTO_INCREMENT for table `oc_option`
 --
 ALTER TABLE `oc_option`
-  MODIFY `option_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
+  MODIFY `option_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=18;
 
 --
 -- AUTO_INCREMENT for table `oc_option_value`
 --
 ALTER TABLE `oc_option_value`
-  MODIFY `option_value_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=70;
+  MODIFY `option_value_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=70;
 
 --
 -- AUTO_INCREMENT for table `oc_order`
 --
 ALTER TABLE `oc_order`
-  MODIFY `order_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+  MODIFY `order_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
 
 --
 -- AUTO_INCREMENT for table `oc_order_history`
 --
 ALTER TABLE `oc_order_history`
-  MODIFY `order_history_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=100;
+  MODIFY `order_history_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=102;
 
 --
 -- AUTO_INCREMENT for table `oc_order_option`
 --
 ALTER TABLE `oc_order_option`
-  MODIFY `order_option_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `order_option_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `oc_order_product`
 --
 ALTER TABLE `oc_order_product`
-  MODIFY `order_product_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+  MODIFY `order_product_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=38;
 
 --
 -- AUTO_INCREMENT for table `oc_order_recurring`
 --
 ALTER TABLE `oc_order_recurring`
-  MODIFY `order_recurring_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `order_recurring_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `oc_order_recurring_transaction`
 --
 ALTER TABLE `oc_order_recurring_transaction`
-  MODIFY `order_recurring_transaction_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `order_recurring_transaction_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `oc_order_shipment`
 --
 ALTER TABLE `oc_order_shipment`
-  MODIFY `order_shipment_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `order_shipment_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `oc_order_status`
 --
 ALTER TABLE `oc_order_status`
-  MODIFY `order_status_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
+  MODIFY `order_status_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=19;
 
 --
 -- AUTO_INCREMENT for table `oc_order_total`
 --
 ALTER TABLE `oc_order_total`
-  MODIFY `order_total_id` int(10) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=109;
+  MODIFY `order_total_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=112;
 
 --
 -- AUTO_INCREMENT for table `oc_order_voucher`
 --
 ALTER TABLE `oc_order_voucher`
-  MODIFY `order_voucher_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `order_voucher_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `oc_product`
 --
 ALTER TABLE `oc_product`
-  MODIFY `product_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=401;
+  MODIFY `product_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=401;
 
 --
 -- AUTO_INCREMENT for table `oc_product_discount`
 --
 ALTER TABLE `oc_product_discount`
-  MODIFY `product_discount_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `product_discount_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `oc_product_image`
 --
 ALTER TABLE `oc_product_image`
-  MODIFY `product_image_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2059;
+  MODIFY `product_image_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2059;
 
 --
 -- AUTO_INCREMENT for table `oc_product_option`
 --
 ALTER TABLE `oc_product_option`
-  MODIFY `product_option_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `product_option_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `oc_product_option_value`
 --
 ALTER TABLE `oc_product_option_value`
-  MODIFY `product_option_value_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+  MODIFY `product_option_value_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
 
 --
 -- AUTO_INCREMENT for table `oc_product_reward`
 --
 ALTER TABLE `oc_product_reward`
-  MODIFY `product_reward_id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `product_reward_id` int NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `oc_product_special`
 --
 ALTER TABLE `oc_product_special`
-  MODIFY `product_special_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=131;
+  MODIFY `product_special_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=131;
 
 --
 -- AUTO_INCREMENT for table `oc_quantity_class`
 --
 ALTER TABLE `oc_quantity_class`
-  MODIFY `quantity_class_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `quantity_class_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `oc_recurring`
 --
 ALTER TABLE `oc_recurring`
-  MODIFY `recurring_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `recurring_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `oc_redirect`
 --
 ALTER TABLE `oc_redirect`
-  MODIFY `redirect_id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `redirect_id` int UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `oc_return`
 --
 ALTER TABLE `oc_return`
-  MODIFY `return_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `return_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `oc_return_action`
 --
 ALTER TABLE `oc_return_action`
-  MODIFY `return_action_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `return_action_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `oc_return_history`
 --
 ALTER TABLE `oc_return_history`
-  MODIFY `return_history_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `return_history_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `oc_return_reason`
 --
 ALTER TABLE `oc_return_reason`
-  MODIFY `return_reason_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `return_reason_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `oc_return_status`
 --
 ALTER TABLE `oc_return_status`
-  MODIFY `return_status_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `return_status_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `oc_review`
 --
 ALTER TABLE `oc_review`
-  MODIFY `review_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
+  MODIFY `review_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=35;
 
 --
 -- AUTO_INCREMENT for table `oc_review_article`
 --
 ALTER TABLE `oc_review_article`
-  MODIFY `review_article_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
+  MODIFY `review_article_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=32;
 
 --
 -- AUTO_INCREMENT for table `oc_seo_url`
 --
 ALTER TABLE `oc_seo_url`
-  MODIFY `seo_url_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2023;
+  MODIFY `seo_url_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2029;
 
 --
 -- AUTO_INCREMENT for table `oc_setting`
 --
 ALTER TABLE `oc_setting`
-  MODIFY `setting_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=73438;
+  MODIFY `setting_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=73681;
 
 --
 -- AUTO_INCREMENT for table `oc_statistics`
 --
 ALTER TABLE `oc_statistics`
-  MODIFY `statistics_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `statistics_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `oc_stock_status`
 --
 ALTER TABLE `oc_stock_status`
-  MODIFY `stock_status_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `stock_status_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `oc_store`
 --
 ALTER TABLE `oc_store`
-  MODIFY `store_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `store_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `oc_tax_class`
 --
 ALTER TABLE `oc_tax_class`
-  MODIFY `tax_class_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `tax_class_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `oc_tax_rate`
 --
 ALTER TABLE `oc_tax_rate`
-  MODIFY `tax_rate_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=88;
+  MODIFY `tax_rate_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=88;
 
 --
 -- AUTO_INCREMENT for table `oc_tax_rule`
 --
 ALTER TABLE `oc_tax_rule`
-  MODIFY `tax_rule_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=129;
+  MODIFY `tax_rule_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=129;
 
 --
 -- AUTO_INCREMENT for table `oc_theme`
 --
 ALTER TABLE `oc_theme`
-  MODIFY `theme_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `theme_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `oc_translation`
 --
 ALTER TABLE `oc_translation`
-  MODIFY `translation_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `translation_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `oc_upload`
 --
 ALTER TABLE `oc_upload`
-  MODIFY `upload_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
+  MODIFY `upload_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=26;
 
 --
 -- AUTO_INCREMENT for table `oc_user`
 --
 ALTER TABLE `oc_user`
-  MODIFY `user_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `user_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `oc_user_group`
 --
 ALTER TABLE `oc_user_group`
-  MODIFY `user_group_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+  MODIFY `user_group_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
 
 --
 -- AUTO_INCREMENT for table `oc_voucher`
 --
 ALTER TABLE `oc_voucher`
-  MODIFY `voucher_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `voucher_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `oc_voucher_history`
 --
 ALTER TABLE `oc_voucher_history`
-  MODIFY `voucher_history_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `voucher_history_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `oc_voucher_theme`
 --
 ALTER TABLE `oc_voucher_theme`
-  MODIFY `voucher_theme_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `voucher_theme_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `oc_weight_class`
 --
 ALTER TABLE `oc_weight_class`
-  MODIFY `weight_class_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `weight_class_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `oc_zone`
 --
 ALTER TABLE `oc_zone`
-  MODIFY `zone_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4239;
+  MODIFY `zone_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4239;
 
 --
 -- AUTO_INCREMENT for table `oc_zone_to_geo_zone`
 --
 ALTER TABLE `oc_zone_to_geo_zone`
-  MODIFY `zone_to_geo_zone_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=110;
+  MODIFY `zone_to_geo_zone_id` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=110;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
