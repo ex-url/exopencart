@@ -328,7 +328,12 @@ async function updatePaymentMethod() {
 
 async function confirmCheckout() {
   const $button = $(this);
-  $button.addClass('is-loading');
+
+  if ($button.prop('disabled')) {
+    return;
+  }
+
+  $button.prop('disabled', true).addClass('is-loading');
 
   try {
     const customer = await updateCheckoutCustomer();
@@ -377,7 +382,7 @@ async function confirmCheckout() {
       return;
     }
 
-    $.ajax({
+    await $.ajax({
       url: 'index.php?route=checkout/confirm',
       dataType: 'html',
       cache: false,
@@ -394,7 +399,7 @@ async function confirmCheckout() {
     });
 
   } finally {
-    $button.removeClass('is-loading');
+    $button.prop('disabled', false).removeClass('is-loading');
   }
 }
 

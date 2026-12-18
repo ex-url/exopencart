@@ -2,7 +2,7 @@
 class ControllerEventActivity extends Controller {
 	// model/account/customer/addCustomer/after
 	public function addCustomer(&$route, &$args, &$output) {
-		if ($this->config->get('config_customer_activity')) {
+		if ($output && $this->config->get('config_customer_activity')) {
 			$this->load->model('account/activity');
 
 			$activity_data = array(

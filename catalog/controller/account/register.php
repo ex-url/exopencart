@@ -17,17 +17,25 @@ class ControllerAccountRegister extends Controller {
 
 		$this->load->model('account/customer');
 
+		if ($this->request->server['REQUEST_METHOD'] == 'POST') {
+			$this->request->post['email'] = isset($this->request->post['email']) ? trim((string)$this->request->post['email']) : '';
+		}
+
 		if (($this->request->server['REQUEST_METHOD'] == 'POST') && $this->validate()) {
 			$customer_id = $this->model_account_customer->addCustomer($this->request->post);
 
-			// Clear any previous login attempts for unregistered accounts.
-			$this->model_account_customer->deleteLoginAttempts($this->request->post['email']);
+			if (!$customer_id) {
+				$this->error['email'] = $this->language->get('error_exists');
+			} else {
+				// Clear any previous login attempts for unregistered accounts.
+				$this->model_account_customer->deleteLoginAttempts($this->request->post['email']);
 
-			$this->customer->login($this->request->post['email'], $this->request->post['password']);
+				$this->customer->login($this->request->post['email'], $this->request->post['password']);
 
-			unset($this->session->data['guest']);
+				unset($this->session->data['guest']);
 
-			$this->response->redirect($this->url->link('account/success'));
+				$this->response->redirect($this->url->link('account/success'));
+			}
 		}
 
 		$data['breadcrumbs'] = array();
@@ -225,13 +233,15 @@ class ControllerAccountRegister extends Controller {
 	}
 
 	public function validateEmailUniqueness() {
-		if($this->request->post['email']) {
+		$email = isset($this->request->post['email']) ? trim((string)$this->request->post['email']) : '';
+
+		if ($email) {
 			$this->load->model('account/customer');
 			$this->load->language('account/register');
 
 			$json = [];
 
-			if($this->model_account_customer->getTotalCustomersByEmail($this->request->post['email'])) {
+			if($this->model_account_customer->getTotalCustomersByEmail($email)) {
 				$json['existed'] = true;
 				$json['error'] = $this->language->get('error_exists');
 			} else {

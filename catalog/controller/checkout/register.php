@@ -118,6 +118,8 @@ class ControllerCheckoutRegister extends Controller {
 
     $json = array();
 
+    $this->request->post['email'] = isset($this->request->post['email']) ? trim((string)$this->request->post['email']) : '';
+
     // Validate if customer is already logged in.
     if ($this->customer->isLogged()) {
       $json['done'] = true;
@@ -172,7 +174,7 @@ class ControllerCheckoutRegister extends Controller {
       if ((utf8_strlen($this->request->post['email']) > 96) || !filter_var($this->request->post['email'], FILTER_VALIDATE_EMAIL)) {
         $json['error']['email'] = $this->language->get('error_email');
       } else {
-        $this->session->data['guest']['email'] = trim($this->request->post['email']);
+        $this->session->data['guest']['email'] = $this->request->post['email'];
       }
 
       if ($this->model_account_customer->getTotalCustomersByEmail($this->request->post['email'])) {
@@ -236,26 +238,30 @@ class ControllerCheckoutRegister extends Controller {
     if (!$json) {
       $customer_id = $this->model_account_customer->addCustomer($this->request->post);
 
-      // Default Payment Address
-      $this->load->model('account/address');
-
-      // Clear any previous login attempts for unregistered accounts.
-      $this->model_account_customer->deleteLoginAttempts($this->request->post['email']);
-
-      $this->session->data['account'] = 'register';
-
-      $this->load->model('account/customer_group');
-
-      $customer_group_info = $this->model_account_customer_group->getCustomerGroup($customer_group_id);
-
-      if ($customer_group_info && !$customer_group_info['approval']) {
-        $this->customer->login($this->request->post['email'], $this->request->post['password']);
-        $json['registered'] = true;
+      if (!$customer_id) {
+        $json['error']['email'] = $this->language->get('error_exists');
       } else {
-        $json['approval'] = $this->language->get('error_approved');
-      }
+        // Default Payment Address
+        $this->load->model('account/address');
 
-      unset($this->session->data['guest']);
+        // Clear any previous login attempts for unregistered accounts.
+        $this->model_account_customer->deleteLoginAttempts($this->request->post['email']);
+
+        $this->session->data['account'] = 'register';
+
+        $this->load->model('account/customer_group');
+
+        $customer_group_info = $this->model_account_customer_group->getCustomerGroup($customer_group_id);
+
+        if ($customer_group_info && !$customer_group_info['approval']) {
+          $this->customer->login($this->request->post['email'], $this->request->post['password']);
+          $json['registered'] = true;
+        } else {
+          $json['approval'] = $this->language->get('error_approved');
+        }
+
+        unset($this->session->data['guest']);
+      }
     }
 
     $this->response->addHeader('Content-Type: application/json');

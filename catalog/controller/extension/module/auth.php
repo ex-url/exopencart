@@ -101,10 +101,12 @@ class ControllerExtensionModuleAuth extends Controller {
 			}
 
 			if (!$json) {
+				$email = trim((string)($this->request->post['email'] ?? $pending['email'] ?? ''));
+
 				$customer_data = [
 					'firstname' => trim($this->request->post['firstname'] ?? $pending['firstname'] ?? ''),
 					'lastname' => trim($this->request->post['lastname'] ?? $pending['lastname'] ?? ''),
-					'email' => trim($this->request->post['email'] ?? $pending['email'] ?? ''),
+					'email' => $email,
 					'telephone' => trim($this->request->post['telephone'] ?? $pending['telephone'] ?? ''),
 					'password' => token(8),
 					'status' => 1,
@@ -112,11 +114,16 @@ class ControllerExtensionModuleAuth extends Controller {
 				];
 
 				$customer_id = $this->model_account_customer->addCustomer($customer_data);
-				$this->model_extension_module_auth->addCustomerAuth($customer_id, $pending['provider'], $pending['provider_user_id']);
-				$this->session->data['customer_id'] = $customer_id;
-				$json['redirect'] = $this->getRedirectUrl();
-				unset($this->session->data['auth_pending']);
-				unset($this->session->data['redirect']);
+
+				if (!$customer_id) {
+					$json['error']['email'] = $this->language->get('error_exists');
+				} else {
+					$this->model_extension_module_auth->addCustomerAuth($customer_id, $pending['provider'], $pending['provider_user_id']);
+					$this->session->data['customer_id'] = $customer_id;
+					$json['redirect'] = $this->getRedirectUrl();
+					unset($this->session->data['auth_pending']);
+					unset($this->session->data['redirect']);
+				}
 			}
 
 			$this->response->addHeader('Content-Type: application/json');
@@ -362,6 +369,7 @@ class ControllerExtensionModuleAuth extends Controller {
 		$this->load->model('extension/module/auth');
 		$this->load->model('account/customer');
 
+		$email = trim((string)$email);
 		$json = [];
 		$settings = $this->config->get('module_auth_settings');
 
@@ -402,7 +410,7 @@ class ControllerExtensionModuleAuth extends Controller {
 		$customer_data = [
 			'firstname' => $firstname ?: 'User',
 			'lastname' => $lastname ?: '',
-			'email' => $email ?: '',
+			'email' => $email,
 			'telephone' => $telephone ?: '',
 			'password' => token(8),
 			'status' => 1,
@@ -410,6 +418,17 @@ class ControllerExtensionModuleAuth extends Controller {
 		];
 
 		$customer_id = $this->model_account_customer->addCustomer($customer_data);
+
+		if (!$customer_id) {
+			$customer_id = ($email !== '') ? $this->model_extension_module_auth->getCustomerIdByEmail($email) : 0;
+
+			if (!$customer_id) {
+				$this->load->language('account/register');
+				$json['error'] = $this->language->get('error_exists');
+				return $json;
+			}
+		}
+
 		$this->model_extension_module_auth->addCustomerAuth($customer_id, $provider, $provider_user_id);
 		$this->session->data['customer_id'] = $customer_id;
 		$json['redirect'] = $this->getRedirectUrl();
@@ -420,10 +439,12 @@ class ControllerExtensionModuleAuth extends Controller {
 	private function extractYandexEmail($data) {
 		$email = '';
 
-		if (!empty($data['default_email']) && filter_var($data['default_email'], FILTER_VALIDATE_EMAIL)) {
-			$email = $data['default_email'];
+		if (!empty($data['default_email']) && filter_var(trim((string)$data['default_email']), FILTER_VALIDATE_EMAIL)) {
+			$email = trim((string)$data['default_email']);
 		} elseif (!empty($data['emails']) && is_array($data['emails'])) {
 			foreach ($data['emails'] as $candidate) {
+				$candidate = trim((string)$candidate);
+
 				if (filter_var($candidate, FILTER_VALIDATE_EMAIL)) {
 					$email = $candidate;
 					break;

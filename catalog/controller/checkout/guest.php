@@ -111,6 +111,8 @@ class ControllerCheckoutGuest extends Controller {
 
     $json = array();
 
+    $this->request->post['email'] = isset($this->request->post['email']) ? trim((string)$this->request->post['email']) : '';
+
     //Validate if customer is logged in.
     if ($this->customer->isLogged()) {
       $json['redirect'] = $this->url->link('checkout/checkout', '', true);

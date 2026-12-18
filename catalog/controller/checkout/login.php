@@ -24,6 +24,8 @@ class ControllerCheckoutLogin extends Controller {
 
 		$json = array();
 
+		$this->request->post['email'] = isset($this->request->post['email']) ? trim((string)$this->request->post['email']) : '';
+
 		if ($this->customer->isLogged()) {
 			$json['redirect'] = $this->url->link('checkout/checkout', '', true);
 		}

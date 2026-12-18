@@ -1,6 +1,10 @@
 <?php
 class ControllerMailRegister extends Controller {
 	public function index(&$route, &$args, &$output) {
+		if (!$output || empty($args[0]['email'])) {
+			return;
+		}
+
 		$this->load->language('mail/register');
 
 		$data['text_welcome'] = sprintf($this->language->get('text_welcome'), html_entity_decode($this->config->get('config_name'), ENT_QUOTES, 'UTF-8'));
@@ -45,6 +49,10 @@ class ControllerMailRegister extends Controller {
 	}
 	
 	public function alert(&$route, &$args, &$output) {
+		if (!$output || empty($args[0]['email'])) {
+			return;
+		}
+
 		// Send to main admin email if new account email is enabled
 		if (in_array('account', (array)$this->config->get('config_mail_alert'))) {
 			$this->load->language('mail/register');

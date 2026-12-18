@@ -912,6 +912,8 @@ class ControllerCustomerCustomer extends Controller {
 	}
 
 	protected function validateForm() {
+		$this->request->post['email'] = isset($this->request->post['email']) ? trim((string)$this->request->post['email']) : '';
+
 		if (!$this->user->hasPermission('modify', 'customer/customer')) {
 			$this->error['warning'] = $this->language->get('error_permission');
 		}

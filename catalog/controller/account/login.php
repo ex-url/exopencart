@@ -174,6 +174,8 @@ class ControllerAccountLogin extends Controller {
   }
 
   protected function validate() {
+    $this->request->post['email'] = isset($this->request->post['email']) ? trim((string)$this->request->post['email']) : '';
+
     // Check how many login attempts have been made.
     $login_info = $this->model_account_customer->getLoginAttempts($this->request->post['email']);
 

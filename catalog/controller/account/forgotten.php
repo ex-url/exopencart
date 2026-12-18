@@ -17,6 +17,10 @@ class ControllerAccountForgotten extends Controller {
 
 		$this->load->model('account/customer');
 
+		if ($this->request->server['REQUEST_METHOD'] == 'POST') {
+			$this->request->post['email'] = isset($this->request->post['email']) ? trim((string)$this->request->post['email']) : '';
+		}
+
 		if (($this->request->server['REQUEST_METHOD'] == 'POST') && $this->validate()) {
 			$this->model_account_customer->editCode($this->request->post['email'], token(40));
 

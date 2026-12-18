@@ -1787,7 +1787,7 @@ CREATE TABLE `oc_customer` (
   `language_id` int(11) NOT NULL,
   `firstname` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
   `lastname` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
-  `email` varchar(96) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `email` varchar(96) COLLATE utf8mb4_unicode_ci DEFAULT NULL,
   `telephone` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
   `fax` varchar(32) COLLATE utf8mb4_unicode_ci NOT NULL,
   `password` varchar(40) COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -12259,7 +12259,8 @@ ALTER TABLE `oc_currency`
 -- Indexes for table `oc_customer`
 --
 ALTER TABLE `oc_customer`
-  ADD PRIMARY KEY (`customer_id`);
+  ADD PRIMARY KEY (`customer_id`),
+  ADD UNIQUE KEY `email_unique` (`email`);
 
 --
 -- Indexes for table `oc_customer_activity`
